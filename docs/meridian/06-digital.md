@@ -30,6 +30,6 @@ A communication device, not a game.
 - `/terminal` (the iPad): dark until a call rings. UK double-ring tone (synthesised), caller portrait, green Answer only (no Decline, so a call can't be refused by accident). Audio starts on Answer, then "Transmission ended" and back to dark. Tap "Arm terminal" once after loading: this unlocks sound, keeps the screen awake and goes full screen.
 - `/control` (Nick's phone): lists every planned call by day with a Ring button. Shows whether the iPad is online and armed, the live call status, a Hang up button and recent calls. An unanswered call stops after 90 seconds.
 - Calls are defined in `app/Enums/CallScript.php`. Audio goes in `public/audio/calls/<call-key>.mp3`; portraits go in `public/images/callers/{professor,rowan,both}.jpg` (initials show until then).
-- Registration is closed unless `MERIDIAN_REGISTRATION_OPEN=true`.
+- No login (decided 30 Nov): `/terminal` and `/control` are open to anyone with the URL. Registration stays closed unless `MERIDIAN_REGISTRATION_OPEN=true`.
 - Not built yet: photographs, password entry, sound effects.
 - **Not wanted:** dashboards, scores, digital inventories, achievements, games.

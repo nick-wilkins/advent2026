@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Enums\CallScript;
 use App\Enums\CallStatus;
 use App\Models\TerminalCall;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
@@ -29,8 +28,6 @@ class TerminalCallTest extends TestCase
             File::put($this->audioFile, '');
             $this->createdAudioFile = true;
         }
-
-        $this->actingAs(User::factory()->create());
     }
 
     protected function tearDown(): void
@@ -42,12 +39,10 @@ class TerminalCallTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_guests_cannot_reach_the_terminal_or_control(): void
+    public function test_the_terminal_and_control_open_without_logging_in(): void
     {
-        auth()->logout();
-
-        $this->get(route('terminal'))->assertRedirect(route('login'));
-        $this->get(route('control'))->assertRedirect(route('login'));
+        $this->get(route('terminal'))->assertOk();
+        $this->get(route('control'))->assertOk()->assertSee('Recruitment');
     }
 
     public function test_a_call_rung_from_control_rings_answers_and_ends_on_the_terminal(): void

@@ -7,10 +7,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Call control')] class extends Component {
+new #[Layout('layouts::control'), Title('Call control')] class extends Component {
     public const int TERMINAL_ONLINE_SECONDS = 10;
 
     public function ring(string $script): void
