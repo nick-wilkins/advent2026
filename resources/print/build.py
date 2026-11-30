@@ -417,7 +417,7 @@ def day06():
         "Each answer has a number.",
     ], big=True)
     prof_print = (f'<div class="card cut" style="width:70mm;color:{NAVY}"><div class="inner" style="align-items:center">'
-                  f'<div class="banner navy" style="font-size:9pt;width:100%">Prof. A. Thistlewick</div>{fingerprint(23, "loop")}'
+                  f'<div class="banner navy" style="font-size:9pt;width:100%">Prof. A. Thistlewick</div><img src="art/print-professor.jpg" style="width:38mm;mix-blend-mode:multiply">'
                   f'<div style="font-size:8pt;text-align:center">Right thumb · taken under protest</div></div></div>')
 
     def form(colour, questions, size):
