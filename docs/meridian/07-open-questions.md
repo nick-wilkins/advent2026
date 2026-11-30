@@ -12,7 +12,10 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Dylan (8) is Agent Blue, Flynn (6) is Agent Orange (no preference; swappable).
 - Home is in the UK; the last banknote is British.
 - Nick is the Quartermaster.
-- The Stone is hidden under Nick's bed in a blanket-wrapped box from 30 November. Cistern rejected (water, LED, heavy lid).
+- Finale at Grandma's on Christmas Eve. The jigsaw map shows Grandma's house; Grandma hides the Stone and is a secret helper. Cistern rejected.
+- School-day missions take 20 minutes at most, are set up the evening before and run indoors only. Big builds go on weekends and holidays.
+- A corkboard Evidence Board is worth buying.
+- The granite pestle and mortar replaces the wooden one.
 - 1976 Keeper ages mirror the boys: Rowan 8, Thistlewick 6.
 
 ## Unverified facts (don't design puzzles that depend on these yet)
@@ -25,7 +28,8 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - A07 Detective kit: complete except the fingerprint brush (not seen; a make-up brush will do).
 - A08 Banknotes: first-pass catalogue in `02-inventory.md` section H. Unsure: possible China note, Czech, Colombia. Test which notes glow under the UV pen.
 - A09 Chess pieces: full 32-piece set confirmed; still need to know whether a symbol can hide under each base.
-- A10 Skull egg: how it opens or what solving releases.
+- Grandma's house: a rough room layout (for the jigsaw map) and whether Grandma is happy to be the secret helper.
+- Christmas Eve timing: when do you arrive at Grandma's?
 - B05 Instrument: confirm it is a hydrometer.
 - B07 Cable lock: what it can secure.
 - B10 Red squares: test cyan or blue print against red noise.

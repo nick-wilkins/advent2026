@@ -70,7 +70,7 @@ Keep the magic ambiguous. Nobody says outright that the Stone is magic. It glows
 | 1 to 6 | A thief took the Professor's Stone and only we can follow the trail | Rowan is guiding the trail | **Day 6:** the thief *wants* to be followed |
 | 7 to 12 | Someone called "R.A." is leading the Professor around the world | R.A. is his oldest friend | **Day 12:** the torn photograph names Rowan |
 | 13 to 18 | Rowan stole it. Is she a baddie? | Rowan is protecting it and handing it on | **Day 17:** the hollow book |
-| 19 to 23 | We have to find where Rowan hid the Stone | It's in our house | **Day 21:** the jigsaw map is our house |
+| 19 to 23 | We have to find where Rowan hid the Stone | It's at Grandma's house, where the family gathers for Christmas | **Day 21:** the jigsaw map is Grandma's house |
 | 24 | Find the Stone | We are the new Keepers | Christmas Eve |
 
 ### The revelations
@@ -79,9 +79,9 @@ Keep the magic ambiguous. Nobody says outright that the Stone is magic. It glows
 
 2. **"R.A. is Rowan Ashwood" (Day 12, end of Chapter II).** Each child has been carrying half of a torn black-and-white photograph since early in the month. Put together, it shows two young explorers in the 1980s, labelled on the back *"T. & R.A., Jaipur, 1984"*. The Professor finally admits who she is, and his voice cracks a little. This is the moment the children start caring about him rather than just the puzzles.
 
-3. **"Rowan isn't stealing it, she's giving it away" (Day 17, Chapter III).** The thick book that arrived on Day 3 and has sat unopened for two weeks has a hidden compartment. Inside is Rowan's letter to the children, the long old key and a photograph of an empty, glowing space. She explains (briefly, warmly) that this is the fiftieth year, the Professor forgot, and she chose them. The book was in their house the whole time, which quietly sets up revelation 4.
+3. **"Rowan isn't stealing it, she's giving it away" (Day 17, Chapter III).** The thick book that arrived on Day 3 and has sat unopened for two weeks has a hidden compartment. Inside is Rowan's letter to the children, the long old key and a photograph of an empty, glowing space. She explains (briefly, warmly) that this is the fiftieth year, the Professor forgot, and she chose them. The book was in their house the whole time, which quietly sets up revelation 4: the answer was close to home all along.
 
-4. **"The Stone is here" (Day 21, Chapter IV).** The two wooden jigsaws the children have been assembling since 13 December are not a foreign map. Put together, they show a hand-drawn plan of **their own house**. The banknote route on the world map loops back to the UK; the last note in the Atlas is a British one. "Every road leads home."
+4. **"The Stone is here" (Day 21, Chapter IV).** The two wooden jigsaws the children have been assembling since 13 December are not a foreign map. Put together, they show a hand-drawn plan of **Grandma's house**, where the family spends Christmas Eve. The banknote route on the world map loops back to the UK; the last note in the Atlas is a British one. "Every road leads home, and at Christmas, home is wherever your family gathers."
 
 5. **"You are the Keepers" (24 December).** Inside the final container are the glowing Stone and a second old photograph: two children, aged eight and six, holding the same Stone in 1976 (just like Dylan and Flynn). The back says *"Agent Red and Agent Green, Keepers 1976 to 2026."* Then you take the 2026 photograph of your two holding it. That's the moment they'll remember.
 
@@ -108,7 +108,7 @@ See `05-objects-and-mechanics.md`.
 
 **Chapter III: The truth (13 to 18).** The jigsaw pieces begin to arrive, presented as "Rowan's map". Earlier equipment comes back with new uses (lenses, mirrors, figures). Hold the puzzle-egg day. The Professor slowly tells their story, one small memory per call, and admits he can't remember why they fell out. **Day 17:** the hollow book. **Day 18:** Rowan's first voice message, kind and a bit dry.
 
-**Chapter IV: Coming home (19 to 24).** The Engine is completed (Day 20). The jigsaw map is revealed as their house (Day 21). The Guardian is built (Day 22 or 23). The Professor finally calls Rowan off-stage. The children don't hear the call; they hear about it the next day ("We talked for three hours. I'd forgotten how much she laughs."). **Day 24:** the finale.
+**Chapter IV: Coming home (19 to 24).** The Engine is completed (Day 20). The jigsaw map is revealed as Grandma's house (Day 21). The Guardian is built (Day 22 or 23). The Professor finally calls Rowan off-stage. The children don't hear the call; they hear about it the next day ("We talked for three hours. I'd forgotten how much she laughs."). **Day 24:** the finale.
 
 ### Christmas Eve finale (about 40 minutes, late afternoon)
 
@@ -116,13 +116,13 @@ See `05-objects-and-mechanics.md`.
 2. **Two trails at once.** Blue wool and orange wool, each starting at the basket and winding to a separate part of the house. Each trail collects that child's final pieces: a last red-lens message, a last mirror message and the final digit card. Both trails have the same length and the same kinds of stops.
 3. **The meeting point.** The trails end at the same place, for example under the Christmas tree. Messages only make sense together: Blue's red-lens text gives the room, Orange's mirror text gives the place in that room.
 4. **The Keeper's Key and the Guardian.** The Guardian (dragon) is placed on the jigsaw map at the marked spot, and the symbols under the Court Figures confirm it. The long key opens nothing literally. Its silhouette matches a drawing on the jigsaw that shows exactly where to look.
-5. **The Stone.** A container that has been hidden since 30 November inside a blanket-wrapped box under Nick's bed (see the hiding place note below), unknown to the children. It is locked with both padlocks; each child opens their own with their final code. Inside, the Stone rests on a small battery LED puck, already switched on, so it glows in the dark box. The 1976 photograph is underneath. The Stone has to be lifted out by both children together (the Rule of Two).
+5. **The Stone.** A container hidden at Grandma's house before Christmas Eve (see the hiding place note below), unknown to the children. It is locked with both padlocks; each child opens their own with their final code. Inside, the Stone rests on a small battery LED puck, already switched on, so it glows in the dark box. The 1976 photograph is underneath. The Stone has to be lifted out by both children together (the Rule of Two).
 6. **The final call, two voices.** The Professor and Rowan together, bickering fondly about who gets the last biscuit. The Professor finds his spectacles on his head. They name your children as Keepers, 2026 to 2076, and translate the motto: "Every road leads home."
 7. **Certificates and the photograph.** Keeper certificates, then you take the 2026 photograph matching the 1976 one. Print it and put it in the field journals.
 
 **How did the Stone get into the house without a stranger coming in?** Rowan *posted* it in late November in a sealed parcel addressed to Dad, the Order's **Quartermaster**, with instructions to hide it without opening it. This is revealed in the final call: "And thank you to your Quartermaster for keeping it safe." It explains everything practical (deliveries, timing, why Dad is always around) and turns the boys' suspicion of Dad into part of the story rather than something that breaks it. **Decided:** Nick is the Quartermaster.
 
-**Hiding place (decided):** under Nick's bed, in a lidded box wrapped in a blanket, pushed to the middle against the wall. This fits the story (the Quartermaster hid it), the boys rarely go there, and it doesn't favour either boy's bed. The toilet cistern was rejected: water and electronics (the LED puck) don't mix, a heavy ceramic lid could crush fingers, and the boys would be lifting it at bedtime on Christmas Eve. Switch the LED on and check the battery during setup on the 24th.
+**Hiding place (decided 30 Nov):** the finale happens at **Grandma's house** on Christmas Eve. Nick hands the sealed box to Grandma on a visit beforehand (or arrives early on the 24th). Grandma hides it in a lidded box wrapped in a blanket under her bed, or in a spot she chooses that the boys never look. Story: Rowan sent it to the Quartermaster, who asked the one person the boys would never suspect to keep it safe. Grandma becomes a second secret helper and can hand over the final envelope ("This came for you two"). The cistern was rejected: water, the LED puck and a heavy lid. Switch the LED on and check the battery during setup on the 24th.
 
 ### Fairness built into the story
 

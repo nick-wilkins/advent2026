@@ -15,13 +15,13 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 | A05 Hollow book | Rowan's "Field Notes" (Landy book in a plain re-cover), unsigned, sealed with a paper band | Day 3 | Day 17: Rowan's letter, long key, the truth |
 | Torn photograph (printed) | Half each, from the study evidence | Days 5 and 9 | Day 12: identifies Rowan |
 | A08 Banknotes | Rowan's half of the Atlas of Notes | From Day 7 | Day 21: last note is British |
-| A11 Pestle and mortar | Professor's, in photos from Day 1 | About Day 10 | Mark underneath used in Chapter IV |
+| A11 Pestle and mortar (granite) | Professor's, in photos from Day 1 | About Day 10 | Mark underneath used in Chapter IV |
 | A09 Chess pieces | The Court Figures: carved guardians from the chamber where the Stone was once kept, brought home from the China stop. Agent Blue keeps the cream court, Agent Orange the red. | Chapter II, a few at a time | Placement puzzle on a printed 8×8 "chamber floor" (III); symbols under bases (IV) |
 | A03 Marble run | Cogwell's Meridian Engine, dismantled | Batches Days 7 to 19 | Day 20: complete, the Keepers' test |
-| B11 Wooden jigsaws | Rowan's map in pieces | From Day 13 | Day 21: it is their house |
+| B11 Wooden jigsaws | Rowan's map in pieces | From Day 13 | Day 21: it's Grandma's house |
 | B06 Long key | The Keeper's Key | Day 17 | Christmas Eve: silhouette matches the jigsaw |
 | A04 LEGO dragon | The Guardian | Day 22 or 23 | Guards the Stone from Christmas Eve |
-| A10 Skull egg | Rowan's puzzle egg, won from the Professor in 1981 | Chapter III | One cooperative day; role after inspection |
+| A10 Skull egg | Rowan's puzzle egg, won from the Professor in 1981 | Chapter III, at a weekend | Solving it frees the grey rod. Shared turns, with a parent hint card if they get stuck. A tiny label on the rod's tip is revealed only when it's fully out. Test that the label doesn't jam the maze. |
 | B05 Hydrometer | Professor's float glass | Chapter II | One "which sea?" experiment |
 | A06 Crystal | The Meridian Stone | Photos from Day 1; real only Day 24 | Finale, glowing on an LED puck |
 
@@ -66,6 +66,13 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 - The last note (Day 21) is British, e.g. a real £5.
 - On Christmas Eve the Atlas passes to the children to keep adding to.
 
+## The Evidence Board (corkboard, to buy)
+
+- Called the Order's **Incident Board**. It hangs in the kitchen from Day 1 or 2.
+- Photos, R.A.'s notes, evidence labels and the expedition map get pinned on it, with blue and orange wool linking clues. It is the boys' place to theorise and look back at earlier finds without any screens.
+- It shows progress at a glance, and the morning missions can say "add this to the board" (which takes no time).
+- Day 12: the completed torn photo goes in the centre. Day 21: the house map replaces the world map.
+
 ## Recurring mechanics
 
 - **Rule of Two:** everything comes in pairs or complementary halves (lenses, mirrors, photo halves, towers, jigsaws, padlocks, trails). No child ever holds a full answer alone.
@@ -81,6 +88,6 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 2. Simultaneous blue and orange wool trails from the basket, collecting each child's last red-lens message, mirror message and digit.
 3. Trails meet; combined messages give room plus spot.
 4. Guardian placed on the jigsaw map; Court Figure symbols confirm; long key silhouette marks the spot.
-5. Container hidden since 30 November under Nick's bed (blanket-wrapped box), locked with both padlocks. Stone glows on an LED puck; 1976 photo beneath. Both children lift it together.
+5. Container hidden at Grandma's (blanket-wrapped box, Grandma as secret helper), locked with both padlocks. Stone glows on an LED puck; 1976 photo beneath. Both children lift it together.
 6. Final call: Professor and Rowan together; spectacles on his head; children named Keepers 2026 to 2076; motto translated.
 7. Certificates; parent takes the 2026 photograph mirroring 1976.

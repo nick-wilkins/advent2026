@@ -46,6 +46,16 @@ It should feel like a real adventure that has come to find the children, not an 
 - Each child has an A5 **field journal**: banknote sleeves, stamps, photographs, symbols, evidence, notes, certificates. Optional keepsake, never homework.
 - **Outbox** (proposed in the story): reply slips left in the basket overnight; the next letter responds to them.
 
+## Household logistics (confirmed 30 Nov)
+
+- The boys wake at about 6:45 and leave for school at 8:00 to 8:15. **School-day missions take 20 minutes at most.**
+- **All setup happens the evening before**, so everything is ready when the boys wake. Nick's wife is around in the mornings too.
+- Missions run first thing in the morning, **indoors only** (the garden and shed are out: dark and possibly wet).
+- House: open-plan lounge and kitchen downstairs, joined by a hallway; stairs up to a corridor with four bedrooms. The boys have separate bedrooms. Wool trails follow Nick's judgement (no trip hazards on the stairs).
+- Weekends (5/6, 12/13, 19/20 Dec) and the school holidays (from about 19 Dec, assuming the usual UK term end) can hold longer missions: Engine builds, the skull egg, the LEGO Guardian.
+- Days away: Nick handles them as they come up.
+- **Christmas Eve: the family is at Grandma's (Nick's mum).** The finale runs there.
+
 ## Production stages
 
 | Stage | Scope | Status |

@@ -15,8 +15,8 @@ Shopping is complete. Don't propose purchases unless genuinely necessary. IDs ar
 | A07 | Uglinda Spy Kids Detective Set | Shared; see section D. |
 | A08 | Genuine foreign banknotes, about 50 countries | Nepal and India confirmed. **Not yet catalogued.** Never cut, write on or stick to them. May not fit 7 × 10cm bags unfolded. |
 | A09 | Carved resin chess set, Chinese style, red vs cream, **full 32 pieces** | The pawns are robed figures in conical hats; at least one piece is an elephant carrying a pagoda-style tower. Resin, so it's quite robust but the detail can chip; no throwing. Each boy gets one full colour of 16 (identical sets). Check whether the bases have felt that a symbol could hide under. |
-| A10 | Skull-pattern mechanical maze egg with rod | Only one: collaborative or equal turns. **Mechanism not yet inspected.** |
-| A11 | Decorated wooden pestle and mortar | Professor's equipment; photo prop; symbol underneath; supervised experiments. |
+| A10 | Skull-pattern mechanical maze egg with grey rod | Solving it frees the rod. Possibly tricky for a 6-year-old: use it at a weekend with shared turns. |
+| A11 | **Granite** pestle and mortar (replaces the wooden one) | Professor's equipment; photo reference for AI images; symbol sticker underneath; heavy, so keep grinding on a table. |
 
 ## B. Puzzle equipment
 
@@ -74,7 +74,11 @@ Shopping is complete. Don't propose purchases unless genuinely necessary. IDs ar
 
 Shared Order equipment. Children take turns with identical techniques; never one child gets the impressive items. Chemicals, glass and tools need supervision. **Don't use the tealight**; an adult uses a hairdryer if heat is ever needed. Don't shine UV in eyes.
 
-## E. Household items (unconfirmed)
+## E. Household items
+
+**Confirmed (30 Nov):** last year's two 3-digit padlocks and lockable box; colour printer; walkie-talkies; torches; magnets; dice; the boys' tablets (current ones, not spare); Bluetooth speaker; ElevenLabs account ready.
+**To buy:** corkboard plus pins: the Order's **Evidence Board** (see `05-objects-and-mechanics.md`).
+**Earlier list, still unconfirmed:**
 
 Last year's two 3-digit padlocks and lockable box; other boxes, locks and keys; torches; UV pens; compasses; binoculars; walkie-talkies; magnets; colour printer and paper; glue and double-sided tape; scissors and craft knife; cardboard; corkboard; dice; sand or rice; food colouring; bicarbonate of soda; lemon juice; fairy lights; clothes pegs; old phone; battery speaker. Propose common household items where sensible but don't assume.
 
