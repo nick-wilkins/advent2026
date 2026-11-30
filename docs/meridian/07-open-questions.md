@@ -22,8 +22,8 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - A05 Book: cavity size after hollowing.
 - Two small grey cube boxes in the collection photo: what are they?
 - A06 Crystal: glass or not; LED puck fits under it.
-- A07 Detective kit: contents confirmed; check the booklet for the exact activities.
-- A08 Banknotes (Nick is photographing them): full catalogue (country, denomination, imagery, fit in sleeves).
+- A07 Detective kit: unboxed. Ink pad, iodophor, swabs, brush and pH strips weren't visible; confirm they're in the box.
+- A08 Banknotes: first-pass catalogue in `02-inventory.md` section H. Unsure: possible China note, Czech, Colombia. Test which notes glow under the UV pen.
 - A09 Chess pieces: full 32-piece set confirmed; still need to know whether a symbol can hide under each base.
 - A10 Skull egg: how it opens or what solving releases.
 - B05 Instrument: confirm it is a hydrometer.

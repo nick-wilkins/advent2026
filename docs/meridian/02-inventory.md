@@ -47,18 +47,31 @@ Shopping is complete. Don't propose purchases unless genuinely necessary. IDs ar
 | C05 | 40 sheets cream A4 card, 160gsm | Cards, certificates, cipher wheels, maps |
 | C06 | 100 grip-seal evidence bags, 7 × 10cm | Clues, keys, small artefacts, printed labels |
 
-## D. Detective kit contents (STEM "Spy & Detective Experiments for Kids", confirmed from product photo)
+## D. Detective kit contents (STEM "Spy & Detective Experiments for Kids", unboxed 30 Nov)
 
-Black hat, white gloves, detective ID holder with badge card, magnifying glass, 6-square fingerprint record pad, blue ink pad, fingerprint brush, powder puffer (white bulb with blue nozzle), cornstarch, iodophor dropper bottle, cotton swabs, clear tape, lift tape strip, pipette, graduated sample tube, small metal dish, measuring tape, tweezers, evidence bags, six yellow evidence markers (1 to 6), caution tape, rear-view spy glasses, invisible-ink pen with built-in UV light, tealight, booklet (20+ activities).
+**Seen in the unboxing photo:** black hat, white gloves, detective ID holder with badge card, magnifying glass, 6-square fingerprint record pad, invisible-ink pen with UV light, roll of caution tape, clear tape, small metal dish, rear-view spy glasses, measuring tape, tweezers, cornstarch pot, graduated sample tube with blue cap, grey air-blower bulb with blue nozzle, a bundle of thin clear tubes (pipettes or swab sleeves), evidence bags, fold-up evidence markers, booklet.
+**Not visible, so treat as unconfirmed:** blue ink pad, iodophor bottle, cotton swabs, fingerprint brush, tealight, pH test strips (the booklet mentions them).
 
-Useful techniques this kit supports:
-- **UV invisible ink:** Rowan's secret second layer on ordinary-looking notes. The pen draws and reveals.
-- **Starch and iodine writing:** write in cornstarch paste; dab diluted iodophor and the writing turns dark blue-black. Good for one supervised science day. Iodophor stains.
-- **Fingerprints:** ink-pad prints on the record pad; dusting and lifting with powder, brush, puffer and tape.
-- **Rear-view glasses:** "who is behind you" games and spotting a planted clue.
-- **Tealight:** don't use it. If the booklet's heat-reveal ink is wanted, an adult uses a hairdryer instead.
+**Booklet activities (from photos) and how we can use them**
 
-Shared Order equipment. Children take turns with identical techniques; never one child gets the impressive items. Chemicals, glass, candles and tools need supervision; prefer alternatives to naked flames.
+| Activity | Use in the adventure |
+|---|---|
+| Recording fingerprints (ink pad, paper) | Study evidence: match prints on R.A.'s notes |
+| Evidence cards and caution tape | Taping off the "study" scene |
+| Spy glasses (rear-view mirrors) | Spotting a clue placed behind them |
+| Recording footprints (starch on dark floor) | A starch footprint left at a delivery, measured with the tape |
+| Footprint length to estimate height | Gives "the courier is about 1.7m tall"; fun, not vital |
+| Liquid pH detection | Only if strips turn up; otherwise skip |
+| Other evidence collection (gloves, tweezers, bags) | Every evidence day |
+| Questioning suspects and witnesses (case record cards) | Light touch only: the boys could "interview" the Quartermaster |
+| **Seeing ≠ Believing**: an arrow drawn on card reverses when seen through a glass of water | **Rowan's arrow**: an arrow card that points the wrong way until it's viewed through water. A great direction clue for the finale. |
+| **Invisible letters**: write in starch water, dab iodine to reveal | One science day. Iodine stains; do it on the metal dish or a tray. |
+| **Evidence vanish**: a message sealed in a zip bag disappears in a cup of water when seen from above | A message "hidden in plain sight": invisible from above, readable from the side |
+| Design your code (letter↔number substitution) | Base for the Order's cipher card |
+| Iodophor to check banknotes | **Never use on the collection.** Iodine marks notes. |
+| **UV mystery**: UV light shows hidden security marks on banknotes | Big win: many real notes have fluorescent features (fibres, numbers, emblems) that glow under UV. "Every note in the Atlas hides a secret only the Order's lamp can see." Safe and non-destructive. **Test each note under the pen first.** |
+
+Shared Order equipment. Children take turns with identical techniques; never one child gets the impressive items. Chemicals, glass and tools need supervision. **Don't use the tealight**; an adult uses a hairdryer if heat is ever needed. Don't shine UV in eyes.
 
 ## E. Household items (unconfirmed)
 
@@ -96,3 +109,22 @@ Known plots: *Buried Treasure* (a grandfather's "old map" of 50 buried gold piec
 ## G. Collection photo (30 Nov) notes
 
 The photo shows: basket, story book, marble run box, Landy book, sealed detective kit, round airmail postmark stickers, scratch-off stickers, airmail envelopes in two sizes, kraft notebooks, cream card, blue and orange wool, LEGO 31145, bingo cards, playing cards, two folding mirrors, the crystal (pink-violet faceted), keys in the screwdriver tray, brass fasteners, hydrometer tube, evidence bags, a small bag of red squares, and **two small grey cube boxes (unidentified; possibly the padlocks or the skull egg)**. Not in the photo: chess pieces, pestle and mortar, skull egg, banknotes, cable lock.
+
+## H. Banknotes (first pass from overview photo, 30 Nov)
+
+About 50 notes laid out. Identified with reasonable confidence:
+
+| Region | Notes seen |
+|---|---|
+| South Asia | **India** (several, including 50, 100, 500), **Nepal** (several, including a 50 with Everest and a 100 with a rhino) |
+| Middle East | **Saudi Arabia** (1 and 5 riyal), **UAE** (5 dirhams) |
+| Africa | **Uganda** (1000 and 5000 shillings) |
+| Turkey | 500,000 lira (old), 10 lira, 200 lira |
+| Europe | **Euro** €10, **Poland** 10 złoty, probably **Czech** 100 korun (pink, with a seal) |
+| South East Asia | **Thailand** 20 baht, **Indonesia** (2000 and 10000 rupiah and others) |
+| North America | **USA** $1 and $5, **Canada** $5 |
+| Central America | **Mexico** 20 pesos, **Guatemala** 10 quetzales and others, **Belize** ($20, $50 and others), **Nicaragua** 10 córdobas, **Costa Rica** 1000 colones |
+| South America | **Chile** 1000 pesos, probably **Colombia** 2000 pesos |
+
+**Unsure:** a grey-blue "5" (possibly China), a purple 10000 with a map, a 5000 with a portrait (possibly Iceland), a few worn brown notes. None of the route depends on them; a quick close-up would settle the China one.
+**British note:** none seen. Use a real £5 from a wallet for the final stop.

@@ -35,17 +35,28 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 
 ## The story route (A01 + A08)
 
-- **Rule:** an expedition stop must have (a) a story in the book from that country or region and (b) a banknote from it. The route is the overlap between the two.
-- On each stop day, the Professor's letter names that country's story: "Read the story of X tonight; Rowan always said it was the clue." This gives an optional bedtime read-aloud with no screens. A small detail from each story (an object, an animal, a number) can feed that day's puzzle.
-- All 22 stories and countries are listed in `02-inventory.md` section F. The final choice waits on the banknote photos.
-- **Fixed anchors (story-led):**
-  - **Britain, *Dick Whittington* (p106)** is the final stop on Day 21: the boy who turned back home. "Turn again" becomes the Day 21 clue phrase, alongside the British note.
-  - **Italy, *Buried Treasure* (p62)**, in Chapter III: an old map, digging, and treasure that isn't what you expect. It foreshadows the twist.
-  - **China, *The Ivory Wand* (p77)**: the Court Figures come from here.
-  - **India, *The Snake Charmer* (p51)**: the 1984 torn photograph was taken here (Indian note confirmed).
-  - ***The Musicians of Bremen* (Germany) or *Nail Soup* (Czech Republic)**: a teamwork story for an Engine-building day, if notes exist.
-- **Avoid:** *Baba Yaga, the Witch* (needlessly spooky at bedtime for a 6-year-old).
-- Pair stops geographically: on each stop day both boys go to neighbouring countries (for example India and Persia, or Italy and Greece), so the route still reads as one journey on the map.
+- **Rule:** each stop has a banknote and a story from that country **or the nearest story on the map**. The Professor's letter names the story: "Read the story of X tonight; Rowan always said it was the clue." Optional bedtime read-aloud, no screens. A detail from the story can feed that day's puzzle.
+- **Fairness:** at each stop both boys get a note from the same stop (two countries next to each other, or two notes from one country). Shared stops (Italy, Britain) have one note that goes into the shared Atlas, not either journal.
+- The route travels **eastward round the world and comes home**, which you can trace on the endpaper map.
+
+| # | Approx. day | Stop | Story (page) | Blue note | Orange note | Story job |
+|---|---|---|---|---|---|---|
+| 1 | 7 | Central Europe | *Nail Soup*, Czech Republic (p82) | Czech 100 Kč (if confirmed, otherwise €10) | Poland 10 zł | Sharing makes something from nothing: first Engine batch |
+| 2 | 8 | Turkey and Greece | *How the Turtle got its Shell* (p19) | Turkey 10 lira | Turkey 500,000 lira ("half a million!") | |
+| 3 | 9 | Arabia | *Leyla and the Lamp*, Persia (p11) | Saudi 5 riyal | UAE 5 dirhams | |
+| 4 | 10 | East Africa | *Stealing the Sun*, Africa (p94) | Uganda 5000 | Uganda 1000 | |
+| 5 | 12 | India and Nepal | *The Snake Charmer*, India (p51) | India | Nepal (Everest 50) | **Torn photo "Jaipur, 1984" is completed: Rowan revealed** |
+| 6 | 13 | South East Asia | *A Bag Full of Stories*, Cambodia (p123) | Thailand 20 baht | Indonesia 2000 | |
+| 7 | 14 | China | *The Ivory Wand* (p77) | China note if confirmed, otherwise Indonesia 10000 | as Blue | The Court Figures' origin |
+| 8 | 15 | Mexico | *The Singing Toad* (p45) | Mexico 20 pesos | Guatemala 10 quetzales | |
+| 9 | 16 | South America | *How Birds got Bright Feathers* (p28) | Chile 1000 | Colombia 2000 or Costa Rica 1000 | |
+| 10 | 18 | North America | *The Magic Doll* (p112) | Canada $5 | USA $5 | |
+| 11 | 19 | Italy | *Buried Treasure* (p62) | €10, shared | | An old map; the treasure isn't where you think. Foreshadows Day 21. |
+| 12 | 21 | **Britain** | *Dick Whittington* (p106) | £5, shared | | "Turn again": the road leads home |
+
+- Spare notes (Belize, Nicaragua, Costa Rica, extra India and Nepal) are good for padlock-code puzzles, UV tests and the final Atlas handover.
+- **Avoid** *Baba Yaga, the Witch* (needlessly spooky at bedtime for a 6-year-old).
+- Days are provisional until Stage 3 sets the full calendar.
 
 ## Atlas of Notes (A08)
 
