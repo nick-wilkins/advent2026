@@ -1,0 +1,464 @@
+"""Builds the daily print packs: python3 resources/print/build.py [day ...]
+
+Writes resources/print/day-NN.html and docs/meridian/print/day-NN.pdf.
+Artwork lives in resources/print/art. Day 1 is hand-laid in day-01.html.
+"""
+
+import html
+import math
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PRINT = ROOT / "resources/print"
+OUT = ROOT / "docs/meridian/print"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+NAVY = "#1d2d4f"
+BLUE = "#2f5d8a"
+ORANGE = "#c4581f"
+RED_INK = "#9b2a22"
+
+CSS = f"""
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Special+Elite&display=block');
+@page {{ size: A4; margin: 0; }}
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; color: {NAVY}; font-family: 'Special Elite', monospace; }}
+.sheet {{ width: 210mm; height: 297mm; padding: 10mm; position: relative; page-break-after: always; display: flex; flex-wrap: wrap; gap: 6mm; align-content: flex-start; justify-content: center; }}
+.foot {{ position: absolute; bottom: 5mm; left: 10mm; right: 10mm; font: 7pt system-ui, sans-serif; color: #999; display: flex; justify-content: space-between; }}
+.cut {{ outline: 0.15mm dashed #aaa; outline-offset: 1mm; position: relative; overflow: hidden; }}
+.serif {{ font-family: 'Cormorant Garamond', serif; }}
+.hand {{ font-family: 'Caveat', cursive; }}
+.parent {{ display: block; color: #222; font-family: Georgia, serif; font-size: 10.5pt; line-height: 1.4; }}
+.parent h1 {{ font-size: 17pt; margin: 0 0 2mm; }}
+.parent h2 {{ font-size: 10pt; margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: .08em; color: #555; }}
+.parent ol, .parent ul {{ margin: 0; padding-left: 6mm; }}
+.parent .note {{ background: #f3efe4; padding: 3mm 4mm; border-radius: 2mm; }}
+.parent table {{ border-collapse: collapse; margin-top: 1mm; }}
+.parent td, .parent th {{ border: 0.2mm solid #ccc; padding: 1mm 3mm; text-align: left; }}
+.codes {{ font: 700 16pt system-ui, sans-serif; letter-spacing: .1em; }}
+.card {{ border: 0.6mm solid {NAVY}; padding: 5mm; display: flex; flex-direction: column; gap: 2.5mm; background: transparent; }}
+.card.blue {{ border-color: {BLUE}; }}
+.card.orange {{ border-color: {ORANGE}; }}
+.card .inner {{ border: 0.25mm solid currentColor; padding: 4mm; height: 100%; display: flex; flex-direction: column; gap: 2.5mm; }}
+.emblem {{ display: block; margin: 0 auto; }}
+.banner {{ font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; text-align: center; color: #f4ecd8; padding: 1.2mm 3mm; }}
+.banner.navy {{ background: {NAVY}; }} .banner.blue {{ background: {BLUE}; }} .banner.orange {{ background: {ORANGE}; }}
+.stamp {{ position: absolute; font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: .1em; color: {RED_INK}; border: 0.6mm solid {RED_INK}; padding: .5mm 2mm; transform: rotate(-12deg); opacity: .85; }}
+.letter {{ width: 144mm; height: 210mm; background: url(art/letterhead.jpg) center / 100% 100% no-repeat; padding: 70mm 17mm 24mm; font-size: 10pt; line-height: 6.6mm; }}
+.letter.big {{ font-size: 14pt; line-height: 9mm; }}
+.letter p {{ margin: 0 0 1.5mm; }}
+.sign {{ font-family: 'Caveat', cursive; font-size: 22pt; }}
+.ps {{ margin-top: 2mm; }}
+.ps .line {{ display: inline-block; width: 85%; border-bottom: 0.3mm dotted {NAVY}; height: 6mm; vertical-align: bottom; }}
+.mirror {{ transform: scaleX(-1); display: inline-block; }}
+.label {{ border: 0.4mm solid {NAVY}; padding: 2.5mm 3.5mm; font-size: 9pt; display: flex; flex-direction: column; gap: 1mm; }}
+.label .t {{ font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 12pt; letter-spacing: .08em; text-transform: uppercase; }}
+.rule {{ border-top: 0.3mm solid currentColor; margin: 1mm 0; }}
+"""
+
+
+def esc(text):
+    return html.escape(text)
+
+
+def emblem(mm):
+    return f'<img class="emblem" src="art/emblem.png" style="width:{mm}mm">'
+
+
+def foot(day, n, total, left, right=""):
+    return f'<div class="foot"><span>Day {day} · sheet {n} of {total} · {esc(left)}</span><span>{esc(right)}</span></div>'
+
+
+def sheet(day, n, total, paper, body, note=""):
+    return f'<section class="sheet">{body}{foot(day, n, total, paper + " · print at 100%", note)}</section>'
+
+
+def parent_sheet(day, total, title, tonight, morning, codes=None, after=None, answers=None, needs=None):
+    parts = [f"<h1>Day {day}: {esc(title)}</h1>",
+             '<div class="note"><strong>Parent card. Do not leave out.</strong> Print every sheet at 100% / actual size, never "fit to page".</div>']
+    if codes:
+        rows = "".join(f"<tr><th>{esc(k)}</th><td class='codes'>{esc(v)}</td></tr>" for k, v in codes)
+        parts.append(f"<h2>Padlock codes (set tonight)</h2><table>{rows}</table>")
+    if needs:
+        parts.append("<h2>You need</h2><ul>" + "".join(f"<li>{x}</li>" for x in needs) + "</ul>")
+    parts.append("<h2>Tonight</h2><ol>" + "".join(f"<li>{x}</li>" for x in tonight) + "</ol>")
+    parts.append("<h2>Morning</h2><ol>" + "".join(f"<li>{x}</li>" for x in morning) + "</ol>")
+    if answers:
+        parts.append("<h2>Answers</h2><ul>" + "".join(f"<li>{x}</li>" for x in answers) + "</ul>")
+    if after:
+        parts.append("<h2>Afterwards</h2><ul>" + "".join(f"<li>{x}</li>" for x in after) + "</ul>")
+    return f'<section class="sheet parent">{"".join(parts)}{foot(day, 1, total, "plain paper", "parent card")}</section>'
+
+
+def letter(paragraphs, big=False, sign="T.", ps=True):
+    body = "".join(f"<p>{p}</p>" for p in paragraphs)
+    ps_html = '<div class="ps">P.S. <span class="line"></span></div>' if ps else ""
+    return f'<div class="letter cut{" big" if big else ""}">{body}<div class="sign">{esc(sign)}</div>{ps_html}</div>'
+
+
+def padlock_tags():
+    tag = lambda colour, name: (
+        f'<div class="card cut {colour}" style="width:40mm;height:60mm;padding:3mm;color:{BLUE if colour == "blue" else ORANGE}">'
+        f'<div class="inner" style="align-items:center;justify-content:center;text-align:center">'
+        f'<div style="width:5mm;height:5mm;border:0.3mm solid currentColor;border-radius:50%"></div>'
+        f'{emblem(18)}<div class="banner {colour}" style="font-size:9pt">{name}</div>'
+        f'<div style="font-size:7pt">This lock answers to {name} alone.</div></div></div>')
+    return tag("blue", "Agent Blue") + tag("orange", "Agent Orange")
+
+
+def red_noise(digits, width_mm, height_mm, seed, scale=1.0, title=""):
+    rnd = random.Random(seed)
+    w, h = width_mm, height_mm
+    strokes = []
+    reds = ["#e8343c", "#f05a5f", "#ff7a7a", "#d9262f", "#ff9a9a"]
+    for _ in range(int(230 * scale)):
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        pts = [f"{x:.1f},{y:.1f}"]
+        for _ in range(rnd.randint(3, 7)):
+            x += rnd.uniform(-9, 9)
+            y += rnd.uniform(-9, 9)
+            pts.append(f"{x:.1f},{y:.1f}")
+        strokes.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{rnd.choice(reds)}" stroke-width="{rnd.uniform(.5, 1.6):.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
+    decoys = []
+    for _ in range(int(14 * scale)):
+        decoys.append(f'<text x="{rnd.uniform(2, w - 8):.1f}" y="{rnd.uniform(8, h - 2):.1f}" font-size="{rnd.uniform(7, 13):.1f}" fill="{rnd.choice(reds)}" font-family="Special Elite" transform="rotate({rnd.uniform(-25, 25):.0f})">{rnd.randint(0, 9)}</text>')
+    size = h * 0.42
+    gap = w / (len(digits) + 1)
+    message = "".join(
+        f'<text x="{gap * (i + 1):.1f}" y="{h * 0.62:.1f}" font-size="{size:.1f}" text-anchor="middle" fill="#14b4dc" font-family="Special Elite" font-weight="700">{esc(d)}</text>'
+        for i, d in enumerate(digits))
+    return (f'<svg viewBox="0 0 {w} {h}" width="{w}mm" height="{h}mm" xmlns="http://www.w3.org/2000/svg">'
+            f'{"".join(strokes[:40])}{message}{"".join(decoys)}{"".join(strokes[40:])}</svg>')
+
+
+def red_noise_text(lines, width_mm, height_mm, seed, size=7.0):
+    rnd = random.Random(seed)
+    w, h = width_mm, height_mm
+    reds = ["#e8343c", "#f05a5f", "#ff7a7a", "#d9262f", "#ff9a9a"]
+    strokes = []
+    for _ in range(260):
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        pts = [f"{x:.1f},{y:.1f}"]
+        for _ in range(rnd.randint(3, 6)):
+            x += rnd.uniform(-7, 7)
+            y += rnd.uniform(-7, 7)
+            pts.append(f"{x:.1f},{y:.1f}")
+        strokes.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{rnd.choice(reds)}" stroke-width="{rnd.uniform(.4, 1.2):.2f}" stroke-linecap="round"/>')
+    top = (h - len(lines) * size * 1.35) / 2 + size
+    text = "".join(
+        f'<text x="{w / 2:.1f}" y="{top + i * size * 1.35:.1f}" font-size="{size}" text-anchor="middle" fill="#14b4dc" font-family="Caveat" font-weight="700">{esc(line)}</text>'
+        for i, line in enumerate(lines))
+    return f'<svg viewBox="0 0 {w} {h}" width="{w}mm" height="{h}mm" xmlns="http://www.w3.org/2000/svg">{"".join(strokes[:60])}{text}{"".join(strokes[60:])}</svg>'
+
+
+def specimen(ring_text, size_mm, font_mm, colour):
+    r = size_mm / 2
+    rose = []
+    for i in range(16):
+        a = math.radians(i * 22.5 - 90)
+        long = r * (0.62 if i % 4 == 0 else 0.42 if i % 2 == 0 else 0.3)
+        tip = (r + long * math.cos(a), r + long * math.sin(a))
+        left = (r + r * 0.07 * math.cos(a - math.pi / 2), r + r * 0.07 * math.sin(a - math.pi / 2))
+        right = (r + r * 0.07 * math.cos(a + math.pi / 2), r + r * 0.07 * math.sin(a + math.pi / 2))
+        fill = NAVY if i % 2 == 0 else "none"
+        rose.append(f'<polygon points="{left[0]:.2f},{left[1]:.2f} {tip[0]:.2f},{tip[1]:.2f} {right[0]:.2f},{right[1]:.2f} {r},{r}" fill="{fill}" stroke="{NAVY}" stroke-width="0.25"/>')
+    rings = "".join(f'<circle cx="{r}" cy="{r}" r="{r * k:.2f}" fill="none" stroke="{NAVY}" stroke-width="{w}"/>' for k, w in [(0.97, .5), (0.92, .2), (0.8, .2), (0.7, .35)])
+    hatch = "".join(f'<line x1="{r + r * 0.71 * math.cos(math.radians(d)):.2f}" y1="{r + r * 0.71 * math.sin(math.radians(d)):.2f}" x2="{r + r * 0.79 * math.cos(math.radians(d)):.2f}" y2="{r + r * 0.79 * math.sin(math.radians(d)):.2f}" stroke="{NAVY}" stroke-width="0.15"/>' for d in range(0, 360, 3))
+    path_r = r * 0.86
+    star = f'<text x="{r}" y="{r - r * 0.97 + 4:.2f}" font-size="5" text-anchor="middle" fill="{colour}">★</text>'
+    return (f'<svg viewBox="0 0 {size_mm} {size_mm}" width="{size_mm}mm" height="{size_mm}mm" xmlns="http://www.w3.org/2000/svg">'
+            f'<defs><path id="ring{font_mm}" d="M {r},{r - path_r} a {path_r},{path_r} 0 1,1 -0.01,0"/></defs>'
+            f'{rings}{hatch}{"".join(rose)}'
+            f'<text font-size="{font_mm}" font-family="Special Elite" fill="{NAVY}" letter-spacing="0.08"><textPath href="#ring{font_mm}" startOffset="1%">{esc(ring_text)}</textPath></text>'
+            f'{star}</svg>')
+
+
+def fingerprint(seed, kind, size_mm=34, colour="#1c1c1c"):
+    rnd = random.Random(seed)
+    c = size_mm / 2
+    paths = []
+    for i in range(1, 22):
+        rx = i * (0.78 if kind == "whorl" else 0.9)
+        ry = i * (1.02 if kind == "whorl" else 0.8)
+        start = rnd.uniform(0, 60)
+        if kind == "whorl":
+            sweep = 360 - rnd.uniform(25, 70)
+        else:
+            start, sweep = 200 + rnd.uniform(-8, 8), 300 + rnd.uniform(-15, 15)
+        pts = []
+        steps = 90
+        for s in range(steps + 1):
+            t = math.radians(start + sweep * s / steps)
+            wobble = 1 + 0.035 * math.sin(t * 3 + seed) + 0.02 * math.sin(t * 7 + i)
+            x = c + rx * wobble * math.cos(t) + (i * 0.12 if kind == "loop" else 0)
+            y = c + ry * wobble * math.sin(t) - (i * 0.25 if kind == "loop" else 0)
+            pts.append(f"{x:.2f},{y:.2f}")
+        paths.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{colour}" stroke-width="0.5" stroke-linecap="round" opacity="{rnd.uniform(.7, .95):.2f}"/>')
+    for _ in range(14):
+        x, y = c + rnd.uniform(-c * .7, c * .7), c + rnd.uniform(-c * .8, c * .8)
+        paths.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{rnd.uniform(.3, .7):.2f}" fill="#f4ecd8"/>')
+    return (f'<svg viewBox="0 0 {size_mm} {size_mm * 1.25}" width="{size_mm}mm" height="{size_mm * 1.25}mm" xmlns="http://www.w3.org/2000/svg">'
+            f'<defs><clipPath id="fp{seed}"><ellipse cx="{c}" cy="{c * 1.15}" rx="{c * .82}" ry="{c * 1.12}"/></clipPath></defs>'
+            f'<g clip-path="url(#fp{seed})" transform="translate(0,{c * .15})">{"".join(paths)}</g></svg>')
+
+
+def simple_card(colour, title, body, width=90, height=None, stamp=None, banner_colour=None):
+    style = f"width:{width}mm;" + (f"height:{height}mm;" if height else "")
+    stamp_html = f'<div class="stamp" style="top:6mm;right:5mm;font-size:9pt">{esc(stamp)}</div>' if stamp else ""
+    return (f'<div class="card cut {colour}" style="{style}color:{NAVY}">{stamp_html}<div class="inner">'
+            f'{emblem(16)}<div class="banner {banner_colour or colour if colour != "plain" else "navy"}" style="font-size:10pt">{title}</div>{body}</div></div>')
+
+
+def biscuit_card(number, country, biscuit, score, note):
+    return (f'<div class="card cut" style="width:85mm;height:55mm;padding:3mm"><div class="inner" style="gap:1mm">'
+            f'<div class="serif" style="font-weight:700;font-size:11pt;letter-spacing:.1em;text-align:center">THE THISTLEWICK BISCUIT RANKINGS</div>'
+            f'<div style="text-align:center;font-size:8pt">Entry No. {number}</div><div class="rule"></div>'
+            f'<div style="font-size:10pt"><b>Country:</b> {esc(country)}<br><b>Biscuit:</b> {esc(biscuit)}<br><b>Score:</b> {esc(score)}</div>'
+            f'<div class="hand" style="font-size:14pt;line-height:1">{esc(note)}</div></div></div>')
+
+
+def page(title, sections):
+    return (f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{esc(title)}</title>'
+            f'<style>{CSS}</style></head><body>{"".join(sections)}</body></html>')
+
+
+# ---------------------------------------------------------------- days
+
+def day02():
+    total = 5
+    blue_letter = letter([
+        "Agent Blue,",
+        "Your oath arrived safely. The Order is honoured.",
+        "The basket holds our <b>Field Kit</b>. Two agents, one kit: look after it together.",
+        "Also enclosed: the Order's <b>Atlas</b>. Every scroll on its map is a place the Order has been. Some I have visited twice. One I fell off.",
+        "Your first test with the kit: the card marked SPECIMEN hides three tiny numbers. Use the magnifying glass. Start at the star and read clockwise.",
+        "Your three numbers open the BLUE lock. Agent Orange's open the other. Neither works alone.",
+    ])
+    orange_letter = letter([
+        "Agent Orange,",
+        "I got your oath. Thank you!",
+        "Look at your SPECIMEN card.",
+        "Find 3 tiny numbers.",
+        "Use the magnifying glass.",
+        "Start at the star. Go round.",
+        "Your numbers open the ORANGE lock.",
+    ], big=True)
+    blue_spec = specimen("THE ORDER OF THE LOST MERIDIAN · SPECIMEN 4 · TWO MUST TRAVEL · 1 · TWO MUST FIND · TWO MUST KEEP · 7 · OMNIS VIA DOMUM DUCIT · THE ORDER OF THE LOST MERIDIAN · TWO MUST TRAVEL · TWO MUST FIND · TWO MUST KEEP · OMNIS VIA DOMUM DUCIT · EST. MDCCCXCVIII ·", 78, 0.95, BLUE)
+    orange_spec = specimen("LOOK · CLOSELY · 2 · AGENT · ORANGE · 8 · LOOK · CLOSELY · 3 · THE · LOST · MERIDIAN · ", 78, 2.1, ORANGE)
+    spec_card = lambda colour, svg, who: (
+        f'<div class="card cut {colour}" style="width:92mm;color:{NAVY}"><div class="inner" style="align-items:center">'
+        f'<div class="banner {colour}" style="font-size:10pt;width:100%">Specimen · {who}</div>{svg}'
+        f'<div style="font-size:7.5pt;text-align:center">Order Field Kit · Exercise 1 · magnification required</div></div></div>')
+    kit_tag = simple_card("plain", "Order Field Kit", '<div style="text-align:center;font-size:9pt">Property of Agent Blue <i>and</i> Agent Orange.<br>Shared equipment. Handle with care.<br>Do not shine the lamp in anyone&#39;s eyes.</div>', width=70)
+    atlas_note = simple_card("plain", "The Order's Atlas", '<div style="font-size:9pt">Every scroll on this map marks a place the Order has been, and a story the Keepers carried home.<br><br>Keep it in the basket. You will need it.</div><div class="sign" style="font-size:16pt">T.</div>', width=70)
+    box_note = simple_card("plain", "Field mirrors", '<div style="font-size:10pt;text-align:center">Every explorer needs to see behind them.<br>One each. Keep them in your journal.</div><div class="sign" style="font-size:16pt;text-align:center">T.</div>', width=80)
+    return [
+        parent_sheet(2, total, "Wednesday 2 December: The Field Kit",
+                     codes=[("Blue lock", "417"), ("Orange lock", "283")],
+                     needs=["Detective kit (A07)", "The Usborne Atlas (A01)", "Two field mirrors (B09)", "Lockable box and both padlocks"],
+                     tonight=["Read last night's Outbox slips and write one line on each letter's P.S. answering something they wrote.",
+                              "Cut out the padlock tags and tie them on: blue tag on the 417 lock, orange tag on the 283 lock.",
+                              "Box: the two mirrors and the 'Field mirrors' note. Lock it with both padlocks.",
+                              "Basket: the detective kit with the Field Kit tag, the Atlas with its note tucked in at the endpaper map, both letters, both specimen cards, the locked box."],
+                     morning=["They read their own letters. Each uses the magnifying glass on their specimen card, reading clockwise from the star.",
+                              "Each opens their own lock; the box opens only with both.",
+                              "With the kit's ink pad, each puts a thumbprint in the Fingerprint box of their agent card. Agent cards go in their journals."],
+                     answers=["Blue: 4, 1, 7 in tiny print around the ring (417).", "Orange: 2, 8, 3 in the larger ring (283)."]),
+        sheet(2, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
+        sheet(2, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
+        sheet(2, 4, total, "cream card", spec_card("blue", blue_spec, "Agent Blue") + spec_card("orange", orange_spec, "Agent Orange") + padlock_tags(), "Specimen cards · padlock tags (keep all month)"),
+        sheet(2, 5, total, "cream card", kit_tag + atlas_note + box_note, "Kit tag · Atlas note · box note"),
+    ]
+
+
+def day03():
+    total = 3
+    mirror = lambda colour, text, size: (
+        f'<div class="card cut {colour}" style="width:92mm;height:62mm;color:{NAVY}"><div class="inner" style="align-items:center;justify-content:center">'
+        f'<div class="banner {colour}" style="font-size:9pt;width:100%"><span class="mirror">Read me in a mirror</span></div>'
+        f'<div class="mirror" style="font-size:{size}pt;text-align:center;line-height:1.25">{text}</div></div></div>')
+    seal = (f'<div class="card cut" style="width:120mm;height:42mm;border-color:{RED_INK};color:{RED_INK}"><div class="inner" style="justify-content:center;text-align:center">'
+            f'<div class="hand" style="font-size:20pt;line-height:1.05">Sealed by R.A.<br>To be opened by Agent Blue and Agent Orange together,<br>and only when I say.</div></div></div>')
+    parcel_label = simple_card("plain", "Do not open", '<div style="text-align:center;font-size:11pt">To Agent Blue<br>and Agent Orange</div><div class="hand" style="text-align:center;font-size:15pt">by hand</div>', width=80, stamp="FRAGILE")
+    peek = (f'<div class="card cut" style="width:95mm;height:55mm;color:{NAVY}"><div class="inner" style="justify-content:center;text-align:center">'
+            f'<div class="hand" style="font-size:19pt;line-height:1.1">I knew you&#39;d peek.<br>I would have too.<br>Close it up and wait for my signal.<br>R.A.</div></div></div>')
+    inner = (f'<div class="card cut" style="width:95mm;height:40mm;color:{NAVY}"><div class="inner" style="justify-content:center;text-align:center">'
+             f'<div class="serif" style="font-size:14pt;font-weight:700">FOR THE KEEPERS</div><div class="hand" style="font-size:16pt">Not yet.</div></div></div>')
+    bag = lambda colour, text: (f'<div class="label cut" style="width:62mm;border-color:{BLUE if colour == "blue" else ORANGE}">'
+                                f'<div class="t">Evidence</div><div>Item: {text}</div><div>Recovered by: Agent {colour.title()}</div><div>Case: The Study, 28 Nov</div></div>')
+    return [
+        parent_sheet(3, total, "Thursday 3 December: The sealed parcel",
+                     needs=["The hollowed book (A05) wrapped as in 05-objects: brown paper, string crossways", "Two evidence bags (C06)", "Photos 'day03-window' and 'day03-lock' from ChatGPT, printed 6 x 4 in (or 10 x 7 cm to fit the bags)"],
+                     tonight=["Build the parcel (once): inside the book cavity, the inner envelope labelled FOR THE KEEPERS, with the 'I knew you'd peek' note on top of it. Wrap, tie crossways, put the R.A. seal across the knot, stick the DO NOT OPEN label on top.",
+                              "Window photo in an evidence bag with Blue's label, under the sofa cushions. Lock photo in a bag with Orange's label, in the fridge.",
+                              "Basket: the parcel and both mirror cards. Arm the iPad."],
+                     morning=["Ring Day 3 'About that parcel'.",
+                              "Each reads their mirror card with their field mirror and fetches their evidence.",
+                              "Photos go on the Incident Board (or in journals until Saturday). The parcel lives next to the board, in plain view, unopened."],
+                     answers=["Blue: LOOK UNDER THE SOFA CUSHIONS.", "Orange: IN THE FRIDGE.", "Both photos show nothing was forced. Let them notice; don't tell them."]),
+        sheet(3, 2, total, "cream card", mirror("blue", "LOOK UNDER<br>THE SOFA<br>CUSHIONS", 26) + mirror("orange", "IN THE<br>FRIDGE", 40) + bag("blue", "Photograph, study window") + bag("orange", "Photograph, case lock"), "Mirror cards · evidence labels"),
+        sheet(3, 3, total, "cream card", seal + parcel_label + peek + inner, "Parcel seal · label · inside notes (keep inside until Day 17)"),
+    ]
+
+
+def day04():
+    total = 4
+    frame = lambda colour, name: (
+        f'<div class="card cut {colour}" style="width:70mm;height:90mm;color:{NAVY}"><div class="inner" style="align-items:center;text-align:center">'
+        f'<div class="banner {colour}" style="font-size:9pt;width:100%">{name}</div>'
+        f'<div style="width:54mm;height:54mm;border:0.6mm solid {NAVY};display:flex;align-items:center;justify-content:center;font:7pt system-ui;color:#999">cut out this square,<br>glue the red lens behind</div>'
+        f'<div style="font-size:8pt">Thistlewick lens, 1976<br>Agent Red issue</div></div></div>')
+    blue_letter = letter([
+        "Agent Blue,",
+        "Enclosed: my old lenses. Red, because in 1976 I was <b>Agent Red</b>. I was six. I wore them everywhere, including the bath.",
+        "Red lenses see what ordinary eyes cannot. Hold yours over the scribbled card and look for the blue numbers hiding underneath.",
+        "Blue lock, as before.",
+        "There is something in the box from my travels. Score it honestly.",
+    ])
+    orange_letter = letter([
+        "Agent Orange,",
+        "These are my old red lenses.",
+        "Hold yours over the messy card.",
+        "Numbers will appear!",
+        "They open the ORANGE lock.",
+    ], big=True)
+    card = lambda colour, digits, seed: (
+        f'<div class="card cut {colour}" style="width:92mm;color:{NAVY}"><div class="inner" style="align-items:center">'
+        f'<div class="banner {colour}" style="font-size:9pt;width:100%">Intercepted · Agent {colour.title()}</div>'
+        f'{red_noise(digits, 78, 46, seed)}<div style="font-size:7.5pt">View through a red lens</div></div></div>')
+    return [
+        parent_sheet(4, total, "Friday 4 December: Thistlewick's lenses",
+                     codes=[("Blue lock", "952"), ("Orange lock", "614")],
+                     needs=["Two of the red squares (B10)", "Two biscuits (shortbread if you have it)", "Glue"],
+                     tonight=["TEST FIRST: look at the noise cards through a red square. If the digits don't pop, print sheet 4 again with the printer's colour setting on 'vivid' or 'photo'.",
+                              "Cut out the lens frames, cut the window out of each, glue a red square behind.",
+                              "Box: two biscuits and Biscuit Ranking card No. 1. Lock with 952 (blue) and 614 (orange).",
+                              "Basket: both letters, both lenses, both noise cards, the box."],
+                     morning=["Each finds their digits through their lens, opens their lock, and they share the biscuits.", "The lenses live in their journals: they come back all month."],
+                     answers=["Blue: 9 5 2.", "Orange: 6 1 4."]),
+        sheet(4, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
+        sheet(4, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
+        sheet(4, 4, total, "cream card", frame("blue", "Agent Blue") + frame("orange", "Agent Orange") + card("blue", "952", 4) + card("orange", "614", 5) + biscuit_card(1, "Scotland", "Shortbread", "8 out of 10", "Humphrey ate the rest."), "Lens frames · red-noise cards · biscuit card"),
+    ]
+
+
+def day05():
+    total = 4
+    header = (f'<div class="cut" style="width:190mm;height:45mm;border:0.8mm solid {NAVY};display:flex;align-items:center;justify-content:center;gap:8mm">'
+              f'{emblem(32)}<div style="text-align:center"><div class="serif" style="font-size:30pt;font-weight:700;letter-spacing:.12em">INCIDENT BOARD</div>'
+              f'<div style="font-size:11pt">Case: The Meridian Stone · Opened 5 December</div></div>{emblem(32)}</div>')
+    box_label = (f'<div class="cut" style="width:150mm;height:70mm;border:0.8mm solid {NAVY};padding:6mm;position:relative">'
+                 f'<div class="stamp" style="top:8mm;right:8mm;font-size:16pt">EVIDENCE</div>'
+                 f'<div class="serif" style="font-size:26pt;font-weight:700">STUDY, 28 NOV</div>'
+                 f'<div style="font-size:11pt;margin-top:3mm">Sealed at the scene by Prof. A. Thistlewick.<br>To be opened by Agents Blue and Orange only.<br>Tape off the scene before opening.</div></div>')
+    case_file = lambda colour, lines: simple_card(colour, f"Case file · Agent {colour.title()}", f'<div style="font-size:{9 if colour == "blue" else 12}pt;line-height:1.6">{lines}</div>', width=92, height=95)
+    chart_rows = "".join(f"<tr><td>{l} cm</td><td>about {h}</td></tr>" for l, h in [(22, "1.45 m"), (24, "1.55 m"), (26, "1.65 m"), (27, "1.70 m"), (28, "1.75 m"), (30, "1.85 m"), (32, "1.95 m")])
+    chart = simple_card("plain", "Footprint to height", f'<div style="font-size:9pt">Measure the footprint from heel to toe.<table style="width:100%;margin-top:2mm;border-collapse:collapse">{chart_rows}</table></div>', width=70)
+    lifted = (f'<div class="card cut" style="width:70mm;color:{NAVY}"><div class="inner" style="align-items:center">'
+              f'<div class="banner navy" style="font-size:9pt;width:100%">Lifted print</div>{fingerprint(11, "whorl")}'
+              f'<div style="font-size:8pt;text-align:center">Recovered from the glass case<br>28 November · not yet identified</div></div></div>')
+    bag = lambda colour, text: (f'<div class="label cut" style="width:62mm;border-color:{BLUE if colour == "blue" else ORANGE}">'
+                                f'<div class="t">Evidence</div><div>Item: {text}</div><div>Recovered by: Agent {colour.title()}</div><div>Case: The Study, 28 Nov</div></div>')
+    return [
+        parent_sheet(5, total, "Saturday 5 December: The evidence box (about 40 minutes)",
+                     needs=["Corkboard and pins (the Incident Board)", "A cardboard box, the kit's caution tape and evidence markers", "Cornflour (or the kit's cornstarch) and a dark tray or mat", "Torn photo piece 1 (from ChatGPT image 'day05-jaipur-1984', left third), in an evidence bag"],
+                     tonight=["Pin the INCIDENT BOARD header to the top of the corkboard and hang it in the kitchen.",
+                              "Evidence box: stick on the box label. Inside: evidence markers, both case files, the footprint chart, Orange's bag (torn photo piece 1), Blue's bag (the lifted print card). Tape it shut.",
+                              "Footprint: press a large adult shoe (not your usual) into cornflour on the tray and set it by the basket, or do this before they come down.",
+                              "Basket: the evidence box, caution tape on top."],
+                     morning=["Tape off the scene (basket) with caution tape. Put evidence markers by the footprint.",
+                              "Blue measures the footprint length, Orange measures the width, then together they read the height off the chart.",
+                              "Open the box. Each opens their own evidence bag. Pin everything on the board, linking clues with blue and orange wool."],
+                     answers=["There is no right height: whatever they measure, read it off the chart. 'The courier is about 1.7 m tall' is fine.", "Orange's photo piece shows only a pink wall, an elbow and a hat. Don't explain it."]),
+        sheet(5, 2, total, "cream card or plain paper", header + box_label, "Incident Board header · evidence box label"),
+        sheet(5, 3, total, "cream card",
+              case_file("blue", "Find: one footprint.<br>Measure: heel to toe.<br>Your evidence bag holds something lifted from the case. Pin it on the board.<br>Question: who has been here?")
+              + case_file("orange", "Find the footprint.<br>Measure how wide.<br>Open your evidence bag.<br>Pin it on the board.")
+              + chart + lifted, "Case files · footprint chart · lifted print"),
+        sheet(5, 4, total, "cream card", bag("blue", "Lifted fingerprint") + bag("orange", "Torn photograph, piece 1"), "Evidence labels"),
+    ]
+
+
+def day06():
+    total = 5
+    blue_letter = letter([
+        "Agent Blue,",
+        "I have been accused, by Humphrey, of being the thief. Ridiculous. To rule me out, enclosed is my own fingerprint.",
+        "Compare three prints: yours, mine, and the one lifted from the case. Then answer the evidence form. Each answer has a number.",
+        "Blue lock.",
+        "Once the box is open, ring me. Well. I'll ring you.",
+    ])
+    orange_letter = letter([
+        "Agent Orange,",
+        "Here is MY fingerprint.",
+        "Is it the same as the one from the case?",
+        "Answer the 3 questions.",
+        "Each answer has a number.",
+    ], big=True)
+    prof_print = (f'<div class="card cut" style="width:70mm;color:{NAVY}"><div class="inner" style="align-items:center">'
+                  f'<div class="banner navy" style="font-size:9pt;width:100%">Prof. A. Thistlewick</div>{fingerprint(23, "loop")}'
+                  f'<div style="font-size:8pt;text-align:center">Right thumb · taken under protest</div></div></div>')
+
+    def form(colour, questions, size):
+        rows = ""
+        for q, options in questions:
+            opts = " ".join(f'<span style="display:inline-block;border:0.3mm solid {NAVY};border-radius:2mm;padding:0.5mm 2.5mm;margin:1mm 1.5mm 0 0">{o}</span>' for o in options)
+            rows += f'<div style="margin-bottom:3mm"><div>{q}</div><div>{opts}</div></div>'
+        return simple_card(colour, f"Evidence form · Agent {colour.title()}", f'<div style="font-size:{size}pt">{rows}<div style="font-size:8pt">Circle one answer each. The numbers, in order, open your lock.</div></div>', width=92)
+
+    blue_form = form("blue", [
+        ("1. Was the study window forced?", ["Yes 4", "No 7"]),
+        ("2. Was the case lock forced?", ["Yes 9", "No 3"]),
+        ("3. Does the lifted print match the Professor?", ["Yes 2", "No 8"]),
+    ], 10)
+    orange_form = form("orange", [
+        ("1. Was the window broken? 🪟", ["Yes 6", "No 1"]),
+        ("2. Was the lock broken? 🔒", ["Yes 9", "No 2"]),
+        ("3. Same fingerprint as the Professor? 👆", ["Yes 3", "No 5"]),
+    ], 13)
+    ra_lines = ["Good. You found the first door.", "He'll say I'm a thief. Let him.", "Keep going, both of you. Together.", "R.A."]
+    ra_svg = red_noise_text(ra_lines, 136, 78, 66, size=9)
+    ra_note = (f'<div class="card cut" style="width:150mm;color:{NAVY}"><div class="inner" style="align-items:center">'
+               f'{ra_svg}'
+               f'<div style="font-size:7.5pt">Found inside the box. Nobody put it there. Use a red lens.</div></div></div>')
+    outbox = lambda colour: simple_card(colour, "The Outbox", f'<div style="font-size:{10 if colour == "blue" else 13}pt">Question from the Professor:<br><b>Who do you think R.A. is?</b></div><div style="height:30mm;border:0.3mm dashed {NAVY};margin-top:2mm"></div><div style="font-size:8pt">Return to the basket tonight.</div>', width=92)
+    return [
+        parent_sheet(6, total, "Sunday 6 December: The thief wants to be followed",
+                     codes=[("Blue lock", "738"), ("Orange lock", "125")],
+                     tonight=["Box: R.A.'s note (red noise). Lock it: 738 blue, 125 orange.",
+                              "Basket: both letters, the Professor's print card, both evidence forms, the box, both Outbox slips.",
+                              "Arm the iPad."],
+                     morning=["They compare the lifted print (on the board) with their own and the Professor's. It matches nobody.",
+                              "Each fills in their form; the 'No' answers give the code.",
+                              "Box: R.A.'s note, read with the red lenses. Then ring Day 6 'The thief wants to be followed'.",
+                              "Outbox slips: 'Who do you think R.A. is?' back in the basket. Pin the note in the middle of the board."],
+                     answers=["Blue: No 7, No 3, No 8 = 738.", "Orange: No 1, No 2, No 5 = 125."]),
+        sheet(6, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
+        sheet(6, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
+        sheet(6, 4, total, "cream card", blue_form + orange_form + prof_print, "Evidence forms · the Professor's print"),
+        sheet(6, 5, total, "cream card", ra_note + outbox("blue") + outbox("orange"), "R.A.'s first note · Outbox slips"),
+    ]
+
+
+DAYS = {2: day02, 3: day03, 4: day04, 5: day05, 6: day06}
+
+
+def build(day):
+    name = f"day-{day:02d}"
+    html_path = PRINT / f"{name}.html"
+    html_path.write_text(page(f"Day {day} print pack", DAYS[day]()))
+    pdf = OUT / f"{name}.pdf"
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000",
+                    f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
+    if not pdf.exists() or pdf.stat().st_mtime < html_path.stat().st_mtime:
+        raise SystemExit(f"PDF not written for day {day}")
+    print(pdf.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    for d in [int(a) for a in sys.argv[1:]] or sorted(DAYS):
+        build(d)
