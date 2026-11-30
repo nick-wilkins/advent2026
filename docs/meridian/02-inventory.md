@@ -50,7 +50,8 @@ Shopping is complete. Don't propose purchases unless genuinely necessary. IDs ar
 ## D. Detective kit contents (STEM "Spy & Detective Experiments for Kids", unboxed 30 Nov)
 
 **Seen in the unboxing photo:** black hat, white gloves, detective ID holder with badge card, magnifying glass, 6-square fingerprint record pad, invisible-ink pen with UV light, roll of caution tape, clear tape, small metal dish, rear-view spy glasses, measuring tape, tweezers, cornstarch pot, graduated sample tube with blue cap, grey air-blower bulb with blue nozzle, a bundle of thin clear tubes (pipettes or swab sleeves), evidence bags, fold-up evidence markers, booklet.
-**Not visible, so treat as unconfirmed:** blue ink pad, iodophor bottle, cotton swabs, fingerprint brush, tealight, pH test strips (the booklet mentions them).
+**Confirmed in a second photo:** blue ink pad, iodophor (10ml dropper bottle), cotton swabs, two plastic pipettes, latex gloves, tealight, a strip of pH test papers.
+**Still not seen:** fingerprint brush. Use a soft make-up brush if it's missing.
 
 **Booklet activities (from photos) and how we can use them**
 
@@ -61,7 +62,7 @@ Shopping is complete. Don't propose purchases unless genuinely necessary. IDs ar
 | Spy glasses (rear-view mirrors) | Spotting a clue placed behind them |
 | Recording footprints (starch on dark floor) | A starch footprint left at a delivery, measured with the tape |
 | Footprint length to estimate height | Gives "the courier is about 1.7m tall"; fun, not vital |
-| Liquid pH detection | Only if strips turn up; otherwise skip |
+| Liquid pH detection (strips confirmed) | A "mystery samples" science day: lemon juice, milk and soapy water from the Professor's expedition flasks, identified by colour. Only a few strips, so ration them: one per sample per boy. |
 | Other evidence collection (gloves, tweezers, bags) | Every evidence day |
 | Questioning suspects and witnesses (case record cards) | Light touch only: the boys could "interview" the Quartermaster |
 | **Seeing ≠ Believing**: an arrow drawn on card reverses when seen through a glass of water | **Rowan's arrow**: an arrow card that points the wrong way until it's viewed through water. A great direction clue for the finale. |
