@@ -32,6 +32,11 @@ body {{ margin: 0; color: {NAVY}; font-family: 'Special Elite', monospace; }}
 .serif {{ font-family: 'Cormorant Garamond', serif; }}
 .hand {{ font-family: 'Caveat', cursive; }}
 .fig {{ position: relative; }}
+.flow {{ display: block; width: 194mm; margin: 0 auto; page-break-before: always; text-align: left; font-size: 0; }}
+.flow > .fig, .flow > .loose {{ display: inline-block; vertical-align: top; margin: 5mm 1.5mm 0; break-inside: avoid; page-break-inside: avoid; text-align: left; font-size: 11pt; }}
+.flowhead {{ display: block; font: 600 8pt system-ui, sans-serif; color: #999; text-align: left; margin-bottom: 1mm; }}
+@page flowpage {{ size: A4; margin: 8mm 10mm; }}
+.flow {{ page: flowpage; }}
 .fig > .figno {{ position: absolute; top: -4.2mm; left: 0; font: 600 7pt system-ui, sans-serif; color: #888; white-space: nowrap; }}
 .parent {{ height: auto; min-height: 297mm; display: block; color: #222; font-family: Georgia, 'Apple Symbols', 'Segoe UI Symbol', serif; font-size: 9.5pt; line-height: 1.3; }}
 .parent h1 {{ font-size: 17pt; margin: 0 0 2mm; }}
@@ -51,8 +56,8 @@ body {{ margin: 0; color: {NAVY}; font-family: 'Special Elite', monospace; }}
 .banner {{ font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; text-align: center; color: #f4ecd8; padding: 1.2mm 3mm; }}
 .banner.navy {{ background: {NAVY}; }} .banner.blue {{ background: {BLUE}; }} .banner.orange {{ background: {ORANGE}; }}
 .stamp {{ position: absolute; font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: .1em; color: {RED_INK}; border: 0.6mm solid {RED_INK}; padding: .5mm 2mm; transform: rotate(-12deg); opacity: .85; }}
-.letter {{ width: 144mm; height: 210mm; background: url(art/letterhead.jpg) center / 100% 100% no-repeat; padding: 70mm 17mm 24mm; font-size: 10pt; line-height: 6.6mm; }}
-.letter.big {{ font-size: 14pt; line-height: 9mm; }}
+.letter {{ width: 128mm; height: 187mm; background: url(art/letterhead.jpg) center / 100% 100% no-repeat; padding: 62mm 15mm 21mm; font-size: 9pt; line-height: 5.9mm; }}
+.letter.big {{ font-size: 12.5pt; line-height: 8mm; }}
 .letter p {{ margin: 0 0 1.5mm; }}
 .sign {{ font-family: 'Caveat', cursive; font-size: 22pt; }}
 .ps {{ margin-top: 2mm; }}
@@ -77,13 +82,14 @@ def foot(day, n, total, left, right=""):
 
 
 def sheet(day, n, total, paper, body, note=""):
-    return f'<section class="sheet">{body}{foot(day, n, total, paper + " · print at 100%", note)}</section>'
+    kind = "photo" if "photo" in paper else "card"
+    return f'<section class="sheet" data-paper="{kind}">{body}{foot(day, n, total, paper + " · print at 100%", note)}</section>'
 
 
 def parent_sheet(day, total, title, tonight, morning, codes=None, after=None, answers=None, needs=None, figures=None, ps=None, outbox=None):
     parts = [f"<h1>Day {day}: {esc(title)}</h1>",
              '<div class="note"><strong>Parent card. Do not leave out.</strong> Print from Preview at 100% / actual size, quality Best. '
-             'Every printed item has a small grey <b>Fig.</b> number outside its cut line.</div>']
+             'Every printed item has a small grey <b>Fig.</b> number outside its cut line. Card pages come first; any photo pages come last (photo paper if you have it).</div>']
     flags = [f"<b>Write a P.S. tonight:</b> {ps}" if ps else "<b>Write a P.S. tonight:</b> no",
              f"<b>Outbox today:</b> {outbox}" if outbox else "<b>Outbox today:</b> no"]
     parts.append('<div style="margin-top:2mm">' + " &nbsp;·&nbsp; ".join(flags) + "</div>")
@@ -309,6 +315,25 @@ def number_figures(sections):
         out.append(body[last:])
         numbered.append(section[:start] + "".join(out) + section[end:])
     return numbered, count
+
+
+def flow_sections(day, sections):
+    import re as _re
+    groups = {"card": [], "photo": []}
+    out = []
+    for section in sections:
+        match = _re.match(r'<section class="sheet" data-paper="(\w+)">', section)
+        if not match:
+            out.append(section)
+            continue
+        body = section[match.end():section.rindex('<div class="foot">')]
+        groups[match.group(1)].append(body)
+    labels = {"card": "Cream card (letters and notes can be plain paper)", "photo": "Photo paper (or cream card)"}
+    for kind in ("card", "photo"):
+        if groups[kind]:
+            items = "".join(groups[kind])
+            out.append(f'<section class="flow">{items}</section>')
+    return out
 
 
 def page(title, sections):
@@ -1162,11 +1187,11 @@ def parent(day, total):
 
 
 def rowan_letter(paragraphs, big=False):
-    size, lead = ("17pt", "1.25") if big else ("15pt", "1.3")
+    size, lead = ("14pt", "1.2") if big else ("12pt", "1.22")
     body = "".join(f"<p style='margin:0 0 3mm'>{x}</p>" for x in paragraphs)
-    return (f'<div class="cut" style="width:130mm;padding:12mm 14mm;background:#fbf7ee;border:0.3mm solid #d8cfbd">'
+    return (f'<div class="cut" style="width:94mm;padding:8mm 9mm;background:#fbf7ee;border:0.3mm solid #d8cfbd">'
             f'<div class="hand" style="font-size:{size};line-height:{lead};color:#2b2b2b">{body}'
-            f'<div style="font-size:26pt;margin-top:4mm">R.A.</div></div></div>')
+            f'<div style="font-size:22pt;margin-top:2mm">R.A.</div></div></div>')
 
 
 def parcel_contents():
@@ -1189,7 +1214,7 @@ def parcel_contents():
         "The Stone is closer than you think.",
     ], big=True)
     photo = '<img class="cut" src="art/photo-empty-glow.jpg" style="width:70mm">'
-    card = parent_sheet(17, 4, "Rowan's parcel contents (wrap these inside the book NOW)",
+    card = parent_sheet(17, 2, "Rowan's parcel contents (wrap these inside the book NOW)",
         figures=[
             ("Rowan's letter to Agent Blue", "Folded small, inside the inner envelope"),
             ("Rowan's letter to Agent Orange", "Folded small, inside the inner envelope"),
@@ -1203,10 +1228,9 @@ def parcel_contents():
         ],
         morning=["Nothing until Day 17, when they open it together at dinner."])
     sections = [card,
-                sheet(17, 2, 4, "cream or plain paper", blue, "Rowan's letter, Agent Blue"),
-                sheet(17, 3, 4, "cream or plain paper", orange, "Rowan's letter, Agent Orange"),
-                sheet(17, 4, 4, "photo paper", photo, "Glowing box photo, 7 x 7 cm")]
+                sheet(17, 2, 2, "plain paper", blue + orange + photo, "Rowan's letters · glowing box photo")]
     numbered, count = number_figures(sections)
+    numbered = flow_sections(17, numbered)
     assert count == 3
     name = "parcel-contents"
     html_path = PRINT / f"{name}.html"
@@ -1223,6 +1247,7 @@ def build(day):
     name = f"day-{day:02d}"
     html_path = PRINT / f"{name}.html"
     sections, count = number_figures(DAYS[day]())
+    sections = flow_sections(day, sections)
     if FIGURE_ROWS.get(day) != count:
         raise SystemExit(f"Day {day}: parent card lists {FIGURE_ROWS.get(day)} figures but the pack has {count}")
     html_path.write_text(page(f"Day {day} print pack", sections))
