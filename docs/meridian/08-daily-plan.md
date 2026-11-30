@@ -1,0 +1,239 @@
+# Daily mission plan (Stage 3)
+
+The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) starts with a parent card that repeats the setup, codes and answers below, so on the night you only need the envelope.
+
+## How a day works
+
+- **The night before:** open the day's envelope, cut out anything not yet cut, reset the two padlocks to the day's codes, put things where the parent card says, and arm the iPad if there's a call. Most nights take under 5 minutes.
+- **Morning:** basket on the kitchen table. On call days, press Ring on `/control` once they find it. School-day missions take 20 minutes at most.
+- **Padlock box:** each child solves their own 3-digit code. Both padlocks hold the shared box. When the prize is too big for the box, the box holds a sealed **location note** instead.
+- **Outbox:** on Outbox days, slips go back in the basket. The next letter has a handwritten P.S. line for Nick to answer something each child wrote (30 seconds).
+- **Story at bedtime (optional):** on route days the Professor names a story from the Atlas. No puzzle depends on having read it.
+
+## Recurring mechanics (reuse, don't reinvent)
+
+| Mechanic | First used | Equipment |
+|---|---|---|
+| Wool trails | Day 1 | B01, B02 |
+| Magnifier micro-print | Day 2 | Kit magnifying glass |
+| Mirror writing | Day 3 | B09 mirrors |
+| Red-lens noise | Day 4 | B10 red squares in printed frames |
+| Multiple-choice evidence forms | Day 6 | Print |
+| The Order cipher wheel (10 symbols to digits) | Day 7 | C05 card, B13 split pins |
+| Playing-card hunt | Day 8 | B04 |
+| UV writing on note-envelope labels | Day 9 | Kit UV pen and light |
+| Location notes | Day 10 | Print |
+| Science test with a code on the answer | Days 11, 15, 16 | Household, kit |
+| Rowan's number broadcast | Day 18 | iPad call |
+| Chamber-floor placement | Day 19 | A09 figures, printed 8x8 board |
+
+## Codes at a glance
+
+| Day | Blue | Orange | Mechanic |
+|---|---|---|---|
+| 2 | 417 | 283 | Magnifier micro-print |
+| 4 | 952 | 614 | Red lens |
+| 6 | 738 | 125 | Evidence form |
+| 7 | 360 | 847 | Cipher wheel |
+| 8 | 258 | 136 | Card hunt (smallest to largest) |
+| 9 | 804 | 172 | UV on the envelope label |
+| 10 | 643 | 958 | Mirror writing |
+| 11 | 179 | 402 | Float test (egg in salt water) |
+| 14 | 526 | 391 | Red lens |
+| 15 | 815 | 264 | Iodine invisible writing |
+| 16 | 437 | 780 | pH colour key |
+| 18 | 962 | 153 | Rowan's broadcast |
+| 19 | 248 | 619 | Chamber floor |
+| 20 | 571 | 386 | The Engine (scratch-off backup on blueprints) |
+| 24 | 050 | 024 | Finale trails ("fifty years", "the 24th") |
+
+## Calls (iPad terminal)
+
+| Day | Call | Caller | When |
+|---|---|---|---|
+| 1 | Recruitment | Professor | Morning |
+| 3 | About that parcel | Professor | Morning |
+| 6 | The thief wants to be followed | Professor | After the box opens |
+| 7 | Arrived in Prague | Professor | Morning |
+| 12 | Jaipur, 1984 | Professor | After the photo is complete |
+| 18 | R.A. speaks | Rowan | Morning (contains the codes) |
+| 20 | The Engine runs | Professor | After the first full run |
+| 22 | We talked for three hours | Professor | Before the build |
+| 23 | Safe travels | Professor | In the car or on arrival |
+| 24 | Final briefing | Professor | Start of the finale |
+| 24 | The Keepers | Both | After the Stone is lifted |
+
+Scripts: `docs/meridian/calls/<call-key>.txt`. Render: `docs/meridian/calls/render.sh <call-key>`.
+
+---
+
+## Chapter I: Recruitment (1 to 6)
+
+### Day 1, Tue 1 Dec: Recruitment
+Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journals, before and after study photographs, oath slips in the Outbox. No padlock.
+
+### Day 2, Wed 2 Dec: The Field Kit (padlock)
+- **Basket:** the detective kit (A07) with a luggage tag "Order Field Kit, property of both agents", the Atlas (A01) with a bookmark letter, two short letters (Blue, Orange) answering their oaths with a P.S. line for Nick, two specimen cards.
+- **Challenge:** each specimen card is an engraved compass rose. Hidden in the engraving is tiny writing; with the kit's magnifying glass they find their 3 digits (Orange's digits are larger and fewer decoys).
+- **Box:** the two field mirrors (B09) and a note: "Every explorer needs to see behind them."
+- **Then:** fingerprint their own agent cards with the ink pad (kit). Agent cards go in their journals.
+- **Story:** the Atlas letter explains the scroll labels on the map are places the Order has been.
+- **Setup (3 min):** reset locks, fill box, basket.
+
+### Day 3, Thu 3 Dec: The sealed parcel
+- **Basket:** the sealed parcel (A05, see `05-objects-and-mechanics.md`) with a label "To Agent Blue and Agent Orange. Do not open." Two mirror-writing cards.
+- **Call:** "About that parcel" (rattled: don't open it, Rule of Two, he doesn't know who sent it).
+- **Challenge:** each mirror card names a hiding place. Blue: "LOOK UNDER THE SOFA CUSHIONS". Orange (two big words): "IN THE FRIDGE". Each finds an evidence bag with a new study photograph:
+  - Blue: "The window, 28 Nov": latched from the inside, a dusty sill with no marks.
+  - Orange: "The case lock, 28 Nov": the tiny key still in the lock, not a scratch.
+- **Point:** nothing was forced. They don't need to say so yet.
+- **Setup (3 min):** two evidence bags hidden, parcel and cards in basket, iPad armed.
+
+### Day 4, Fri 4 Dec: Thistlewick's lenses (padlock)
+- **Basket:** a letter "My lenses from 1976. Red, because I was Agent Red." Two red lenses (B10) in printed card frames. Two red-noise cards.
+- **Challenge:** the red lens reveals each child's digits hidden in red scribble.
+- **Box:** a biscuit each (shortbread) and Biscuit Ranking card No. 1: "Scotland. Shortbread. 8/10. Humphrey ate the rest."
+- **Setup (3 min):** frame lenses tonight (glue squares into frames), reset locks, biscuits in box.
+
+### Day 5, Sat 5 Dec: The evidence box (weekend, about 40 min)
+- **Basket:** a taped box marked EVIDENCE, STUDY, 28 NOV with caution tape (kit). Inside: evidence markers, the Incident Board header card, both earlier study photos as copies for the board, a "case file" card for each child.
+- **Morning:** set up the **Incident Board** (corkboard) in the kitchen. Pin the study photos. Tape off "the scene" (the basket) with caution tape.
+- **The footprint:** Nick makes one cornflour shoe print on a dark tray or mat by the basket (a large adult shoe, not Nick's usual). Blue measures the length; Orange measures the width; together they read the height from the printed footprint chart ("the courier is about 1.7 m tall").
+- **Finds:** Orange's evidence bag holds **torn photo piece 1** (left: a pink palace wall, a boy's elbow and hat). Blue's holds **the lifted print**: a card with a fingerprint "lifted from the case, 28 Nov".
+- **Setup (10 min):** corkboard up, evidence box packed, footprint made in the morning before they come down or the night before on a tray.
+
+### Day 6, Sun 6 Dec: The thief wants to be followed (padlock, revelation 1)
+- **Basket:** a letter from the Professor with **his own fingerprint card** "to rule me out". Two evidence forms.
+- **Challenge:** compare the lifted print with their own (agent cards) and the Professor's. It matches nobody. The evidence form asks three questions each (Blue in words, Orange with pictures); each answer has a digit. Was the window forced? Was the lock forced? Does the print match the Professor?
+- **Box:** **R.A.'s first note**, hidden in red noise: "Good. You found the first door. He'll say I'm a thief. Let him. Keep going, both of you. Together. R.A."
+- **Call:** "The thief wants to be followed" after the box opens. Outbox slip: "Who do you think R.A. is?"
+- **Setup (3 min).**
+
+## Chapter II: Following the trail (7 to 12)
+
+### Day 7, Mon 7 Dec: Prague (padlock)
+- **Call:** "Arrived in Prague" in the morning.
+- **Basket:** two postcards from Prague, the first **Atlas envelopes** (airmail C01 with printed labels): Blue gets the Czech note (or €10 if Czech is unconfirmed), Orange gets the Polish 10 złoty. The Order **cipher wheels** (two printed discs each, split pin).
+- **Challenge:** assemble the cipher wheel (2 minutes), decode three symbols on the postcard into digits.
+- **Box:** location note: "The Engine's first parts are in the cupboard under the stairs" (or wherever Nick picks). Inside: **Engine batch 1** and two blueprint cards.
+- **Story:** *Nail Soup* (p82): something made from nothing, by sharing.
+- **Setup (5 min).** **Engine blueprints need the marble-run test build first (weekend of 5/6).**
+
+### Day 8, Tue 8 Dec: Istanbul (padlock)
+- **Basket:** postcard each; Atlas envelopes (Turkey 10 lira, Blue; 500,000 lira, Orange: "half a million!"). Playing cards hunt card each.
+- **Challenge:** Blue finds three hearts (2, 5, 8) hidden in the lounge; Orange finds three diamonds (A, 3, 6) in the kitchen. Order smallest to largest. Ace is 1.
+- **Box:** the first Court Figures: two cream pawns (Blue), two red pawns (Orange), each in an evidence bag labelled "Recovered: Istanbul". Biscuit card No. 2: "Turkish delight. Not a biscuit. Disqualified."
+- **Story:** *How the Turtle got its Shell* (p19).
+- **Setup (5 min):** hide six cards.
+
+### Day 9, Wed 9 Dec: Arabia (padlock)
+- **Basket:** postcard; Atlas envelopes (Saudi 5 riyal, Blue; UAE 5 dirhams, Orange). A letter: "Rowan's half of the Atlas was always written in lamp-ink."
+- **Challenge:** shine the kit's UV light on their Atlas envelope labels: the digits glow (written in advance with the UV pen). Blue's label also glows "R.A. 1979"; Orange's "R.A. 1980".
+- **Box:** **Blue's torn photo piece** (right: a girl's shoulder and hand on an elephant's harness). Two more Court Figures each.
+- **Story:** *Leyla and the Lamp* (p11).
+- **Setup (2 min).** UV labels are written today, in advance.
+
+### Day 10, Thu 10 Dec: East Africa (padlock)
+- **Basket:** postcard; Atlas envelopes (Uganda 5000, Blue; 1000, Orange). Two mirror-writing digit cards.
+- **Box:** location note: "Look in the oven" (cold!) or another spot. There: **the granite mortar** (A11) wrapped in brown paper and tagged "Returned with thanks. R.A." The Professor's letter: astonished, it's his mortar from the study photo. **Engine batch 2.**
+- **Story:** *Stealing the Sun* (p94).
+- **Setup (3 min).** The wooden jigsaws arrive today: put them away unseen.
+
+### Day 11, Fri 11 Dec: The float glass (padlock)
+- **Basket:** a letter: "Which sea?" Two "sea water samples" each (glasses labelled A and B; one fresh, one very salty), an egg each, a digit card under each glass.
+- **Challenge:** the egg floats in the salty sea (the "Dead Sea"). The code is under that glass. Nick shows the hydrometer (B05) floating higher in the salty glass if it is confirmed.
+- **Box:** Court Figures (two each) and biscuit card No. 3.
+- **Setup (5 min):** four glasses (two with several spoonfuls of salt stirred in), eggs.
+
+### Day 12, Sat 12 Dec: Jaipur, 1984 (revelation 2, weekend)
+- **Basket:** postcard from Jaipur; Atlas envelopes (India, Blue; Nepal Everest 50, Orange). A sealed envelope marked "For both agents. Open together."
+- **Challenge:** the envelope holds **the middle piece**: two young explorers' faces, and on the back "T. & R.A., Jaipur, 1984". With both outer pieces it is complete. The fingerprint on its back matches the lifted print from Day 5.
+- **Call:** "Jaipur, 1984" once the photo is complete. The Professor admits who she is.
+- **Pin it in the centre of the Incident Board.** Outbox: "What would you say to Rowan?"
+- **Weekend build:** Engine batches so far, both towers.
+- **Story:** *The Snake Charmer* (p51).
+
+## Chapter III: The truth (13 to 18)
+
+### Day 13, Sun 13 Dec: The puzzle egg (weekend)
+- **Basket:** postcard from Cambodia; Atlas envelopes (Thailand 20 baht, Blue; Indonesia 2000, Orange). The skull egg (A10) in a box: "Rowan won this from me in 1981. She never gave it back. R.A. has now returned it, which is somehow worse."
+- **Challenge:** shared turns (one holds, one steers; swap every 2 minutes). The rod's tip label: "Still mine. R. 1981". Hint card for Nick if they get stuck.
+- **Engine batch 3** and building time.
+- **Story:** *A Bag Full of Stories* (p123).
+
+### Day 14, Mon 14 Dec: China (padlock)
+- **Basket:** postcard from China; Atlas envelope (China note if confirmed, otherwise Indonesia 10000), one each. A letter explaining the Court Figures: guardians from the chamber where the Stone was once kept.
+- **Challenge:** red lens again on a red-noise card.
+- **Box:** the rest of both courts (Blue cream, Orange red) and **the first jigsaw pieces** ("Rowan's map", two each, unrecognisable). Rowan's red-noise note: "Keep the pieces. They are not where you think."
+- **Story:** *The Ivory Wand* (p77).
+- **Setup (3 min).** Nick has drawn the house plan on the jigsaws by now (after 10 Dec).
+
+### Day 15, Tue 15 Dec: Mexico (padlock)
+- **Basket:** postcard; Atlas envelopes (Mexico 20 pesos, Blue; Guatemala 10 quetzales, Orange). Two blank-looking cards and the kit's iodine.
+- **Challenge:** on a tray, dab iodine on their card: digits written in starch water appear blue-black. Adult handles the iodine.
+- **Box:** jigsaw pieces (two each) and **Engine batch 4**.
+- **Story:** *The Singing Toad* (p45).
+- **Setup (2 min).** Starch cards are written today, in advance.
+
+### Day 16, Wed 16 Dec: South America (padlock)
+- **Basket:** postcard; Atlas envelopes (Chile 1000, Blue; Colombia 2000 or Costa Rica 1000, Orange). Three "expedition flasks" each (lemon juice, milk, soapy water in labelled cups) and a colour key card each.
+- **Challenge:** one pH strip per flask; match each strip's colour to the key to get a digit.
+- **Box:** jigsaw pieces and biscuit card No. 4.
+- **Story:** *How Birds got Bright Feathers* (p28).
+- **Setup (5 min).** Backup if strips run out: the digits are under scratch-off on the key card.
+
+### Day 17, Thu 17 Dec: The parcel opens (revelation 3)
+- **Morning:** a zip bag in a glass of water in the basket. From above it looks empty; from the side it reads "TONIGHT. TOGETHER. R.A." (kit's "evidence vanish").
+- **Dinner time:** each child cuts one string; they break the seal together. Inside: Rowan's letter (Blue and Orange each get their own copy inside), the long key (B06), the photograph of an empty, glowing space.
+- **Rowan's letter:** the fiftieth year, the Professor forgot, she chose them, she put their names in the records. "The book was in your house all along. So is everything else that matters."
+- **Outbox:** "What should we tell the Professor?"
+
+### Day 18, Fri 18 Dec: R.A. speaks (padlock, last school day)
+- **Call:** "R.A. speaks", Rowan's first voice. She reads out the codes: "Blue: nine, six, two. Orange: one, five, three."
+- **Basket:** postcard from Canada; Atlas envelopes (Canada $5, Blue; USA $5, Orange).
+- **Box:** jigsaw pieces and **the final Engine batch** (location note if too big).
+- **Story:** *The Magic Doll* (p112).
+
+## Chapter IV: Coming home (19 to 24)
+
+### Day 19, Sat 19 Dec: Italy, buried treasure (padlock, weekend)
+- **Basket:** postcard from Italy; the shared €10 for the Atlas. The printed **chamber floor** (8x8) and a placement card each.
+- **Challenge:** place your figures on the squares your card shows (Blue by coordinates, Orange by matching pictures). Lift them: the digits are printed under where they stand. "The treasure is never where you think."
+- **Box:** jigsaw pieces. Build both Engine towers to completion.
+- **Story:** *Buried Treasure* (p62).
+
+### Day 20, Sun 20 Dec: The Engine runs (padlock)
+- **Challenge:** build the bridge together, run the marbles. Each route ends in numbered cups (Blue 5-7-1, Orange 3-8-6). Backup: scratch-off on the blueprint cards.
+- **Call:** "The Engine runs" after the first full run.
+- **Box:** a letter, "The Keepers' test is passed", and the last jigsaw pieces but one each.
+
+### Day 21, Mon 21 Dec: Britain (revelation 4)
+- **Basket:** postcard: "Turn again." The shared £5 for the Atlas. The last jigsaw piece each.
+- **Challenge:** finish both jigsaws side by side: it's **Grandma's house**. The route on the Atlas map loops back to Britain.
+- **Incident Board:** the house map replaces the world map.
+- **Story:** *Dick Whittington* (p106).
+
+### Day 22, Tue 22 Dec: The Guardian
+- **Call:** "We talked for three hours" (he called Rowan).
+- **Basket:** LEGO 31145 with a letter: the dragon on the emblem is the Guardian. Shared build with turns (alternate instruction pages).
+
+### Day 23, Wed 23 Dec: To Grandma's
+- **Call:** "Safe travels" in the car or on arrival.
+- **At Grandma's:** Grandma hands over an envelope, "This came for you two." Inside: Rowan's arrow card (Seeing is not believing; it points the wrong way until seen through a glass of water) and "Tomorrow."
+- **Pack:** basket, journals, Atlas, Guardian, jigsaws, long key, Court Figures, both padlocks, the iPad.
+
+### Day 24, Thu 24 Dec: The Keepers (finale)
+See `05-objects-and-mechanics.md` and `03-story.md`. Codes 050 (Blue) and 024 (Orange). Calls: "Final briefing" at the start, "The Keepers" after the Stone is lifted.
+
+---
+
+## Waiting on Nick (blocking)
+
+| Item | Needed by | Blocks |
+|---|---|---|
+| Corkboard | Day 5 | Incident Board |
+| Marble-run test build and photos | Day 7 (do 5/6 Dec) | Engine blueprints, batches |
+| Rowan voice ID | Day 18 | Rowan's call |
+| House plan drawn on jigsaws | Day 14 (after 10 Dec) | Jigsaw days |
+| UV labels and starch cards written | Days 9, 15 | Two codes |
+| Confirm Czech and China notes | Days 7, 14 | Fallback notes are listed |
