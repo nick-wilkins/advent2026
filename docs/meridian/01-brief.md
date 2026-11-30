@@ -54,7 +54,7 @@ It should feel like a real adventure that has come to find the children, not an 
 - House: open-plan lounge and kitchen downstairs, joined by a hallway; stairs up to a corridor with four bedrooms. The boys have separate bedrooms. Wool trails follow Nick's judgement (no trip hazards on the stairs).
 - Weekends (5/6, 12/13, 19/20 Dec) and the school holidays (from about 19 Dec, assuming the usual UK term end) can hold longer missions: Engine builds, the skull egg, the LEGO Guardian.
 - Days away: Nick handles them as they come up.
-- **Christmas Eve: the family is at Grandma's (Nick's mum).** The finale runs there.
+- **The family travels to Grandma's (Nick's mum) on 23 Dec** and stays for Christmas Eve. Day 23's mission must be portable or happen at Grandma's; the finale runs there on the 24th. Grandma is a willing secret helper.
 
 ## Production stages
 

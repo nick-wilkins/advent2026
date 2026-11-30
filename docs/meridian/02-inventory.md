@@ -70,7 +70,7 @@ Shopping is complete. Don't propose purchases unless genuinely necessary. IDs ar
 | **Evidence vanish**: a message sealed in a zip bag disappears in a cup of water when seen from above | A message "hidden in plain sight": invisible from above, readable from the side |
 | Design your code (letter↔number substitution) | Base for the Order's cipher card |
 | Iodophor to check banknotes | **Never use on the collection.** Iodine marks notes. |
-| **UV mystery**: UV light shows hidden security marks on banknotes | Big win: many real notes have fluorescent features (fibres, numbers, emblems) that glow under UV. "Every note in the Atlas hides a secret only the Order's lamp can see." Safe and non-destructive. **Test each note under the pen first.** |
+| **UV mystery**: UV light shows hidden security marks on banknotes | Big win: many real notes have fluorescent features (fibres, numbers, emblems) that glow under UV. "Every note in the Atlas hides a secret only the Order's lamp can see." Safe and non-destructive. **Decided:** we don't rely on the notes' own UV marks (too hard to check across about 50 notes). Rowan's UV messages are written on the **card sleeve or label that holds each note**, never on the note itself. |
 
 Shared Order equipment. Children take turns with identical techniques; never one child gets the impressive items. Chemicals, glass and tools need supervision. **Don't use the tealight**; an adult uses a hairdryer if heat is ever needed. Don't shine UV in eyes.
 

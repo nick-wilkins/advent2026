@@ -12,6 +12,8 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Dylan (8) is Agent Blue, Flynn (6) is Agent Orange (no preference; swappable).
 - Home is in the UK; the last banknote is British.
 - Nick is the Quartermaster.
+- Arrive at Grandma's on 23 Dec; finale there on the 24th. Grandma has agreed to help. Nick draws Grandma's floor plan on the jigsaw himself (he knows the house; no layout needed here).
+- UV: Rowan's secret writing goes on the card sleeves and labels, not the banknotes (keeps the no-marking rule).
 - Finale at Grandma's on Christmas Eve. The jigsaw map shows Grandma's house; Grandma hides the Stone and is a secret helper. Cistern rejected.
 - School-day missions take 20 minutes at most, are set up the evening before and run indoors only. Big builds go on weekends and holidays.
 - A corkboard Evidence Board is worth buying.
@@ -26,10 +28,9 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Two small grey cube boxes in the collection photo: what are they?
 - A06 Crystal: glass or not; LED puck fits under it.
 - A07 Detective kit: complete except the fingerprint brush (not seen; a make-up brush will do).
-- A08 Banknotes: first-pass catalogue in `02-inventory.md` section H. Unsure: possible China note, Czech, Colombia. Test which notes glow under the UV pen.
+- A08 Banknotes: first-pass catalogue in `02-inventory.md` section H. Unsure: possible China note, Czech, Colombia. (UV test on notes no longer needed.)
 - A09 Chess pieces: full 32-piece set confirmed; still need to know whether a symbol can hide under each base.
-- Grandma's house: a rough room layout (for the jigsaw map) and whether Grandma is happy to be the secret helper.
-- Christmas Eve timing: when do you arrive at Grandma's?
+
 - B05 Instrument: confirm it is a hydrometer.
 - B07 Cable lock: what it can secure.
 - B10 Red squares: test cyan or blue print against red noise.
