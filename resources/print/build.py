@@ -31,13 +31,16 @@ body {{ margin: 0; color: {NAVY}; font-family: 'Special Elite', monospace; }}
 .cut {{ outline: 0.15mm dashed #aaa; outline-offset: 1mm; position: relative; overflow: hidden; }}
 .serif {{ font-family: 'Cormorant Garamond', serif; }}
 .hand {{ font-family: 'Caveat', cursive; }}
-.parent {{ display: block; color: #222; font-family: Georgia, serif; font-size: 10.5pt; line-height: 1.4; }}
+.fig {{ position: relative; }}
+.fig > .figno {{ position: absolute; top: -4.2mm; left: 0; font: 600 7pt system-ui, sans-serif; color: #888; white-space: nowrap; }}
+.parent {{ height: auto; min-height: 297mm; display: block; color: #222; font-family: Georgia, 'Apple Symbols', 'Segoe UI Symbol', serif; font-size: 9.5pt; line-height: 1.3; }}
 .parent h1 {{ font-size: 17pt; margin: 0 0 2mm; }}
-.parent h2 {{ font-size: 10pt; margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: .08em; color: #555; }}
+.parent h2 {{ font-size: 9.5pt; margin: 3mm 0 1mm; text-transform: uppercase; letter-spacing: .08em; color: #555; }}
 .parent ol, .parent ul {{ margin: 0; padding-left: 6mm; }}
 .parent .note {{ background: #f3efe4; padding: 3mm 4mm; border-radius: 2mm; }}
-.parent table {{ border-collapse: collapse; margin-top: 1mm; }}
-.parent td, .parent th {{ border: 0.2mm solid #ccc; padding: 1mm 3mm; text-align: left; }}
+.parent table {{ border-collapse: collapse; margin-top: 1mm; font-size: 8.5pt; }}
+.parent td, .parent th {{ border: 0.2mm solid #ccc; padding: 0.7mm 2mm; text-align: left; vertical-align: top; }}
+.parent td:first-child {{ white-space: nowrap; }}
 .codes {{ font: 700 16pt system-ui, sans-serif; letter-spacing: .1em; }}
 .card {{ border: 0.6mm solid {NAVY}; padding: 5mm; display: flex; flex-direction: column; gap: 2.5mm; background: transparent; }}
 .card.blue {{ border-color: {BLUE}; }}
@@ -76,14 +79,22 @@ def sheet(day, n, total, paper, body, note=""):
     return f'<section class="sheet">{body}{foot(day, n, total, paper + " · print at 100%", note)}</section>'
 
 
-def parent_sheet(day, total, title, tonight, morning, codes=None, after=None, answers=None, needs=None):
+def parent_sheet(day, total, title, tonight, morning, codes=None, after=None, answers=None, needs=None, figures=None, ps=None, outbox=None):
     parts = [f"<h1>Day {day}: {esc(title)}</h1>",
-             '<div class="note"><strong>Parent card. Do not leave out.</strong> Print every sheet at 100% / actual size, never "fit to page".</div>']
+             '<div class="note"><strong>Parent card. Do not leave out.</strong> Print from Preview at 100% / actual size, quality Best. '
+             'Every printed item has a small grey <b>Fig.</b> number outside its cut line.</div>']
+    flags = [f"<b>Write a P.S. tonight:</b> {ps}" if ps else "<b>Write a P.S. tonight:</b> no",
+             f"<b>Outbox today:</b> {outbox}" if outbox else "<b>Outbox today:</b> no"]
+    parts.append('<div style="margin-top:2mm">' + " &nbsp;·&nbsp; ".join(flags) + "</div>")
     if codes:
         rows = "".join(f"<tr><th>{esc(k)}</th><td class='codes'>{esc(v)}</td></tr>" for k, v in codes)
         parts.append(f"<h2>Padlock codes (set tonight)</h2><table>{rows}</table>")
+    if figures:
+        rows = "".join(f"<tr><td><b>Fig. {i}</b></td><td>{what}</td><td>{where}</td></tr>" for i, (what, where) in enumerate(figures, 1))
+        parts.append(f"<h2>What's what</h2><table style='width:100%'><tr><th>Fig.</th><th>What it is</th><th>Where it goes</th></tr>{rows}</table>")
+        FIGURE_ROWS[day] = len(figures)
     if needs:
-        parts.append("<h2>You need</h2><ul>" + "".join(f"<li>{x}</li>" for x in needs) + "</ul>")
+        parts.append("<h2>Also need (not printed)</h2><ul>" + "".join(f"<li>{x}</li>" for x in needs) + "</ul>")
     parts.append("<h2>Tonight</h2><ol>" + "".join(f"<li>{x}</li>" for x in tonight) + "</ol>")
     parts.append("<h2>Morning</h2><ol>" + "".join(f"<li>{x}</li>" for x in morning) + "</ol>")
     if answers:
@@ -91,6 +102,9 @@ def parent_sheet(day, total, title, tonight, morning, codes=None, after=None, an
     if after:
         parts.append("<h2>Afterwards</h2><ul>" + "".join(f"<li>{x}</li>" for x in after) + "</ul>")
     return f'<section class="sheet parent">{"".join(parts)}{foot(day, 1, total, "plain paper", "parent card")}</section>'
+
+
+FIGURE_ROWS = {}
 
 
 def letter(paragraphs, big=False, sign="T.", ps=True):
@@ -238,6 +252,64 @@ def biscuit_card(number, country, biscuit, score, note):
             f'<div class="hand" style="font-size:14pt;line-height:1">{esc(note)}</div></div></div>')
 
 
+def number_figures(sections):
+    from html.parser import HTMLParser
+    count = 0
+    numbered = []
+    for section in sections:
+        if 'class="sheet parent"' in section:
+            numbered.append(section)
+            continue
+        start = section.index(">") + 1
+        end = section.rindex('<div class="foot">')
+        body = section[start:end]
+        spans = []
+
+        class Top(HTMLParser):
+            depth = 0
+            current = None
+
+            def pos(self):
+                line, col = self.getpos()
+                return sum(len(x) for x in body.splitlines(True)[:line - 1]) + col
+
+            def handle_starttag(self, tag, attrs):
+                if tag in ("img", "br", "input", "hr"):
+                    if self.depth == 0:
+                        spans.append((self.pos(), self.pos() + len(self.get_starttag_text()), self.get_starttag_text()))
+                    return
+                if self.depth == 0:
+                    self.current = (self.pos(), self.get_starttag_text())
+                self.depth += 1
+
+            def handle_startendtag(self, tag, attrs):
+                if self.depth == 0:
+                    spans.append((self.pos(), self.pos() + len(self.get_starttag_text()), self.get_starttag_text()))
+
+            def handle_endtag(self, tag):
+                if tag in ("img", "br", "input", "hr"):
+                    return
+                self.depth -= 1
+                if self.depth == 0 and self.current:
+                    close = body.index(f"</{tag}>", self.pos()) + len(f"</{tag}>")
+                    spans.append((self.current[0], close, self.current[1]))
+                    self.current = None
+
+        Top(convert_charrefs=False).feed(body)
+        out, last = [], 0
+        for a, b, tag in spans:
+            out.append(body[last:a])
+            piece = body[a:b]
+            if "cut" in tag or "data-fig" in tag:
+                count += 1
+                piece = f'<div class="fig"><span class="figno">Fig. {count}</span>{piece}</div>'
+            out.append(piece)
+            last = b
+        out.append(body[last:])
+        numbered.append(section[:start] + "".join(out) + section[end:])
+    return numbered, count
+
+
 def page(title, sections):
     return (f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{esc(title)}</title>'
             f'<style>{CSS}</style></head><body>{"".join(sections)}</body></html>')
@@ -274,17 +346,7 @@ def day02():
     atlas_note = simple_card("plain", "The Order's Atlas", '<div style="font-size:9pt">Every scroll on this map marks a place the Order has been, and a story the Keepers carried home.<br><br>Keep it in the basket. You will need it.</div><div class="sign" style="font-size:16pt">T.</div>', width=70)
     box_note = simple_card("plain", "Field mirrors", '<div style="font-size:10pt;text-align:center">Every explorer needs to see behind them.<br>One each. Keep them in your journal.</div><div class="sign" style="font-size:16pt;text-align:center">T.</div>', width=80)
     return [
-        parent_sheet(2, total, "Wednesday 2 December: The Field Kit",
-                     codes=[("Blue lock", "417"), ("Orange lock", "283")],
-                     needs=["Detective kit (A07)", "The Usborne Atlas (A01)", "Two field mirrors (B09)", "Lockable box and both padlocks"],
-                     tonight=["Read last night's Outbox slips and write one line on each letter's P.S. answering something they wrote.",
-                              "Cut out the padlock tags and tie them on: blue tag on the 417 lock, orange tag on the 283 lock.",
-                              "Box: the two mirrors and the 'Field mirrors' note. Lock it with both padlocks.",
-                              "Basket: the detective kit with the Field Kit tag, the Atlas with its note tucked in at the endpaper map, both letters, both specimen cards, the locked box."],
-                     morning=["They read their own letters. Each uses the magnifying glass on their specimen card, reading clockwise from the star.",
-                              "Each opens their own lock; the box opens only with both.",
-                              "With the kit's ink pad, each puts a thumbprint in the Fingerprint box of their agent card. Agent cards go in their journals."],
-                     answers=["Blue: 4, 1, 7 in tiny print around the ring (417).", "Orange: 2, 8, 3 in the larger ring (283)."]),
+        parent(2, total),
         sheet(2, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
         sheet(2, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
         sheet(2, 4, total, "cream card", spec_card("blue", blue_spec, "Agent Blue") + spec_card("orange", orange_spec, "Agent Orange") + padlock_tags(), "Specimen cards · padlock tags (keep all month)"),
@@ -308,15 +370,7 @@ def day03():
     bag = lambda colour, text: (f'<div class="label cut" style="width:62mm;border-color:{BLUE if colour == "blue" else ORANGE}">'
                                 f'<div class="t">Evidence</div><div>Item: {text}</div><div>Recovered by: Agent {colour.title()}</div><div>Case: The Study, 28 Nov</div></div>')
     return [
-        parent_sheet(3, total, "Thursday 3 December: The sealed parcel",
-                     needs=["The hollowed book (A05) wrapped as in 05-objects: brown paper, string crossways", "Two evidence bags (C06)", "Sheet 4's two photos. If they don't fit the 7 x 10 cm evidence bags, fold the bag over or tuck the photo in an airmail envelope with the evidence label on it"],
-                     tonight=["Build the parcel (once): inside the book cavity, the inner envelope labelled FOR THE KEEPERS, with the 'I knew you'd peek' note on top of it. Wrap, tie crossways, put the R.A. seal across the knot, stick the DO NOT OPEN label on top.",
-                              "Window photo in an evidence bag with Blue's label, under the sofa cushions. Lock photo in a bag with Orange's label, in the fridge.",
-                              "Basket: the parcel and both mirror cards. Arm the iPad."],
-                     morning=["Ring Day 3 'About that parcel'.",
-                              "Each reads their mirror card with their field mirror and fetches their evidence.",
-                              "Photos go on the Incident Board (or in journals until Saturday). The parcel lives next to the board, in plain view, unopened."],
-                     answers=["Blue: LOOK UNDER THE SOFA CUSHIONS.", "Orange: IN THE FRIDGE.", "Both photos show nothing was forced. Let them notice; don't tell them."]),
+        parent(3, total),
         sheet(3, 2, total, "cream card", mirror("blue", "LOOK UNDER<br>THE SOFA<br>CUSHIONS", 26) + mirror("orange", "IN THE<br>FRIDGE", 40) + bag("blue", "Photograph, study window") + bag("orange", "Photograph, case lock"), "Mirror cards · evidence labels"),
         sheet(3, 3, total, "cream card", seal + parcel_label + peek + inner, "Parcel seal · label · inside notes (keep inside until Day 17)"),
         sheet(3, 4, total, "photo paper or cream card", '<img class="cut" src="art/photo-day03-window.jpg" style="width:152.4mm"><img class="cut" src="art/photo-day03-case-lock.jpg" style="width:152.4mm">', "Photographs 6 x 4 in · window (Blue) · case lock (Orange)"),
@@ -349,15 +403,7 @@ def day04():
         f'<div class="banner {colour}" style="font-size:9pt;width:100%">Intercepted · Agent {colour.title()}</div>'
         f'{red_noise(digits, 78, 46, seed)}<div style="font-size:7.5pt">View through a red lens</div></div></div>')
     return [
-        parent_sheet(4, total, "Friday 4 December: Thistlewick's lenses",
-                     codes=[("Blue lock", "952"), ("Orange lock", "614")],
-                     needs=["Two of the red squares (B10)", "Two biscuits (shortbread if you have it)", "Glue"],
-                     tonight=["TEST FIRST: look at the noise cards through a red square. If the digits don't pop, print sheet 4 again with the printer's colour setting on 'vivid' or 'photo'.",
-                              "Cut out the lens frames, cut the window out of each, glue a red square behind.",
-                              "Box: two biscuits and Biscuit Ranking card No. 1. Lock with 952 (blue) and 614 (orange).",
-                              "Basket: both letters, both lenses, both noise cards, the box."],
-                     morning=["Each finds their digits through their lens, opens their lock, and they share the biscuits.", "The lenses live in their journals: they come back all month."],
-                     answers=["Blue: 9 5 2.", "Orange: 6 1 4."]),
+        parent(4, total),
         sheet(4, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
         sheet(4, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
         sheet(4, 4, total, "cream card", frame("blue", "Agent Blue") + frame("orange", "Agent Orange") + card("blue", "952", 4) + card("orange", "614", 5) + biscuit_card(1, "Scotland", "Shortbread", "8 out of 10", "Humphrey ate the rest."), "Lens frames · red-noise cards · biscuit card"),
@@ -382,16 +428,7 @@ def day05():
     bag = lambda colour, text: (f'<div class="label cut" style="width:62mm;border-color:{BLUE if colour == "blue" else ORANGE}">'
                                 f'<div class="t">Evidence</div><div>Item: {text}</div><div>Recovered by: Agent {colour.title()}</div><div>Case: The Study, 28 Nov</div></div>')
     return [
-        parent_sheet(5, total, "Saturday 5 December: The evidence box (about 40 minutes)",
-                     needs=["Corkboard and pins (the Incident Board)", "A cardboard box, the kit's caution tape and evidence markers", "Cornflour (or the kit's cornstarch) and a dark tray or mat", "Sheet 5: print the Jaipur photo once and tear it into three at the ticks. Today you need only the LEFT piece, in an evidence bag. Hide the other two (Day 9 and Day 12)"],
-                     tonight=["Pin the INCIDENT BOARD header to the top of the corkboard and hang it in the kitchen.",
-                              "Evidence box: stick on the box label. Inside: evidence markers, both case files, the footprint chart, Orange's bag (torn photo piece 1), Blue's bag (the lifted print card). Tape it shut.",
-                              "Footprint: press a large adult shoe (not your usual) into cornflour on the tray and set it by the basket, or do this before they come down.",
-                              "Basket: the evidence box, caution tape on top."],
-                     morning=["Tape off the scene (basket) with caution tape. Put evidence markers by the footprint.",
-                              "Blue measures the footprint length, Orange measures the width, then together they read the height off the chart.",
-                              "Open the box. Each opens their own evidence bag. Pin everything on the board, linking clues with blue and orange wool."],
-                     answers=["There is no right height: whatever they measure, read it off the chart. 'The courier is about 1.7 m tall' is fine.", "Orange's photo piece shows only a pink wall, an elbow and a hat. Don't explain it."]),
+        parent(5, total),
         sheet(5, 2, total, "cream card or plain paper", header + box_label, "Incident Board header · evidence box label"),
         sheet(5, 3, total, "cream card",
               case_file("blue", "Find: one footprint.<br>Measure: heel to toe.<br>Your evidence bag holds something lifted from the case. Pin it on the board.<br>Question: who has been here?")
@@ -407,7 +444,7 @@ def jaipur_sheet():
         f'<div style="position:absolute;left:{x}%;top:-4mm;height:3mm;border-left:0.3mm solid #999"></div>'
         f'<div style="position:absolute;left:{x}%;bottom:-4mm;height:3mm;border-left:0.3mm solid #999"></div>'
         for x in (28, 64.5))
-    photo = (f'<div style="position:relative;width:180mm;margin-top:6mm">{ticks}'
+    photo = (f'<div data-fig style="position:relative;width:180mm;margin-top:6mm">{ticks}'
              f'<img src="art/photo-jaipur-1984.jpg" style="width:180mm;display:block"></div>')
     back = (f'<div class="cut" style="width:62mm;height:56mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm">'
             f'<div class="hand" style="font-size:20pt;line-height:1">T. &amp; R.A.</div><div class="hand" style="font-size:16pt;line-height:1">Jaipur, 1984</div>'
@@ -462,16 +499,7 @@ def day06():
                f'<div style="font-size:7.5pt">Found inside the box. Nobody put it there. Use a red lens.</div></div></div>')
     outbox = lambda colour: simple_card(colour, "The Outbox", f'<div style="font-size:{10 if colour == "blue" else 13}pt">Question from the Professor:<br><b>Who do you think R.A. is?</b></div><div style="height:30mm;border:0.3mm dashed {NAVY};margin-top:2mm"></div><div style="font-size:8pt">Return to the basket tonight.</div>', width=92)
     return [
-        parent_sheet(6, total, "Sunday 6 December: The thief wants to be followed",
-                     codes=[("Blue lock", "738"), ("Orange lock", "125")],
-                     tonight=["Box: R.A.'s note (red noise). Lock it: 738 blue, 125 orange.",
-                              "Basket: both letters, the Professor's print card, both evidence forms, the box, both Outbox slips.",
-                              "Arm the iPad."],
-                     morning=["They compare the lifted print (on the board) with their own and the Professor's. It matches nobody.",
-                              "Each fills in their form; the 'No' answers give the code.",
-                              "Box: R.A.'s note, read with the red lenses. Then ring Day 6 'The thief wants to be followed'.",
-                              "Outbox slips: 'Who do you think R.A. is?' back in the basket. Pin the note in the middle of the board."],
-                     answers=["Blue: No 7, No 3, No 8 = 738.", "Orange: No 1, No 2, No 5 = 125."]),
+        parent(6, total),
         sheet(6, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
         sheet(6, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
         sheet(6, 4, total, "cream card", blue_form + orange_form + prof_print, "Evidence forms · the Professor's print"),
@@ -572,21 +600,7 @@ def day07():
                             f'<div class="cut" style="padding:2mm">{cipher_inner(BLUE if colour == "blue" else ORANGE)}</div>')
     postcard_front = '<img class="cut" src="art/postcard-prague.jpg" style="width:152.4mm">'
     return [
-        parent_sheet(7, total, "Monday 7 December: Prague",
-                     codes=[("Blue lock", "360"), ("Orange lock", "847")],
-                     needs=["Czech 100 korun for Blue (or the €10 if it isn't Czech) and Poland 10 złoty for Orange", "Two airmail envelopes (C01) for the Atlas", "Four brass split pins (B13)", "Engine batch 1 (after your test build: the two bases and the first part of each tower, split evenly)"],
-                     tonight=["Glue each postcard picture (sheet 2) to the back of its message (sheet 3), or print double-sided.",
-                              "Cut out the four wheels (sheet 4 and 5). Leave the split pins loose in the basket: building the wheel is part of the fun.",
-                              "Stick each Atlas label on an airmail envelope and slide in the note. Never stick anything to the note itself.",
-                              "Write a hiding place on the location note (somewhere big enough for the Engine box). Hide Engine batch 1 there with both blueprint cards (sheet 6). Cover the digits on each blueprint card with a scratch-off sticker.",
-                              "Box: the location note. Lock it: 360 blue, 847 orange.",
-                              "Basket: postcards, Atlas envelopes, wheels and pins, the box. Arm the iPad."],
-                     morning=["Ring Day 7 'Arrived in Prague'.",
-                              "They pin their wheels together, turn KEY to " + SYMBOLS[key] + ", and decode their symbols.",
-                              "Box: the location note. Fetch the Engine and start the towers this evening or at the weekend.",
-                              "Atlas envelopes go in the journals. Bedtime story (optional): Nail Soup, page 82."],
-                     answers=[f"Key {SYMBOLS[key]}: Blue {blue_syms} = 360. Orange {orange_syms} = 847.",
-                              "Engine digits under the scratch-off: Blue 571, Orange 386 (only needed on Day 20)."]),
+        parent(7, total),
         sheet(7, 2, total, "photo paper or cream card", postcard_front + postcard_front, "Postcard fronts (two copies)"),
         sheet(7, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 13), "Postcard backs"),
         sheet(7, 4, total, "cream card", wheel("blue") + atlas_label("blue", 1, "Czech Republic", "100 korun (or €10)", "Nail Soup, page 82", "1979"), "Agent Blue's cipher wheel · Atlas label"),
@@ -624,18 +638,7 @@ def day08():
     orange_msg = ("Agent Orange,<br>I am in Istanbul!<br>Find 3 <b style='color:#b22'>♦</b> cards in the kitchen.<br>"
                   "Smallest first.<br>That is your code.")
     return [
-        parent_sheet(8, total, "Tuesday 8 December: Istanbul",
-                     codes=[("Blue lock", "258"), ("Orange lock", "136")],
-                     needs=["From the deck (B04): 2, 5 and 8 of hearts; ace, 3 and 6 of diamonds", "Turkey 10 lira (Blue) and 500,000 lira (Orange), two airmail envelopes",
-                            "Court Figures: two cream pawns (Blue), two red pawns (Orange), in two evidence bags", "Two Turkish delights if you have them (any sweet will do)"],
-                     tonight=["Hide the three hearts in the lounge and the three diamonds in the kitchen, each card in a different spot.",
-                              "Atlas envelopes: stick on the labels, slide in the notes.",
-                              "Box: both bags of pawns with their labels, the biscuit card and the sweets. Lock: 258 blue, 136 orange.",
-                              "Basket: postcards (front glued to back), Atlas envelopes, hunt cards, the box."],
-                     morning=["Each hunts their own room, orders the cards smallest first, opens their lock.",
-                              "Box: the first Court Figures, carved guardians. Nobody explains them yet (the China stop, Day 14, does).",
-                              "Bedtime story (optional): How the Turtle got its Shell, page 19."],
-                     answers=["Blue: 2, 5, 8 of hearts = 258.", "Orange: ace, 3, 6 of diamonds = 136 (ace is 1)."]),
+        parent(8, total),
         sheet(8, 2, total, "photo paper or cream card", postcard_fronts("istanbul"), "Postcard fronts"),
         sheet(8, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
         sheet(8, 4, total, "cream card",
@@ -668,18 +671,7 @@ def day09():
     orange_msg = ("Agent Orange,<br>Sand everywhere!<br>Take your new label to a dark place.<br>"
                   "Shine the Field Kit lamp on it.<br>Look for your numbers.")
     return [
-        parent_sheet(9, total, "Wednesday 9 December: Arabia",
-                     codes=[("Blue lock", "804"), ("Orange lock", "172")],
-                     needs=["Saudi 5 riyal (Blue), UAE 5 dirhams (Orange), two airmail envelopes", "The kit's UV pen and light",
-                            "The RIGHT piece of the Jaipur photo (torn on Day 5), in an evidence bag", "Court Figures: two more cream (Blue), two more red (Orange)"],
-                     tonight=["Do this today if you can, it needs drying time: with the UV pen, write in each label's lamp-ink panel. Blue: <b>8 0 4</b> and <i>R.A. 1979</i>. Orange: <b>1 7 2</b> and <i>R.A. 1980</i>. Check under the UV light that it shows.",
-                              "Stick the labels on the airmail envelopes, slide in the notes.",
-                              "Box: Blue's photo piece in its evidence bag; both bags of figures. Lock: 804 blue, 172 orange.",
-                              "Basket: postcards, Atlas envelopes, the box. Leave the UV light in the kit."],
-                     morning=["Each takes their label somewhere dark and shines the UV light on it.",
-                              "Box: Blue's piece of the torn photo. Let them try it against Orange's piece from Day 5: there is still a gap in the middle.",
-                              "Bedtime story (optional): Leyla and the Lamp, page 11."],
-                     answers=["Blue: 804 (glows on the label).", "Orange: 172 (glows on the label)."]),
+        parent(9, total),
         sheet(9, 2, total, "photo paper or cream card", postcard_fronts("arabia"), "Postcard fronts"),
         sheet(9, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
         sheet(9, 4, total, "cream card",
@@ -713,17 +705,7 @@ def day10():
                             'Keep it safe. And look underneath it, but do not tell me what you find yet. I am not ready.</div><div class="sign" style="font-size:16pt">T.</div>',
                             width=92)
     return [
-        parent_sheet(10, total, "Thursday 10 December: East Africa",
-                     codes=[("Blue lock", "643"), ("Orange lock", "958")],
-                     needs=["Uganda 5000 (Blue) and 1000 (Orange), two airmail envelopes", "The granite mortar and pestle (A11) wrapped in brown paper",
-                            "Engine batch 2 (split evenly)", "The wooden jigsaws arrive today: put them away unseen"],
-                     tonight=["Wrap the mortar, tie on the R.A. tag, and hide it with Engine batch 2 and the Professor's note. Write the place on the location note.",
-                              "Box: the location note. Lock: 643 blue, 958 orange.",
-                              "Basket: postcards, Atlas envelopes, both mirror cards, the box."],
-                     morning=["Each reads their mirror card with their field mirror and opens their lock.",
-                              "The location note leads to the mortar. They should recognise it from the Day 1 photos.",
-                              "Bedtime story (optional): Stealing the Sun, page 94."],
-                     answers=["Blue: 643.", "Orange: 958.", "Under the mortar is the symbol sticker (used in Chapter IV). Don't explain it."]),
+        parent(10, total),
         sheet(10, 2, total, "photo paper or cream card", postcard_fronts("east-africa"), "Postcard fronts"),
         sheet(10, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
         sheet(10, 4, total, "cream card",
@@ -762,17 +744,7 @@ def day11():
         "Your code is under that glass.",
     ], big=True)
     return [
-        parent_sheet(11, total, "Friday 11 December: The float glass",
-                     codes=[("Blue lock", "179"), ("Orange lock", "402")],
-                     needs=["Four glasses or clear cups, salt (about 6 big spoonfuls per salty glass), two eggs, two spoons, a tray", "The hydrometer (B05), if it is one: an adult demonstrates", "Court Figures: two more each"],
-                     tonight=["On a tray: Blue's glasses A and B, Orange's glasses A and B, each about two-thirds full. Stir lots of salt into <b>Blue's B</b> and <b>Orange's A</b> until no more dissolves; plain water in the others.",
-                              "Under each glass, put its code slip: the real codes go under the salty glasses (Blue B: 179, Orange A: 402); the decoys under the plain ones.",
-                              "Box: figures (two each) and biscuit card No. 3. Lock: 179 blue, 402 orange.",
-                              "Basket: letters, eggs, spoons. Leave the tray on the kitchen table."],
-                     morning=["Each lowers their egg into each glass. It floats in the salty one: the code is under that glass.",
-                              "If the hydrometer is real, show it floating higher in the salty water.",
-                              "Weekend Engine building can start tomorrow."],
-                     answers=["Blue: B is salty, 179 (decoy under A: 517).", "Orange: A is salty, 402 (decoy under B: 360)."]),
+        parent(11, total),
         sheet(11, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
         sheet(11, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
         sheet(11, 4, total, "cream card",
@@ -795,17 +767,7 @@ def day12():
                 f'<div class="hand" style="font-size:22pt;line-height:1.1">Open together.<br>R.A.</div></div></div>')
     outbox = lambda colour: simple_card(colour, "The Outbox", f'<div style="font-size:{10 if colour == "blue" else 13}pt">Question from the Professor:<br><b>What would you say to Rowan?</b></div><div style="height:30mm;border:0.3mm dashed {NAVY};margin-top:2mm"></div><div style="font-size:8pt">Return to the basket tonight.</div>', width=92)
     return [
-        parent_sheet(12, total, "Saturday 12 December: Jaipur, 1984",
-                     needs=["The MIDDLE piece of the Jaipur photo with the 'T. & R.A., Jaipur, 1984' label glued on its back", "India note (Blue) and Nepal Everest 50 (Orange), two airmail envelopes", "An airmail envelope for the sealed 'For both agents' envelope"],
-                     tonight=["Put the middle photo piece in an airmail envelope and stick the FOR BOTH AGENTS label on it. Seal it.",
-                              "Atlas envelopes: labels on, notes in.",
-                              "Basket: postcards, Atlas envelopes, the sealed envelope, Outbox slips. Arm the iPad."],
-                     morning=["They open the sealed envelope together and complete the photograph with their two pieces.",
-                              "Turn it over: the label and the smudged print. Compare the print with the lifted print on the board: it matches.",
-                              "Ring Day 12 'Jaipur, 1984'. The Professor admits who R.A. is.",
-                              "Pin the photo in the centre of the Incident Board. Outbox slips: 'What would you say to Rowan?'",
-                              "Weekend: Engine building with the batches so far. Bedtime story: The Snake Charmer, page 51."],
-                     answers=["No padlock today.", "The print on the back matches the print lifted from the case: R.A. left it."]),
+        parent(12, total),
         sheet(12, 2, total, "photo paper or cream card", postcard_fronts("jaipur"), "Postcard fronts"),
         sheet(12, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
         sheet(12, 4, total, "cream card",
@@ -816,13 +778,372 @@ def day12():
     ]
 
 
-DAYS = {2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12}
+
+def day01():
+    total = 5
+    img = lambda src, w: f'<img class="cut" src="art/{src}" style="width:{w}">'
+    return [
+        parent(1, total),
+        sheet(1, 2, total, "cream card", img("agent-card-blue.jpg", "85mm") + img("agent-card-orange.jpg", "85mm") + img("journal-blue.jpg", "120mm") + img("journal-orange.jpg", "120mm"), "Agent cards 85 x 55 mm · journal labels"),
+        sheet(1, 3, total, "cream card", f'<img class="cut" src="art/mission-blue.jpg" style="height:148mm">' + f'<img class="cut" src="art/mission-orange.jpg" style="height:148mm">' + img("supply-tag.jpg", "70mm"), "Mission cards · supply drop tag"),
+        sheet(1, 4, total, "cream card", img("outbox-blue.jpg", "92mm") + img("outbox-orange.jpg", "92mm") + img("trail-tags.jpg", "180mm"), "Outbox slips · trail tags"),
+        sheet(1, 5, total, "photo paper or cream card", img("photo-study-1-nov.jpg", "152.4mm") + img("photo-study-28-nov.jpg", "152.4mm"), "Photographs 6 x 4 in"),
+    ]
+
+
+B = "<b style='color:#2f5d8a'>Blue</b>"
+O = "<b style='color:#c4581f'>Orange</b>"
+
+PARENTS = {
+    1: dict(
+        title="Tuesday 1 December: Recruitment",
+        outbox="yes, Fig. 8 and Fig. 9 come back in the basket tonight",
+        figures=[
+            ("Agent card, Agent Blue", f"{B}'s airmail envelope"),
+            ("Agent card, Agent Orange", f"{O}'s airmail envelope"),
+            ("Journal label, Agent Blue", "Stick on the front of a kraft notebook: Blue's journal"),
+            ("Journal label, Agent Orange", "Stick on the front of a kraft notebook: Orange's journal"),
+            ("Mission card (Field Order No. 1), Agent Blue", f"{B}'s airmail envelope, with Fig. 1"),
+            ("Mission card, Agent Orange", f"{O}'s airmail envelope, with Fig. 2"),
+            ("Supply drop luggage tag", "Tied to the basket handle"),
+            ("Outbox oath slip, Agent Blue", "Inside the back cover of Blue's journal"),
+            ("Outbox oath slip, Agent Orange", "Inside the back cover of Orange's journal"),
+            ("Six trail tags (top row blue, bottom row orange)", "Cut apart. Tape a postmark sticker (still on its backing) in each circle. Peg or tape along the wool trails, 3 per trail"),
+            ("Photo 'The study, 1 Nov' (the Stone on the desk)", "Inside the front cover of Blue's journal"),
+            ("Photo 'The study, 28 Nov' (the empty case)", "Inside the front cover of Orange's journal"),
+        ],
+        needs=["The basket, two kraft notebooks, blue and orange wool, 6 postmark stickers, two airmail envelopes (mark them B and O), two pens", "The iPad"],
+        tonight=[
+            "Make the journals: Fig. 3 on one notebook with Fig. 11 inside the front and Fig. 8 inside the back; Fig. 4 on the other with Fig. 12 and Fig. 9.",
+            "Envelope B: Fig. 1 and Fig. 5. Envelope O: Fig. 2 and Fig. 6.",
+            "Hide Blue's journal at the end of one downstairs route and Orange's at the end of another of the same length. Tie both wools to the basket handle and run each to its journal, with its three Fig. 10 tags along the way. Nothing on the stairs.",
+            "Basket on the kitchen table, Fig. 7 on the handle. Inside: both envelopes and two pens on top; the iPad underneath, under a tea towel.",
+            "iPad: open the /terminal page, volume up, tap Arm terminal, Auto-Lock off. Phone: open /control and check 'iPad ready'.",
+        ],
+        morning=[
+            "When they are at the basket, press Ring on Day 1 'Recruitment'. They answer; the Professor ends with 'Follow your threads'.",
+            "Each opens their own envelope and follows their own thread, collecting the tags.",
+            "At the journals, get them together to compare the two photographs: the Stone has gone.",
+            "Each signs the Outbox slip in the back of their journal and answers 'What is missing from the study?'. Slips back in the basket.",
+        ],
+        after=["Read the Outbox slips tonight: you answer them on the Day 2 letters.", "Stickers on page 1 of the journals; agent cards in the journals. Wind up the wool and keep it."],
+    ),
+    2: dict(
+        title="Wednesday 2 December: The Field Kit",
+        ps="yes, on Fig. 1 and Fig. 2, answering what each wrote on their Day 1 Outbox slip (e.g. 'P.S. Correct, the Stone. Well spotted.')",
+        codes=[("Blue lock", "417"), ("Orange lock", "283")],
+        figures=[
+            ("Letter from the Professor to Agent Blue", f"{B}'s airmail envelope (write your P.S. on the dotted line first)"),
+            ("Letter to Agent Orange (big print)", f"{O}'s airmail envelope (write your P.S. first)"),
+            ("Specimen card, Agent Blue (compass rose, tiny ring of text)", f"{B}'s envelope, with Fig. 1"),
+            ("Specimen card, Agent Orange", f"{O}'s envelope, with Fig. 2"),
+            ("Padlock tag, blue", "Tie or tape to the padlock you set to 417. Keep all month"),
+            ("Padlock tag, orange", "Tie or tape to the padlock you set to 283. Keep all month"),
+            ("'Order Field Kit' tag", "Tape onto the detective kit box"),
+            ("'The Order's Atlas' card", "Tuck inside the Usborne book's front cover, on the map"),
+            ("'Field mirrors' note", "Inside the locked box, with the two mirrors"),
+        ],
+        needs=["The detective kit (the whole box)", "The Usborne book", "The two folding mirrors", "The lockable box and both padlocks", "Two airmail envelopes (B and O)"],
+        tonight=[
+            "Write your P.S. on Fig. 1 and Fig. 2. Envelope B: Fig. 1 and Fig. 3. Envelope O: Fig. 2 and Fig. 4.",
+            "Set the padlocks: 417 with Fig. 5, 283 with Fig. 6.",
+            "Box: the two mirrors and Fig. 9. Lock it with both padlocks.",
+            "Fig. 7 on the detective kit. Fig. 8 inside the Usborne book.",
+            "Basket: both envelopes, the kit, the book, the locked box.",
+        ],
+        morning=[
+            "Each reads their letter, then uses the kit's magnifying glass on their specimen card, reading clockwise from the star.",
+            "Each opens their own padlock; the box opens only with both. One mirror each.",
+            "With the kit's ink pad, each puts a thumbprint on their agent card (from Day 1). Agent cards back in the journals.",
+        ],
+        answers=["Blue: 4, 1, 7 hidden in the ring = 417.", "Orange: 2, 8, 3 = 283."],
+    ),
+    3: dict(
+        title="Thursday 3 December: The sealed parcel",
+        figures=[
+            ("Mirror card, Agent Blue (backwards writing)", f"{B}'s envelope"),
+            ("Mirror card, Agent Orange", f"{O}'s envelope"),
+            ("Evidence label, Blue: 'Photograph, study window'", "On an evidence bag (or envelope) holding Fig. 9"),
+            ("Evidence label, Orange: 'Photograph, case lock'", "On an evidence bag (or envelope) holding Fig. 10"),
+            ("R.A. seal strip ('Sealed by R.A. ...')", "Across the string knot on the wrapped parcel"),
+            ("'Do not open' parcel label", "On top of the wrapped parcel"),
+            ("'I knew you'd peek' note", "Inside the book's hollow, on top of the inner envelope"),
+            ("'For the Keepers. Not yet.' label", "On the inner envelope inside the hollow (empty until Day 17)"),
+            ("Photo 'The window, 28 Nov'", "In Blue's evidence bag, under the sofa cushions"),
+            ("Photo 'The case lock, 28 Nov'", "In Orange's evidence bag, in the fridge"),
+        ],
+        needs=["The hollowed book, brown paper, string", "An envelope for inside the hollow", "Two evidence bags (or airmail envelopes if the photos don't fit)", "Two airmail envelopes (B and O)"],
+        tonight=[
+            "Build the parcel (one-off): inner envelope with Fig. 8 into the hollow, Fig. 7 on top. Wrap in brown paper, tie string crossways, Fig. 5 across the knot, Fig. 6 on top.",
+            "Fig. 9 into a bag with Fig. 3: hide under the sofa cushions. Fig. 10 into a bag with Fig. 4: put in the fridge.",
+            "Envelope B: Fig. 1. Envelope O: Fig. 2. Basket: the parcel and both envelopes. Arm the iPad.",
+        ],
+        morning=[
+            "Ring Day 3 'About that parcel'.",
+            "Each reads their mirror card with their mirror and fetches their evidence bag.",
+            "Photos go in the journals (the board comes on Saturday). The parcel stays in plain view, unopened, until Day 17.",
+        ],
+        answers=["Blue: LOOK UNDER THE SOFA CUSHIONS.", "Orange: IN THE FRIDGE.", "Both photos show nothing was forced. Let them notice."],
+    ),
+    4: dict(
+        title="Friday 4 December: Thistlewick's lenses",
+        codes=[("Blue lock", "952"), ("Orange lock", "614")],
+        figures=[
+            ("Letter to Agent Blue", f"{B}'s envelope"),
+            ("Letter to Agent Orange", f"{O}'s envelope"),
+            ("Lens frame, Agent Blue", "Cut out the square window, glue a red square behind. Into Blue's envelope"),
+            ("Lens frame, Agent Orange", "Same, into Orange's envelope"),
+            ("Red scribble card, Agent Blue (hidden 952)", f"{B}'s envelope"),
+            ("Red scribble card, Agent Orange (hidden 614)", f"{O}'s envelope"),
+            ("Biscuit Rankings No. 1", "Inside the locked box, with two biscuits"),
+        ],
+        needs=["Two of the red plastic squares, glue", "Two biscuits", "Two airmail envelopes"],
+        tonight=[
+            "TEST: look at Fig. 5 through a red square. The blue digits should stand out. If not, reprint the sheet with colour on vivid or photo.",
+            "Make the lenses (Fig. 3, Fig. 4). Envelope B: Fig. 1, 3, 5. Envelope O: Fig. 2, 4, 6.",
+            "Box: two biscuits and Fig. 7. Lock: 952 (blue tag), 614 (orange tag).",
+            "Basket: both envelopes and the box.",
+        ],
+        morning=["Each finds their digits through their lens and opens their own lock. Shared biscuits.", "Lenses live in their journals: they come back all month."],
+        answers=["Blue: 952.", "Orange: 614."],
+    ),
+    5: dict(
+        title="Saturday 5 December: The evidence box (about 40 minutes)",
+        figures=[
+            ("INCIDENT BOARD header", "Pin across the top of the corkboard"),
+            ("'STUDY, 28 NOV' evidence box label", "On the lid of a cardboard box"),
+            ("Case file, Agent Blue", "Inside the evidence box"),
+            ("Case file, Agent Orange", "Inside the evidence box"),
+            ("Footprint-to-height chart", "Inside the evidence box"),
+            ("Lifted print card", "In an evidence bag with Fig. 7, inside the box"),
+            ("Evidence label, Blue: lifted fingerprint", "On the bag holding Fig. 6"),
+            ("Evidence label, Orange: torn photograph, piece 1", "On the bag holding the LEFT piece of Fig. 9"),
+            ("Jaipur 1984 photo (tear at the tick marks)", "Tear into three. LEFT piece in Orange's bag today. Hide the RIGHT piece (Day 9) and MIDDLE piece (Day 12)"),
+            ("'T. & R.A., Jaipur, 1984' back label", "Glue to the back of the MIDDLE piece. Put away until Day 12"),
+        ],
+        needs=["Corkboard and pins", "A cardboard box, the kit's caution tape and evidence markers", "Cornflour, a dark tray or mat, a large adult shoe that isn't yours", "Two evidence bags"],
+        tonight=[
+            "Fig. 1 on the corkboard; hang it in the kitchen.",
+            "Tear Fig. 9 into three. LEFT piece in a bag with Fig. 8. Glue Fig. 10 to the back of the MIDDLE piece. Hide the middle and right pieces.",
+            "Fig. 6 in a bag with Fig. 7.",
+            "Evidence box: Fig. 2 on the lid. Inside: both bags, Fig. 3, Fig. 4, Fig. 5, the evidence markers. Tape it shut.",
+            "Footprint: shoe in cornflour, press onto the tray, set it by the basket. Basket: the box, caution tape on top.",
+        ],
+        morning=[
+            "Tape off the basket with caution tape; evidence markers by the footprint.",
+            "Blue measures the footprint length, Orange the width; together they read the height off Fig. 5.",
+            "Open the box. Each opens their own bag. Pin everything on the board, linking clues with wool.",
+        ],
+        answers=["Any height they read off the chart is right.", "Orange's piece shows only a wall, an elbow and a hat. Don't explain it."],
+    ),
+    6: dict(
+        title="Sunday 6 December: The thief wants to be followed",
+        outbox="yes, Fig. 7 and Fig. 8 come back tonight ('Who do you think R.A. is?')",
+        codes=[("Blue lock", "738"), ("Orange lock", "125")],
+        figures=[
+            ("Letter to Agent Blue", f"{B}'s envelope"),
+            ("Letter to Agent Orange", f"{O}'s envelope"),
+            ("Evidence form, Agent Blue", f"{B}'s envelope"),
+            ("Evidence form, Agent Orange", f"{O}'s envelope"),
+            ("The Professor's fingerprint card", "Loose in the basket"),
+            ("R.A.'s first note (red scribble)", "Inside the locked box"),
+            ("Outbox slip, Agent Blue", f"{B}'s envelope"),
+            ("Outbox slip, Agent Orange", f"{O}'s envelope"),
+        ],
+        needs=["Two airmail envelopes", "Pens"],
+        tonight=[
+            "Box: Fig. 6. Lock: 738 (blue), 125 (orange).",
+            "Envelope B: Fig. 1, 3, 7. Envelope O: Fig. 2, 4, 8.",
+            "Basket: both envelopes, Fig. 5, the box, pens. Arm the iPad.",
+        ],
+        morning=[
+            "They compare the lifted print (on the board) with their own thumbprints and Fig. 5. It matches nobody.",
+            "Each fills in their form; the 'No' answers give the code.",
+            "Box: R.A.'s note, read through the red lenses. Then press Ring on Day 6.",
+            "Outbox slips back in the basket. Pin R.A.'s note in the middle of the board.",
+        ],
+        answers=["Blue: No 7, No 3, No 8 = 738.", "Orange: No 1, No 2, No 5 = 125."],
+    ),
+    7: dict(
+        title="Monday 7 December: Prague",
+        ps="yes, under the message on Fig. 3 and Fig. 4, answering their Day 6 Outbox ('Who is R.A.?'). Keep it vague: 'P.S. Interesting theory. I have no idea.'",
+        codes=[("Blue lock", "360"), ("Orange lock", "847")],
+        figures=[
+            ("Prague postcard picture", "Glue onto the back of Fig. 3"),
+            ("Prague postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue (with symbols)", "Basket. Add a postmark sticker in the dotted box"),
+            ("Postcard message, Agent Orange", "Basket. Add a postmark sticker"),
+            ("Cipher wheel, large disc, Blue", "Basket, loose with a split pin (they build it)"),
+            ("Cipher wheel, small disc, Blue", "Basket, with Fig. 5"),
+            ("Atlas label, Blue: Czech Republic", "Stick on an airmail envelope holding Blue's Czech (or €10) note"),
+            ("Cipher wheel, large disc, Orange", "Basket, with a split pin"),
+            ("Cipher wheel, small disc, Orange", "Basket, with Fig. 8"),
+            ("Atlas label, Orange: Poland", "Stick on an airmail envelope holding the Polish note"),
+            ("Engine blueprint, Tower Blue", "Cover the digits with a scratch-off sticker. Hide with Engine batch 1"),
+            ("Engine blueprint, Tower Orange", "Scratch-off over the digits. Hide with Engine batch 1"),
+            ("Location note", "Write the Engine's hiding place on the line. Inside the locked box"),
+        ],
+        needs=["Czech 100 korun (or €10) and Poland 10 złoty", "Two airmail envelopes, four split pins, two scratch-off stickers", "Engine batch 1 from your test build (bases and first pieces, split evenly)"],
+        tonight=[
+            "Postcards: glue Fig. 1 to the back of Fig. 3 and Fig. 2 to the back of Fig. 4. Write your P.S.",
+            "Atlas envelopes: Fig. 7 and Fig. 10 on airmail envelopes, notes inside. Never stick anything to a note.",
+            "Hide Engine batch 1 with Fig. 11 and Fig. 12. Write that place on Fig. 13; Fig. 13 in the box. Lock: 360, 847.",
+            "Basket: both postcards, the four wheel discs and split pins, both Atlas envelopes, the box. Arm the iPad.",
+        ],
+        morning=[
+            "Ring Day 7 'Arrived in Prague'.",
+            "Each pins their small disc on their big one, turns KEY to the ☀ symbol, and decodes their postcard's symbols.",
+            "The box gives the location note: fetch the Engine and blueprints.",
+            "Atlas envelopes go in the journals. Bedtime story (optional): Nail Soup, page 82.",
+        ],
+        answers=["Blue: ◆ ■ ☀ = 360.", "Orange: ✚ ▲ ★ = 847.", "Blueprint backup digits (Day 20 only): Blue 571, Orange 386."],
+    ),
+    8: dict(
+        title="Tuesday 8 December: Istanbul",
+        codes=[("Blue lock", "258"), ("Orange lock", "136")],
+        figures=[
+            ("Istanbul postcard picture", "Glue onto the back of Fig. 3"),
+            ("Istanbul postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: Turkey 10 lira", "On an airmail envelope holding the 10 lira note"),
+            ("Atlas label, Orange: Turkey 500,000 lira", "On an airmail envelope holding the 500,000 lira note"),
+            ("Hunt card, Agent Blue (three hearts)", "Basket"),
+            ("Hunt card, Agent Orange (three diamonds)", "Basket"),
+            ("Evidence label, Blue: 2 Court Figures (cream)", "On a bag with two cream pawns, in the box"),
+            ("Evidence label, Orange: 2 Court Figures (red)", "On a bag with two red pawns, in the box"),
+            ("Biscuit Rankings No. 2", "In the box, with a Turkish delight each if you have them"),
+        ],
+        needs=["Cards: 2, 5, 8 of hearts; ace, 3, 6 of diamonds", "Turkey 10 lira and 500,000 lira, two airmail envelopes", "Two cream pawns, two red pawns, two evidence bags"],
+        tonight=[
+            "Hide the three hearts around the lounge and the three diamonds around the kitchen.",
+            "Postcards: Fig. 1 behind Fig. 3, Fig. 2 behind Fig. 4. Atlas envelopes: Fig. 5, Fig. 6.",
+            "Box: pawns in bags with Fig. 9 and Fig. 10, plus Fig. 11. Lock: 258, 136.",
+            "Basket: postcards, Atlas envelopes, Fig. 7, Fig. 8, the box.",
+        ],
+        morning=["Each hunts their room and puts their cards smallest first.", "Box: the first Court Figures. Nobody explains them yet.", "Bedtime story (optional): How the Turtle got its Shell, page 19."],
+        answers=["Blue: 2, 5, 8 = 258.", "Orange: ace, 3, 6 = 136."],
+    ),
+    9: dict(
+        title="Wednesday 9 December: Arabia",
+        codes=[("Blue lock", "804"), ("Orange lock", "172")],
+        figures=[
+            ("Arabia postcard picture", "Glue onto the back of Fig. 3"),
+            ("Arabia postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label with lamp-ink panel, Blue: Saudi 5 riyals", "Write 8 0 4 and 'R.A. 1979' in UV pen in the panel. On an airmail envelope with the riyal note"),
+            ("Atlas label with lamp-ink panel, Orange: UAE 5 dirhams", "Write 1 7 2 and 'R.A. 1980' in UV pen. On an envelope with the dirham note"),
+            ("Evidence label, Blue: torn photograph, piece 2", "On a bag holding the RIGHT Jaipur piece, in the box"),
+            ("Evidence label, Blue: 2 Court Figures", "On a bag with two more cream figures, in the box"),
+            ("Evidence label, Orange: 2 Court Figures", "On a bag with two more red figures, in the box"),
+        ],
+        needs=["Saudi 5 riyals, UAE 5 dirhams, two airmail envelopes", "The kit's UV pen and light", "The RIGHT Jaipur piece; two more figures each; three evidence bags"],
+        tonight=[
+            "Ideally a day early: UV-pen the codes on Fig. 5 and Fig. 6 and check they glow.",
+            "Postcards: Fig. 1 behind Fig. 3, Fig. 2 behind Fig. 4. Atlas envelopes made.",
+            "Box: the right photo piece in a bag with Fig. 7; figures in bags with Fig. 8 and Fig. 9. Lock: 804, 172.",
+            "Basket: postcards, Atlas envelopes, the box. UV light stays in the kit.",
+        ],
+        morning=["Each shines the UV light on their label in a dark spot.", "Blue's photo piece: let them try it against Orange's. There's still a gap.", "Bedtime story (optional): Leyla and the Lamp, page 11."],
+        answers=["Blue: 804.", "Orange: 172."],
+    ),
+    10: dict(
+        title="Thursday 10 December: East Africa",
+        codes=[("Blue lock", "643"), ("Orange lock", "958")],
+        figures=[
+            ("East Africa postcard picture", "Glue onto the back of Fig. 3"),
+            ("East Africa postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: Uganda 5000", "On an airmail envelope with the 5000 note"),
+            ("Atlas label, Orange: Uganda 1000", "On an airmail envelope with the 1000 note"),
+            ("Mirror code card, Agent Blue", "Basket"),
+            ("Mirror code card, Agent Orange", "Basket"),
+            ("Location note", "Write where the mortar is hidden. Inside the locked box"),
+            ("'Returned with thanks. R.A.' tag", "Tied to the wrapped mortar"),
+            ("The Professor's note about his mortar", "With the mortar"),
+        ],
+        needs=["Uganda 5000 and 1000, two airmail envelopes", "The granite pestle and mortar, brown paper, string", "Engine batch 2", "The jigsaws arrive today: put them away unseen"],
+        tonight=[
+            "Wrap the mortar, tie on Fig. 10. Hide it with Fig. 11 and Engine batch 2. Write the place on Fig. 9.",
+            "Postcards and Atlas envelopes as usual. Box: Fig. 9. Lock: 643, 958.",
+            "Basket: postcards, Atlas envelopes, Fig. 7, Fig. 8, the box.",
+        ],
+        morning=["Each reads their mirror card with their mirror and opens their lock.", "The location note leads to the mortar. They should recognise it from the Day 1 photos.", "Bedtime story (optional): Stealing the Sun, page 94."],
+        answers=["Blue: 643.", "Orange: 958."],
+    ),
+    11: dict(
+        title="Friday 11 December: The float glass",
+        codes=[("Blue lock", "179"), ("Orange lock", "402")],
+        figures=[
+            ("Letter to Agent Blue", "Basket"),
+            ("Letter to Agent Orange", "Basket"),
+            ("Glass label: Blue, A", "On Blue's glass A (plain water)"),
+            ("Code slip 517 (decoy)", "Under Blue's glass A"),
+            ("Glass label: Blue, B", "On Blue's glass B (SALTY)"),
+            ("Code slip 179 (real)", "Under Blue's glass B"),
+            ("Glass label: Orange, A", "On Orange's glass A (SALTY)"),
+            ("Code slip 402 (real)", "Under Orange's glass A"),
+            ("Glass label: Orange, B", "On Orange's glass B (plain water)"),
+            ("Code slip 360 (decoy)", "Under Orange's glass B"),
+            ("Evidence label, Blue: 2 Court Figures", "On a bag with two more cream figures, in the box"),
+            ("Evidence label, Orange: 2 Court Figures", "On a bag with two more red figures, in the box"),
+            ("Biscuit Rankings No. 3", "In the box"),
+        ],
+        needs=["Four glasses, salt (about 6 big spoonfuls per salty glass), two eggs, two spoons, a tray", "Two more figures each, two evidence bags"],
+        tonight=[
+            "On a tray: four glasses two-thirds full. Stir lots of salt into Blue's B and Orange's A. Labels Fig. 3, 5, 7, 9 on the glasses; slips Fig. 4, 6, 8, 10 underneath as listed.",
+            "Box: figures with Fig. 11 and Fig. 12, plus Fig. 13. Lock: 179, 402.",
+            "Basket: both letters, eggs, spoons. Tray on the kitchen table.",
+        ],
+        morning=["Each lowers their egg into each glass: it floats in the salty one. The code is under that glass.", "If the hydrometer is real, show it floating higher in the salty water."],
+        answers=["Blue: B is salty, 179.", "Orange: A is salty, 402."],
+    ),
+    12: dict(
+        title="Saturday 12 December: Jaipur, 1984",
+        outbox="yes, Fig. 8 and Fig. 9 come back tonight ('What would you say to Rowan?')",
+        figures=[
+            ("Jaipur postcard picture", "Glue onto the back of Fig. 3"),
+            ("Jaipur postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: India", "On an airmail envelope with the India note"),
+            ("Atlas label, Orange: Nepal (Everest 50)", "On an airmail envelope with the Nepal note"),
+            ("'For both agents. Open together.' label", "On a sealed airmail envelope holding the MIDDLE Jaipur piece (label already on its back)"),
+            ("Outbox slip, Agent Blue", "Basket"),
+            ("Outbox slip, Agent Orange", "Basket"),
+        ],
+        needs=["India and Nepal notes, three airmail envelopes", "The MIDDLE Jaipur piece (Fig. 10 from Day 5 glued on its back)"],
+        tonight=[
+            "MIDDLE piece into an airmail envelope, seal it, Fig. 7 on the front.",
+            "Postcards and Atlas envelopes as usual.",
+            "Basket: postcards, Atlas envelopes, the sealed envelope, Fig. 8, Fig. 9, pens. Arm the iPad.",
+        ],
+        morning=[
+            "They open the sealed envelope together and complete the photo with their two pieces.",
+            "Turn it over: the label and a smudged print. It matches the lifted print on the board.",
+            "Ring Day 12 'Jaipur, 1984'. Pin the photo in the centre of the board. Outbox slips back in the basket.",
+            "Weekend Engine building. Bedtime story: The Snake Charmer, page 51.",
+        ],
+        answers=["No padlock today."],
+    ),
+}
+
+
+def parent(day, total):
+    return parent_sheet(day, total, **PARENTS[day])
+
+DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12}
 
 
 def build(day):
     name = f"day-{day:02d}"
     html_path = PRINT / f"{name}.html"
-    html_path.write_text(page(f"Day {day} print pack", DAYS[day]()))
+    sections, count = number_figures(DAYS[day]())
+    if FIGURE_ROWS.get(day) != count:
+        raise SystemExit(f"Day {day}: parent card lists {FIGURE_ROWS.get(day)} figures but the pack has {count}")
+    html_path.write_text(page(f"Day {day} print pack", sections))
     pdf = OUT / f"{name}.pdf"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000",
                     f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
