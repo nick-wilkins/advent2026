@@ -12,7 +12,7 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 | A07 Detective kit | The Order Field Kit (shared) | Days 2 to 3 | Fingerprint evidence, Days 6 and 12 |
 | B10 Red lenses | Thistlewick's lenses | Day 4 | Rowan's hidden notes all month |
 | B09 Mirrors | Field mirrors | Days 2 to 5 | Mirror writing; finale |
-| A05 Hollow book | Unsigned book, sealed with a paper band | Day 3 | Day 17: Rowan's letter, long key, the truth |
+| A05 Hollow book | Rowan's "Field Notes" (Landy book in a plain re-cover), unsigned, sealed with a paper band | Day 3 | Day 17: Rowan's letter, long key, the truth |
 | Torn photograph (printed) | Half each, from the study evidence | Days 5 and 9 | Day 12: identifies Rowan |
 | A08 Banknotes | Rowan's half of the Atlas of Notes | From Day 7 | Day 21: last note is British |
 | A11 Pestle and mortar | Professor's, in photos from Day 1 | About Day 10 | Mark underneath used in Chapter IV |
@@ -37,8 +37,15 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 
 - **Rule:** an expedition stop must have (a) a story in the book from that country or region and (b) a banknote from it. The route is the overlap between the two.
 - On each stop day, the Professor's letter names that country's story: "Read the story of X tonight; Rowan always said it was the clue." This gives an optional bedtime read-aloud with no screens. A small detail from each story (an object, an animal, a number) can feed that day's puzzle.
-- Confirmed regions with stories, from published contents: Africa (The Baobab Tree), Russia, China, Middle East or Persia, America. Lock in the route once the contents page and banknotes are photographed.
-- The China stop is where the Court Figures come from.
+- All 22 stories and countries are listed in `02-inventory.md` section F. The final choice waits on the banknote photos.
+- **Fixed anchors (story-led):**
+  - **Britain, *Dick Whittington* (p106)** is the final stop on Day 21: the boy who turned back home. "Turn again" becomes the Day 21 clue phrase, alongside the British note.
+  - **Italy, *Buried Treasure* (p62)**, in Chapter III: an old map, digging, and treasure that isn't what you expect. It foreshadows the twist.
+  - **China, *The Ivory Wand* (p77)**: the Court Figures come from here.
+  - **India, *The Snake Charmer* (p51)**: the 1984 torn photograph was taken here (Indian note confirmed).
+  - ***The Musicians of Bremen* (Germany) or *Nail Soup* (Czech Republic)**: a teamwork story for an Engine-building day, if notes exist.
+- **Avoid:** *Baba Yaga, the Witch* (needlessly spooky at bedtime for a 6-year-old).
+- Pair stops geographically: on each stop day both boys go to neighbouring countries (for example India and Persia, or Italy and Greece), so the route still reads as one journey on the map.
 
 ## Atlas of Notes (A08)
 

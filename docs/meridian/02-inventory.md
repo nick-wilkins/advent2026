@@ -6,11 +6,11 @@ Shopping is complete. Don't propose purchases unless genuinely necessary. IDs ar
 
 | ID | Item | Notes and constraints |
 |---|---|---|
-| A01 | *Usborne Stories from Around the World* (Heather Amery, illus. Linda Edwards; 127pp, ages 4+) | 22 traditional folk tales, each labelled with its country of origin. The endpaper world map has a label at each story's origin, so it's a ready-made route map. **Read-aloud level for Flynn; Dylan can read it himself.** The story list and countries aren't confirmed yet: photograph the contents page and the map labels. |
+| A01 | *Usborne Stories from Around the World* (Heather Amery, illus. Linda Edwards; 127pp, ages 4+) | 22 traditional folk tales, each labelled with its country of origin. The endpaper world map (both covers) has a scroll label at each origin, so it's a ready-made route map. Stories run 4 to 8 pages with dense text: read-aloud for Flynn; Dylan can read it with some effort. Full contents in section F. |
 | A02 | Large rectangular woven basket | The supply drop; also stores shared equipment. |
-| A03 | "Marble Run" 105-piece set (More Pleasure brand) | Clear tubes, coloured connectors, funnels, curved chutes, spinners and round bases. The box shows several towers, so two separate towers joined by a bridge should be possible. Story: the Meridian Engine. **Unbox, count the pieces and build a test version before 1 Dec.** |
+| A03 | "Marble Run" 105-piece set (Games Hub box) | Clear tubes, coloured connectors, funnels, curved chutes, spinners and round bases. The box shows several towers, so two separate towers joined by a bridge should be possible. Story: the Meridian Engine. **Unbox, count the pieces and build a test version before 1 Dec.** |
 | A04 | LEGO Creator 31145 Red Dragon (3-in-1) | Story: the Guardian. **No daily LEGO-piece mechanic.** One significant shared build late in December, equally enjoyable for both. |
-| A05 | Skulduggery Pleasant: *Until the End* (thick) | For hollowing (adult prepares). Give early; reveal compartment much later. Cavity too small for A06. |
+| A05 | Skulduggery Pleasant: *Until the End* (thick hardback) | Chosen only for its thickness; the story content is irrelevant. Hollow it from about page 40 to hold the long key, a rolled letter and a photo. Cavity too small for A06. Its own dust jacket would look wrong as Rowan's book, so wrap it in a plain kraft or vintage-paper cover with a small label: *R.A., Field Notes*. |
 | A06 | 60mm pink faceted crystal paperweight | The Meridian Stone. Hidden until Christmas Eve; shown earlier only in AI images. **Check whether glass.** |
 | A07 | Uglinda Spy Kids Detective Set | Shared; see section D. |
 | A08 | Genuine foreign banknotes, about 50 countries | Nepal and India confirmed. **Not yet catalogued.** Never cut, write on or stick to them. May not fit 7 × 10cm bags unfolded. |
@@ -63,3 +63,36 @@ Shared Order equipment. Children take turns with identical techniques; never one
 ## E. Household items (unconfirmed)
 
 Last year's two 3-digit padlocks and lockable box; other boxes, locks and keys; torches; UV pens; compasses; binoculars; walkie-talkies; magnets; colour printer and paper; glue and double-sided tape; scissors and craft knife; cardboard; corkboard; dice; sand or rice; food colouring; bicarbonate of soda; lemon juice; fairy lights; clothes pegs; old phone; battery speaker. Propose common household items where sensible but don't assume.
+
+## F. *Stories from Around the World*: contents (confirmed from photo)
+
+| Page | Story | Country on map |
+|---|---|---|
+| 6 | Strong Magic | Australia |
+| 11 | Leyla and the Lamp | Persia (now Iran) |
+| 19 | How the Turtle got its Shell | Greece |
+| 22 | Puss in Boots | France |
+| 28 | How Birds got Bright Feathers | South America |
+| 32 | The Magic Fish Hook | New Zealand |
+| 37 | The Musicians of Bremen | Germany |
+| 45 | The Singing Toad | Mexico |
+| 51 | The Snake Charmer | India |
+| 56 | Thor's Hammer | Scandinavia |
+| 62 | Buried Treasure | Italy |
+| 67 | Brave Hendrick | Holland |
+| 72 | Clever Aisha | Morocco |
+| 77 | The Ivory Wand | China |
+| 82 | Nail Soup | Czech Republic |
+| 87 | The Four Brothers | Spain |
+| 94 | Stealing the Sun | Africa |
+| 99 | Baba Yaga, the Witch | Russia |
+| 106 | Dick Whittington | Britain |
+| 112 | The Magic Doll | North America |
+| 118 | The Little Sparrow | Japan |
+| 123 | A Bag Full of Stories | Cambodia |
+
+Known plots: *Buried Treasure* (a grandfather's "old map" of 50 buried gold pieces gets a lazy grandson to dig the field; the real treasure is the harvest). *The Magic Fish Hook* (Maui fishes up New Zealand; four brothers fight over it and split the island). *The Musicians of Bremen* (old animals team up). *Dick Whittington* (a boy leaves home, turns back and finds his fortune).
+
+## G. Collection photo (30 Nov) notes
+
+The photo shows: basket, story book, marble run box, Landy book, sealed detective kit, round airmail postmark stickers, scratch-off stickers, airmail envelopes in two sizes, kraft notebooks, cream card, blue and orange wool, LEGO 31145, bingo cards, playing cards, two folding mirrors, the crystal (pink-violet faceted), keys in the screwdriver tray, brass fasteners, hydrometer tube, evidence bags, a small bag of red squares, and **two small grey cube boxes (unidentified; possibly the padlocks or the skull egg)**. Not in the photo: chess pieces, pestle and mortar, skull egg, banknotes, cable lock.
