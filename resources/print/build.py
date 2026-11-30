@@ -172,7 +172,7 @@ def specimen(ring_text, size_mm, font_mm, colour):
     return (f'<svg viewBox="0 0 {size_mm} {size_mm}" width="{size_mm}mm" height="{size_mm}mm" xmlns="http://www.w3.org/2000/svg">'
             f'<defs><path id="ring{font_mm}" d="M {r},{r - path_r} a {path_r},{path_r} 0 1,1 -0.01,0"/></defs>'
             f'{rings}{hatch}{"".join(rose)}'
-            f'<text font-size="{font_mm}" font-family="Special Elite" fill="{NAVY}" letter-spacing="0.08"><textPath href="#ring{font_mm}" startOffset="1%">{esc(ring_text)}</textPath></text>'
+            f'<text font-size="{font_mm}" font-family="{"Helvetica Neue, Arial, sans-serif" if font_mm < 1.5 else "Special Elite"}" font-weight="{600 if font_mm < 1.5 else 400}" fill="{"#000" if font_mm < 1.5 else NAVY}" letter-spacing="{0.12 if font_mm < 1.5 else 0.08}"><textPath href="#ring{font_mm}" startOffset="1%">{esc(ring_text)}</textPath></text>'
             f'{star}</svg>')
 
 
@@ -246,7 +246,7 @@ def day02():
         "Start at the star. Go round.",
         "Your numbers open the ORANGE lock.",
     ], big=True)
-    blue_spec = specimen("THE ORDER OF THE LOST MERIDIAN · SPECIMEN 4 · TWO MUST TRAVEL · 1 · TWO MUST FIND · TWO MUST KEEP · 7 · OMNIS VIA DOMUM DUCIT · THE ORDER OF THE LOST MERIDIAN · TWO MUST TRAVEL · TWO MUST FIND · TWO MUST KEEP · OMNIS VIA DOMUM DUCIT · EST. MDCCCXCVIII ·", 78, 0.95, BLUE)
+    blue_spec = specimen("THE ORDER OF THE LOST MERIDIAN · SPECIMEN 4 · TWO MUST TRAVEL · 1 · TWO MUST FIND · TWO MUST KEEP · 7 · OMNIS VIA DOMUM DUCIT · THE ORDER OF THE LOST MERIDIAN · TWO MUST TRAVEL · TWO MUST FIND · TWO MUST KEEP · OMNIS VIA DOMUM DUCIT ·", 78, 1.3, BLUE)
     orange_spec = specimen("LOOK · CLOSELY · 2 · AGENT · ORANGE · 8 · LOOK · CLOSELY · 3 · THE · LOST · MERIDIAN · ", 78, 2.1, ORANGE)
     spec_card = lambda colour, svg, who: (
         f'<div class="card cut {colour}" style="width:92mm;color:{NAVY}"><div class="inner" style="align-items:center">'
