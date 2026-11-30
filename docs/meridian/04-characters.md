@@ -13,7 +13,7 @@ Part of the adopted story in `03-story.md`. Keep the speaking cast to two adults
 - **Serious register:** used sparingly, only when talking about Rowan.
 - **Denial joke (Chapter II):** "R.A.? Could be anyone. Reginald Applegate. Ruth Abernathy."
 - **Voice direction (ElevenLabs):** original warm, slightly breathless older British male voice, RP with a little crumble, quick when excited, softer in serious moments. Calls 20 to 90 seconds.
-- **ElevenLabs voice (decided 30 Nov):** `p5BryD9Rats3rwpHcx18`, designed by Nick. Scripts live in `docs/meridian/calls/<call-key>.txt`; render with `docs/meridian/calls/render.sh <call-key>`.
+- **ElevenLabs voice (decided 30 Nov):** `p5BryD9Rats3rwpHcx18`, designed by Nick. Scripts live in `docs/meridian/calls/<call-key>.txt`; render with `docs/meridian/calls/render.sh <call-key>`. Use Eleven v4 with the voice's own settings and stage-direction tags such as [whispers] or [chuckles]; no phone filtering, only light static at each end (Nick's choice for Day 1).
 
 ## Rowan Ashwood
 
