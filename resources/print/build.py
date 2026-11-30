@@ -577,7 +577,228 @@ def day07():
     ]
 
 
-DAYS = {2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07}
+
+def postcard_fronts(name):
+    img = f'<img class="cut" src="art/postcard-{name}.jpg" style="width:152.4mm">'
+    return img + img
+
+
+def evidence_label(colour, item, case="The Trail"):
+    c = BLUE if colour == "blue" else ORANGE
+    return (f'<div class="label cut" style="width:62mm;border-color:{c}">'
+            f'<div class="t">Evidence</div><div>Item: {esc(item)}</div><div>Recovered by: Agent {colour.title()}</div><div>Case: {esc(case)}</div></div>')
+
+
+def figures_label(colour, place, count):
+    court = "cream" if colour == "blue" else "red"
+    return evidence_label(colour, f"{count} Court Figures ({court}), recovered in {place}")
+
+
+def hunt_card(colour, html_body, size):
+    return simple_card(colour, f"Field exercise · Agent {colour.title()}", f'<div style="font-size:{size}pt;line-height:1.5;text-align:center">{html_body}</div>', width=92)
+
+
+def day08():
+    total = 5
+    blue_msg = ("Agents,<br>Istanbul! Two continents, one city, and a ferry captain who would not stop singing.<br>"
+                "Someone has hidden playing cards in your house. Agent Blue: three <b>hearts</b>, somewhere in the lounge. "
+                "Put them in order, smallest first. Ace counts as 1. That is your code.")
+    orange_msg = ("Agent Orange,<br>I am in Istanbul!<br>Find 3 <b style='color:#b22'>♦</b> cards in the kitchen.<br>"
+                  "Smallest first.<br>That is your code.")
+    return [
+        parent_sheet(8, total, "Tuesday 8 December: Istanbul",
+                     codes=[("Blue lock", "258"), ("Orange lock", "136")],
+                     needs=["From the deck (B04): 2, 5 and 8 of hearts; ace, 3 and 6 of diamonds", "Turkey 10 lira (Blue) and 500,000 lira (Orange), two airmail envelopes",
+                            "Court Figures: two cream pawns (Blue), two red pawns (Orange), in two evidence bags", "Two Turkish delights if you have them (any sweet will do)"],
+                     tonight=["Hide the three hearts in the lounge and the three diamonds in the kitchen, each card in a different spot.",
+                              "Atlas envelopes: stick on the labels, slide in the notes.",
+                              "Box: both bags of pawns with their labels, the biscuit card and the sweets. Lock: 258 blue, 136 orange.",
+                              "Basket: postcards (front glued to back), Atlas envelopes, hunt cards, the box."],
+                     morning=["Each hunts their own room, orders the cards smallest first, opens their lock.",
+                              "Box: the first Court Figures, carved guardians. Nobody explains them yet (the China stop, Day 14, does).",
+                              "Bedtime story (optional): How the Turtle got its Shell, page 19."],
+                     answers=["Blue: 2, 5, 8 of hearts = 258.", "Orange: ace, 3, 6 of diamonds = 136 (ace is 1)."]),
+        sheet(8, 2, total, "photo paper or cream card", postcard_fronts("istanbul"), "Postcard fronts"),
+        sheet(8, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
+        sheet(8, 4, total, "cream card",
+              atlas_label("blue", 2, "Turkey", "10 lira", "How the Turtle got its Shell, page 19", "1979")
+              + atlas_label("orange", 2, "Turkey", "500,000 lira (half a million!)", "How the Turtle got its Shell, page 19", "1979")
+              + hunt_card("blue", "Three hearts.<br>The lounge.<br>Smallest first.<br>Ace = 1.", 12)
+              + hunt_card("orange", "<span style='font-size:34pt;color:#b22'>♦ ♦ ♦</span><br>The kitchen.<br>Smallest first.", 16),
+              "Atlas labels · hunt cards"),
+        sheet(8, 5, total, "cream card",
+              figures_label("blue", "Istanbul", 2) + figures_label("orange", "Istanbul", 2)
+              + biscuit_card(2, "Turkey", "Turkish delight", "Disqualified", "Not a biscuit. Delicious, though."),
+              "Figure labels · biscuit card"),
+    ]
+
+
+def uv_label(colour, stop, region, note, story, year):
+    c = BLUE if colour == "blue" else ORANGE
+    return (f'<div class="label cut" style="width:95mm;border-color:{c};border-width:0.6mm">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center"><div class="t">The Atlas of Notes</div><div style="font-size:8pt">Stop {stop}</div></div>'
+            f'<div class="rule"></div><div><b>{esc(region)}</b> · {esc(note)}</div><div>Story: {esc(story)}</div>'
+            f'<div>Collected {year} · <span class="hand" style="font-size:13pt">R.A.</span></div>'
+            f'<div style="margin-top:1mm;height:14mm;border:0.3mm dashed #bbb;font:6pt system-ui;color:#bbb;padding:1mm">lamp-ink panel</div></div>')
+
+
+def day09():
+    total = 5
+    blue_msg = ("Agents,<br>Arabia. Sand in my boots, sand in my tea, sand in places I will not discuss.<br>"
+                "The Atlas labels were always written in <b>lamp-ink</b>: invisible by day, bright under the Order's lamp. "
+                "Shine the Field Kit's light on your new label in a dark corner.")
+    orange_msg = ("Agent Orange,<br>Sand everywhere!<br>Take your new label to a dark place.<br>"
+                  "Shine the Field Kit lamp on it.<br>Look for your numbers.")
+    return [
+        parent_sheet(9, total, "Wednesday 9 December: Arabia",
+                     codes=[("Blue lock", "804"), ("Orange lock", "172")],
+                     needs=["Saudi 5 riyal (Blue), UAE 5 dirhams (Orange), two airmail envelopes", "The kit's UV pen and light",
+                            "The RIGHT piece of the Jaipur photo (torn on Day 5), in an evidence bag", "Court Figures: two more cream (Blue), two more red (Orange)"],
+                     tonight=["Do this today if you can, it needs drying time: with the UV pen, write in each label's lamp-ink panel. Blue: <b>8 0 4</b> and <i>R.A. 1979</i>. Orange: <b>1 7 2</b> and <i>R.A. 1980</i>. Check under the UV light that it shows.",
+                              "Stick the labels on the airmail envelopes, slide in the notes.",
+                              "Box: Blue's photo piece in its evidence bag; both bags of figures. Lock: 804 blue, 172 orange.",
+                              "Basket: postcards, Atlas envelopes, the box. Leave the UV light in the kit."],
+                     morning=["Each takes their label somewhere dark and shines the UV light on it.",
+                              "Box: Blue's piece of the torn photo. Let them try it against Orange's piece from Day 5: there is still a gap in the middle.",
+                              "Bedtime story (optional): Leyla and the Lamp, page 11."],
+                     answers=["Blue: 804 (glows on the label).", "Orange: 172 (glows on the label)."]),
+        sheet(9, 2, total, "photo paper or cream card", postcard_fronts("arabia"), "Postcard fronts"),
+        sheet(9, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
+        sheet(9, 4, total, "cream card",
+              uv_label("blue", 3, "Saudi Arabia", "5 riyals", "Leyla and the Lamp, page 11", "1979")
+              + uv_label("orange", 3, "United Arab Emirates", "5 dirhams", "Leyla and the Lamp, page 11", "1980"),
+              "Atlas labels with lamp-ink panels"),
+        sheet(9, 5, total, "cream card",
+              evidence_label("blue", "Torn photograph, piece 2") + figures_label("blue", "Arabia", 2) + figures_label("orange", "Arabia", 2),
+              "Evidence labels"),
+    ]
+
+
+def mirror_digits(colour, digits, size):
+    return (f'<div class="card cut {colour}" style="width:92mm;height:62mm;color:{NAVY}"><div class="inner" style="align-items:center;justify-content:center">'
+            f'<div class="banner {colour}" style="font-size:9pt;width:100%"><span class="mirror">Agent {colour.title()} · use your mirror</span></div>'
+            f'<div class="mirror" style="font-size:{size}pt;letter-spacing:.25em">{digits}</div></div></div>')
+
+
+def day10():
+    total = 5
+    blue_msg = ("Agents,<br>East Africa. Sunrise over the plains, and a giraffe ate my map.<br>"
+                "Your field mirrors again: your code is written backwards. Then the box will tell you where to look. "
+                "I have a strange feeling about this one.")
+    orange_msg = ("Agent Orange,<br>A giraffe ate my map!<br>Use your mirror on the backwards card.<br>Then open the box.")
+    tag = (f'<div class="card cut" style="width:80mm;color:{NAVY}"><div class="inner" style="align-items:center;text-align:center">'
+           f'<div style="width:5mm;height:5mm;border:0.3mm solid currentColor;border-radius:50%"></div>'
+           f'<div class="hand" style="font-size:22pt;line-height:1.1">Returned with thanks.<br>R.A.</div></div></div>')
+    prof_note = simple_card("plain", "From the Professor",
+                            '<div style="font-size:10pt;line-height:1.5">That is MY mortar. From MY study. The one in the photograph. '
+                            'How is it in your house? Who sends back a mortar with a thank-you note? '
+                            'Keep it safe. And look underneath it, but do not tell me what you find yet. I am not ready.</div><div class="sign" style="font-size:16pt">T.</div>',
+                            width=92)
+    return [
+        parent_sheet(10, total, "Thursday 10 December: East Africa",
+                     codes=[("Blue lock", "643"), ("Orange lock", "958")],
+                     needs=["Uganda 5000 (Blue) and 1000 (Orange), two airmail envelopes", "The granite mortar and pestle (A11) wrapped in brown paper",
+                            "Engine batch 2 (split evenly)", "The wooden jigsaws arrive today: put them away unseen"],
+                     tonight=["Wrap the mortar, tie on the R.A. tag, and hide it with Engine batch 2 and the Professor's note. Write the place on the location note.",
+                              "Box: the location note. Lock: 643 blue, 958 orange.",
+                              "Basket: postcards, Atlas envelopes, both mirror cards, the box."],
+                     morning=["Each reads their mirror card with their field mirror and opens their lock.",
+                              "The location note leads to the mortar. They should recognise it from the Day 1 photos.",
+                              "Bedtime story (optional): Stealing the Sun, page 94."],
+                     answers=["Blue: 643.", "Orange: 958.", "Under the mortar is the symbol sticker (used in Chapter IV). Don't explain it."]),
+        sheet(10, 2, total, "photo paper or cream card", postcard_fronts("east-africa"), "Postcard fronts"),
+        sheet(10, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
+        sheet(10, 4, total, "cream card",
+              atlas_label("blue", 4, "Uganda", "5000 shillings", "Stealing the Sun, page 94", "1980")
+              + atlas_label("orange", 4, "Uganda", "1000 shillings", "Stealing the Sun, page 94", "1980")
+              + mirror_digits("blue", "643", 40) + mirror_digits("orange", "958", 48),
+              "Atlas labels · mirror cards"),
+        sheet(10, 5, total, "cream card", location_note("Something has been returned.<br>It is waiting:") + tag + prof_note, "Location note · R.A. tag · the Professor's note"),
+    ]
+
+
+def glass_label(colour, letter_, digits):
+    c = BLUE if colour == "blue" else ORANGE
+    return (f'<div class="cut" style="width:44mm;height:44mm;border:0.6mm solid {c};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm">'
+            f'<div class="serif" style="font-size:9pt;font-weight:700;letter-spacing:.1em">SEA SAMPLE</div>'
+            f'<div class="serif" style="font-size:36pt;font-weight:700;line-height:1">{letter_}</div>'
+            f'<div style="font-size:8pt">Agent {colour.title()}</div></div>'
+            f'<div class="cut" style="width:44mm;height:44mm;border:0.3mm dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center">'
+            f'<div style="font:6pt system-ui;color:#999">goes UNDER glass {letter_}</div><div style="font:700 26pt system-ui;letter-spacing:.15em">{digits}</div></div>')
+
+
+def day11():
+    total = 4
+    blue_letter = letter([
+        "Agent Blue,",
+        "A question every explorer should answer: which sea?",
+        "In one of your two glasses is water from the Dead Sea, so salty that things float in it. The other is plain water.",
+        "Lower your egg gently into each glass with a spoon. Where it floats, that is the Dead Sea. Your code is under that glass. The other code is a trap.",
+        "Mop up afterwards. Humphrey never does.",
+    ])
+    orange_letter = letter([
+        "Agent Orange,",
+        "Which glass is the salty sea?",
+        "Put your egg in each glass with a spoon.",
+        "In the salty sea, the egg FLOATS!",
+        "Your code is under that glass.",
+    ], big=True)
+    return [
+        parent_sheet(11, total, "Friday 11 December: The float glass",
+                     codes=[("Blue lock", "179"), ("Orange lock", "402")],
+                     needs=["Four glasses or clear cups, salt (about 6 big spoonfuls per salty glass), two eggs, two spoons, a tray", "The hydrometer (B05), if it is one: an adult demonstrates", "Court Figures: two more each"],
+                     tonight=["On a tray: Blue's glasses A and B, Orange's glasses A and B, each about two-thirds full. Stir lots of salt into <b>Blue's B</b> and <b>Orange's A</b> until no more dissolves; plain water in the others.",
+                              "Under each glass, put its code slip: the real codes go under the salty glasses (Blue B: 179, Orange A: 402); the decoys under the plain ones.",
+                              "Box: figures (two each) and biscuit card No. 3. Lock: 179 blue, 402 orange.",
+                              "Basket: letters, eggs, spoons. Leave the tray on the kitchen table."],
+                     morning=["Each lowers their egg into each glass. It floats in the salty one: the code is under that glass.",
+                              "If the hydrometer is real, show it floating higher in the salty water.",
+                              "Weekend Engine building can start tomorrow."],
+                     answers=["Blue: B is salty, 179 (decoy under A: 517).", "Orange: A is salty, 402 (decoy under B: 360)."]),
+        sheet(11, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
+        sheet(11, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
+        sheet(11, 4, total, "cream card",
+              glass_label("blue", "A", "517") + glass_label("blue", "B", "179") + glass_label("orange", "A", "402") + glass_label("orange", "B", "360")
+              + figures_label("blue", "the Dead Sea", 2) + figures_label("orange", "the Dead Sea", 2)
+              + biscuit_card(3, "Belgium", "Speculoos", "9 out of 10", "Ate it on the train. Regret nothing."),
+              "Glass labels and code slips · figure labels · biscuit card"),
+    ]
+
+
+def day12():
+    total = 5
+    blue_msg = ("Agents,<br>Jaipur. The pink city. I have not been back since I was fourteen.<br>"
+                "A sealed envelope is in your basket. I did not send it. Open it together, both of you at once, "
+                "and put what is inside next to your two torn pieces. Then wait for my call.")
+    orange_msg = ("Agent Orange,<br>I am in Jaipur.<br>Open the envelope TOGETHER with Agent Blue.<br>"
+                  "Put the pieces together.<br>Then wait for my call.")
+    envelope = (f'<div class="card cut" style="width:120mm;height:60mm;border-color:{RED_INK};color:{RED_INK}"><div class="inner" style="align-items:center;justify-content:center;text-align:center">'
+                f'<div class="serif" style="font-size:18pt;font-weight:700;letter-spacing:.08em">FOR BOTH AGENTS</div>'
+                f'<div class="hand" style="font-size:22pt;line-height:1.1">Open together.<br>R.A.</div></div></div>')
+    outbox = lambda colour: simple_card(colour, "The Outbox", f'<div style="font-size:{10 if colour == "blue" else 13}pt">Question from the Professor:<br><b>What would you say to Rowan?</b></div><div style="height:30mm;border:0.3mm dashed {NAVY};margin-top:2mm"></div><div style="font-size:8pt">Return to the basket tonight.</div>', width=92)
+    return [
+        parent_sheet(12, total, "Saturday 12 December: Jaipur, 1984",
+                     needs=["The MIDDLE piece of the Jaipur photo with the 'T. & R.A., Jaipur, 1984' label glued on its back", "India note (Blue) and Nepal Everest 50 (Orange), two airmail envelopes", "An airmail envelope for the sealed 'For both agents' envelope"],
+                     tonight=["Put the middle photo piece in an airmail envelope and stick the FOR BOTH AGENTS label on it. Seal it.",
+                              "Atlas envelopes: labels on, notes in.",
+                              "Basket: postcards, Atlas envelopes, the sealed envelope, Outbox slips. Arm the iPad."],
+                     morning=["They open the sealed envelope together and complete the photograph with their two pieces.",
+                              "Turn it over: the label and the smudged print. Compare the print with the lifted print on the board: it matches.",
+                              "Ring Day 12 'Jaipur, 1984'. The Professor admits who R.A. is.",
+                              "Pin the photo in the centre of the Incident Board. Outbox slips: 'What would you say to Rowan?'",
+                              "Weekend: Engine building with the batches so far. Bedtime story: The Snake Charmer, page 51."],
+                     answers=["No padlock today.", "The print on the back matches the print lifted from the case: R.A. left it."]),
+        sheet(12, 2, total, "photo paper or cream card", postcard_fronts("jaipur"), "Postcard fronts"),
+        sheet(12, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
+        sheet(12, 4, total, "cream card",
+              atlas_label("blue", 5, "India", "rupees", "The Snake Charmer, page 51", "1984")
+              + atlas_label("orange", 5, "Nepal", "50 rupees (Everest)", "The Snake Charmer, page 51", "1984") + envelope,
+              "Atlas labels · sealed envelope label"),
+        sheet(12, 5, total, "cream card", outbox("blue") + outbox("orange"), "Outbox slips"),
+    ]
+
+
+DAYS = {2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12}
 
 
 def build(day):
