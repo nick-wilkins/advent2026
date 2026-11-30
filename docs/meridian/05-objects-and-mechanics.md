@@ -12,7 +12,7 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 | A07 Detective kit | The Order Field Kit (shared) | Days 2 to 3 | Fingerprint evidence, Days 6 and 12 |
 | B10 Red lenses | Thistlewick's lenses | Day 4 | Rowan's hidden notes all month |
 | B09 Mirrors | Field mirrors | Days 2 to 5 | Mirror writing; finale |
-| A05 Hollow book | Rowan's "Field Notes" (Landy book in a plain re-cover), unsigned, sealed with a paper band | Day 3 | Day 17: Rowan's letter, long key, the truth |
+| A05 Hollow book | A sealed parcel the boys are told not to open (see "The sealed parcel") | Day 3 | Day 17: Rowan's letter, long key, the truth |
 | Torn photograph (printed) | Half each, from the study evidence | Days 5 and 9 | Day 12: identifies Rowan |
 | A08 Banknotes | Rowan's half of the Atlas of Notes | From Day 7 | Day 21: last note is British |
 | A11 Pestle and mortar (granite) | Professor's, in photos from Day 1 | About Day 10 | Mark underneath used in Chapter IV |
@@ -65,6 +65,17 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 - Choose 8 to 10 stops from the actual catalogue, forming a loop on the Usborne map that ends back in the UK. Nepal and India make a natural Asian leg.
 - The last note (Day 21) is British, e.g. a real £5.
 - On Christmas Eve the Atlas passes to the children to keep adding to.
+
+## The sealed parcel (A05)
+
+The boys will open a book they're given, so they don't get a book. They get a **parcel they're forbidden to open**. Two weeks of not knowing what's inside is better than keeping it secret.
+
+- Wrap the hollowed book in brown paper and tie it crossways with string. Put a signed paper seal across the knot: *"Sealed by R.A. To be opened by Agent Blue and Agent Orange together, and only when I say."*
+- Day 3 story: it arrives with no explanation. The Professor sounds rattled on the phone: "Don't open it. Rowan's parcels only work if they're opened at the right moment. Rule of Two." He doesn't know what's in it either.
+- It sits in plain view next to the Evidence Board for two weeks. The temptation is part of the fun.
+- A broken seal shows at once if anyone peeks, and it can't be quietly re-sealed.
+- **Safety net if they peek:** everything in the cavity sits inside a second sealed envelope. On top of it is a note from Rowan: *"I knew you'd peek. I would have too. Close it up and wait for my signal. R.A."* An early peek becomes a funny moment, not a spoiler.
+- Day 17: Rowan's signal arrives ("Now. Together."). Each boy cuts one string, and they break the seal together.
 
 ## The Evidence Board (corkboard, to buy)
 
