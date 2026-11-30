@@ -155,7 +155,8 @@ def red_noise_text(lines, width_mm, height_mm, seed, size=7.0):
 
 
 def specimen(ring_text, size_mm, font_mm, colour):
-    r = size_mm / 2
+    u = 10
+    r = size_mm * u / 2
     rose = []
     for i in range(16):
         a = math.radians(i * 22.5 - 90)
@@ -164,15 +165,32 @@ def specimen(ring_text, size_mm, font_mm, colour):
         left = (r + r * 0.07 * math.cos(a - math.pi / 2), r + r * 0.07 * math.sin(a - math.pi / 2))
         right = (r + r * 0.07 * math.cos(a + math.pi / 2), r + r * 0.07 * math.sin(a + math.pi / 2))
         fill = NAVY if i % 2 == 0 else "none"
-        rose.append(f'<polygon points="{left[0]:.2f},{left[1]:.2f} {tip[0]:.2f},{tip[1]:.2f} {right[0]:.2f},{right[1]:.2f} {r},{r}" fill="{fill}" stroke="{NAVY}" stroke-width="0.25"/>')
-    rings = "".join(f'<circle cx="{r}" cy="{r}" r="{r * k:.2f}" fill="none" stroke="{NAVY}" stroke-width="{w}"/>' for k, w in [(0.97, .5), (0.92, .2), (0.8, .2), (0.7, .35)])
-    hatch = "".join(f'<line x1="{r + r * 0.71 * math.cos(math.radians(d)):.2f}" y1="{r + r * 0.71 * math.sin(math.radians(d)):.2f}" x2="{r + r * 0.79 * math.cos(math.radians(d)):.2f}" y2="{r + r * 0.79 * math.sin(math.radians(d)):.2f}" stroke="{NAVY}" stroke-width="0.15"/>' for d in range(0, 360, 3))
-    path_r = r * 0.86
-    star = f'<text x="{r}" y="{r - r * 0.97 + 4:.2f}" font-size="5" text-anchor="middle" fill="{colour}">★</text>'
-    return (f'<svg viewBox="0 0 {size_mm} {size_mm}" width="{size_mm}mm" height="{size_mm}mm" xmlns="http://www.w3.org/2000/svg">'
-            f'<defs><path id="ring{font_mm}" d="M {r},{r - path_r} a {path_r},{path_r} 0 1,1 -0.01,0"/></defs>'
+        rose.append(f'<polygon points="{left[0]:.1f},{left[1]:.1f} {tip[0]:.1f},{tip[1]:.1f} {right[0]:.1f},{right[1]:.1f} {r},{r}" fill="{fill}" stroke="{NAVY}" stroke-width="2.5"/>')
+    rings = "".join(f'<circle cx="{r}" cy="{r}" r="{r * k:.1f}" fill="none" stroke="{NAVY}" stroke-width="{w * u}"/>' for k, w in [(0.97, .5), (0.92, .2), (0.8, .2), (0.7, .35)])
+    hatch = "".join(f'<line x1="{r + r * 0.71 * math.cos(math.radians(d)):.1f}" y1="{r + r * 0.71 * math.sin(math.radians(d)):.1f}" x2="{r + r * 0.79 * math.cos(math.radians(d)):.1f}" y2="{r + r * 0.79 * math.sin(math.radians(d)):.1f}" stroke="{NAVY}" stroke-width="1.5"/>' for d in range(0, 360, 3))
+    text_r = r * 0.86
+    size = font_mm * u
+    chars = list(ring_text)
+    step = 348 / len(chars)
+    letters = []
+    for i, ch in enumerate(chars):
+        if ch == " ":
+            continue
+        deg = 6 + i * step
+        a = math.radians(deg - 90)
+        x, y = r + text_r * math.cos(a), r + text_r * math.sin(a)
+        upright = ch.isdigit() and font_mm >= 1.8
+        turn = 0 if upright else deg
+        letters.append(f'<text x="{x:.1f}" y="{y:.1f}" transform="rotate({turn:.2f} {x:.1f} {y:.1f})" text-anchor="middle" dominant-baseline="central">{esc(ch)}</text>')
+    small = font_mm < 1.8
+    font = "Menlo, Courier New, monospace" if small else "Special Elite"
+    sy = r - text_r
+    star = (f'<polygon fill="{colour}" points="' + " ".join(
+        f"{r + (size * 0.9 if k % 2 == 0 else size * 0.38) * math.cos(math.radians(k * 36 - 90)):.1f},{sy + (size * 0.9 if k % 2 == 0 else size * 0.38) * math.sin(math.radians(k * 36 - 90)):.1f}"
+        for k in range(10)) + '"/>')
+    return (f'<svg viewBox="0 0 {size_mm * u} {size_mm * u}" width="{size_mm}mm" height="{size_mm}mm" xmlns="http://www.w3.org/2000/svg">'
             f'{rings}{hatch}{"".join(rose)}'
-            f'<text font-size="{font_mm}" font-family="{"Helvetica Neue, Arial, sans-serif" if font_mm < 1.5 else "Special Elite"}" font-weight="{600 if font_mm < 1.5 else 400}" fill="{"#000" if font_mm < 1.5 else NAVY}" letter-spacing="{0.12 if font_mm < 1.5 else 0.08}"><textPath href="#ring{font_mm}" startOffset="1%">{esc(ring_text)}</textPath></text>'
+            f'<g font-size="{size}" font-family="{font}" font-weight="{700 if small else 400}" fill="{"#000" if small else NAVY}">{"".join(letters)}</g>'
             f'{star}</svg>')
 
 
