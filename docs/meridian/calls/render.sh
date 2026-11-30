@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../../.."
 key="$1"
 case "${2:-professor}" in
     professor) voice="p5BryD9Rats3rwpHcx18" ;;
-    rowan) voice="${ROWAN_VOICE_ID:?Set ROWAN_VOICE_ID}" ;;
+    rowan) voice="oyfkeEwGVMiflAREZzCe" ;;
     *) echo "Unknown caller $2" >&2; exit 1 ;;
 esac
 
