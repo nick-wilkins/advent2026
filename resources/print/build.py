@@ -461,7 +461,123 @@ def day06():
     ]
 
 
-DAYS = {2: day02, 3: day03, 4: day04, 5: day05, 6: day06}
+SYMBOLS = ["◆", "▲", "●", "■", "★", "✚", "☾", "☀", "♥", "⚓"]
+
+
+def cipher_outer(colour):
+    size, r = 110, 55
+    marks = []
+    for i, sym in enumerate(SYMBOLS):
+        a = math.radians(i * 36 - 90)
+        x, y = r + 46 * math.cos(a), r + 46 * math.sin(a)
+        marks.append(f'<text x="{x:.2f}" y="{y + 3.2:.2f}" font-size="9" text-anchor="middle" fill="{NAVY}" font-family="Apple Symbols, Segoe UI Symbol, sans-serif">{sym}</text>')
+        a2 = math.radians(i * 36 - 90 + 18)
+        marks.append(f'<line x1="{r + 40 * math.cos(a2):.2f}" y1="{r + 40 * math.sin(a2):.2f}" x2="{r + 53 * math.cos(a2):.2f}" y2="{r + 53 * math.sin(a2):.2f}" stroke="{NAVY}" stroke-width="0.3"/>')
+    return (f'<svg viewBox="0 0 {size} {size}" width="{size}mm" height="{size}mm" xmlns="http://www.w3.org/2000/svg">'
+            f'<circle cx="{r}" cy="{r}" r="54" fill="none" stroke="{colour}" stroke-width="1.2"/>'
+            f'<circle cx="{r}" cy="{r}" r="40" fill="none" stroke="{NAVY}" stroke-width="0.3" stroke-dasharray="1,1"/>'
+            f'{"".join(marks)}<circle cx="{r}" cy="{r}" r="0.9" fill="{NAVY}"/>'
+            f'<text x="{r}" y="{r + 14}" font-size="3" text-anchor="middle" fill="#999" font-family="system-ui">split pin here</text></svg>')
+
+
+def cipher_inner(colour):
+    size, r = 80, 40
+    marks = []
+    for d in range(10):
+        a = math.radians(d * 36 - 90)
+        marks.append(f'<text x="{r + 31 * math.cos(a):.2f}" y="{r + 31 * math.sin(a) + 3:.2f}" font-size="8.5" text-anchor="middle" fill="{NAVY}" font-family="Special Elite">{d}</text>')
+        a2 = math.radians(d * 36 - 90 + 18)
+        marks.append(f'<line x1="{r + 25 * math.cos(a2):.2f}" y1="{r + 25 * math.sin(a2):.2f}" x2="{r + 39 * math.cos(a2):.2f}" y2="{r + 39 * math.sin(a2):.2f}" stroke="{NAVY}" stroke-width="0.3"/>')
+    return (f'<svg viewBox="0 0 {size} {size}" width="{size}mm" height="{size}mm" xmlns="http://www.w3.org/2000/svg">'
+            f'<circle cx="{r}" cy="{r}" r="39.5" fill="none" stroke="{colour}" stroke-width="1"/>{"".join(marks)}'
+            f'<polygon points="{r - 3},{r - 13} {r + 3},{r - 13} {r},{r - 21}" fill="{RED_INK}"/>'
+            f'<text x="{r}" y="{r - 8}" font-size="3.5" text-anchor="middle" fill="{RED_INK}" font-family="Special Elite">KEY</text>'
+            f'<image href="art/emblem.png" x="{r - 9}" y="{r - 4}" width="18" height="18"/>'
+            f'<circle cx="{r}" cy="{r}" r="0.9" fill="{NAVY}"/></svg>')
+
+
+def encode(code, key):
+    return [SYMBOLS[(int(d) + key) % 10] for d in code]
+
+
+def postcard_back(colour, message_html, size_pt):
+    return (f'<div class="cut" style="width:152.4mm;height:101.6mm;border:0.3mm solid #ccc;display:flex;padding:6mm;gap:5mm">'
+            f'<div style="flex:1.3;font-size:{size_pt}pt;line-height:1.45">{message_html}<div class="sign" style="font-size:20pt">T.</div></div>'
+            f'<div style="flex:1;border-left:0.3mm solid #999;padding-left:5mm;display:flex;flex-direction:column;gap:6mm">'
+            f'<div style="align-self:flex-end;width:20mm;height:24mm;border:0.3mm dashed #999;font:6pt system-ui;color:#999;display:flex;align-items:center;justify-content:center;text-align:center">postmark<br>sticker</div>'
+            f'<div style="border-bottom:0.3mm solid #999;padding-bottom:1mm">Agent {colour.title()}</div>'
+            f'<div style="border-bottom:0.3mm solid #999;padding-bottom:1mm">The Supply Basket</div>'
+            f'<div style="border-bottom:0.3mm solid #999;padding-bottom:1mm">By Order courier</div></div></div>')
+
+
+def atlas_label(colour, stop, region, note, story, year):
+    c = BLUE if colour == "blue" else ORANGE
+    return (f'<div class="label cut" style="width:95mm;border-color:{c};border-width:0.6mm">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center"><div class="t">The Atlas of Notes</div><div style="font-size:8pt">Stop {stop}</div></div>'
+            f'<div class="rule"></div><div><b>{esc(region)}</b> · {esc(note)}</div><div>Story: {esc(story)}</div>'
+            f'<div>Collected {year} · <span class="hand" style="font-size:13pt">R.A.</span></div>'
+            f'<div>Delivered to Agent {colour.title()}</div></div>')
+
+
+def blueprint_card(colour, digits):
+    c = BLUE if colour == "blue" else ORANGE
+    return (f'<div class="cut" style="width:190mm;border:0.6mm solid {c};padding:3mm;display:flex;gap:4mm;align-items:center">'
+            f'<img src="art/engine-blueprint.jpg" style="width:120mm">'
+            f'<div style="flex:1;display:flex;flex-direction:column;gap:2mm;font-size:9pt">'
+            f'<div class="banner {colour}" style="font-size:9pt">Tower {colour.title()}</div>'
+            f'<div>Cogwell\'s Meridian Engine works only when two build it. This tower is yours; the other belongs to your partner.</div>'
+            f'<div>Build each batch as it arrives. On the last day, you build the bridge together.</div>'
+            f'<div style="margin-top:2mm;font-size:7.5pt">Engine digits (scratch only if the Engine is stubborn):</div>'
+            f'<div style="width:48mm;height:15mm;border:0.3mm dashed #999;display:flex;align-items:center;justify-content:center;font:700 16pt system-ui;letter-spacing:.3em">{digits}</div>'
+            f'</div></div>')
+
+
+def location_note(text_html):
+    return (f'<div class="card cut" style="width:95mm;color:{NAVY}"><div class="inner" style="align-items:center;text-align:center">'
+            f'{emblem(14)}<div class="banner navy" style="font-size:9pt;width:100%">Location note</div>'
+            f'<div style="font-size:11pt;line-height:1.5">{text_html}</div>'
+            f'<div style="width:80%;border-bottom:0.3mm dotted {NAVY};height:8mm"></div>'
+            f'<div style="font-size:7pt;color:#777">(Quartermaster: write the place on the line)</div></div></div>')
+
+
+def day07():
+    total = 6
+    key = 7
+    blue_syms = " ".join(encode("360", key))
+    orange_syms = " ".join(encode("847", key))
+    blue_msg = (f"Agents,<br>Arrived in Prague. The bridge has thirty statues and I have argued with four of them.<br>"
+                f"Enclosed: the Order's <b>cipher wheel</b>. Pin the small wheel on the big one. Turn the KEY arrow to <b>{SYMBOLS[key]}</b>. "
+                f"Each symbol then sits over a number.<br>Your code: <span style='font-size:16pt;letter-spacing:.2em'>{blue_syms}</span>")
+    orange_msg = (f"Agent Orange,<br>I am in Prague!<br>Make the wheel. Turn KEY to <b style='font-size:15pt'>{SYMBOLS[key]}</b>.<br>"
+                  f"Your code:<br><span style='font-size:22pt;letter-spacing:.2em'>{orange_syms}</span>")
+    wheel = lambda colour: (f'<div class="cut" style="padding:2mm">{cipher_outer(BLUE if colour == "blue" else ORANGE)}</div>'
+                            f'<div class="cut" style="padding:2mm">{cipher_inner(BLUE if colour == "blue" else ORANGE)}</div>')
+    postcard_front = '<img class="cut" src="art/postcard-prague.jpg" style="width:152.4mm">'
+    return [
+        parent_sheet(7, total, "Monday 7 December: Prague",
+                     codes=[("Blue lock", "360"), ("Orange lock", "847")],
+                     needs=["Czech 100 korun for Blue (or the €10 if it isn't Czech) and Poland 10 złoty for Orange", "Two airmail envelopes (C01) for the Atlas", "Four brass split pins (B13)", "Engine batch 1 (after your test build: the two bases and the first part of each tower, split evenly)"],
+                     tonight=["Glue each postcard picture (sheet 2) to the back of its message (sheet 3), or print double-sided.",
+                              "Cut out the four wheels (sheet 4 and 5). Leave the split pins loose in the basket: building the wheel is part of the fun.",
+                              "Stick each Atlas label on an airmail envelope and slide in the note. Never stick anything to the note itself.",
+                              "Write a hiding place on the location note (somewhere big enough for the Engine box). Hide Engine batch 1 there with both blueprint cards (sheet 6). Cover the digits on each blueprint card with a scratch-off sticker.",
+                              "Box: the location note. Lock it: 360 blue, 847 orange.",
+                              "Basket: postcards, Atlas envelopes, wheels and pins, the box. Arm the iPad."],
+                     morning=["Ring Day 7 'Arrived in Prague'.",
+                              "They pin their wheels together, turn KEY to " + SYMBOLS[key] + ", and decode their symbols.",
+                              "Box: the location note. Fetch the Engine and start the towers this evening or at the weekend.",
+                              "Atlas envelopes go in the journals. Bedtime story (optional): Nail Soup, page 82."],
+                     answers=[f"Key {SYMBOLS[key]}: Blue {blue_syms} = 360. Orange {orange_syms} = 847.",
+                              "Engine digits under the scratch-off: Blue 571, Orange 386 (only needed on Day 20)."]),
+        sheet(7, 2, total, "photo paper or cream card", postcard_front + postcard_front, "Postcard fronts (two copies)"),
+        sheet(7, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 13), "Postcard backs"),
+        sheet(7, 4, total, "cream card", wheel("blue") + atlas_label("blue", 1, "Czech Republic", "100 korun (or €10)", "Nail Soup, page 82", "1979"), "Agent Blue's cipher wheel · Atlas label"),
+        sheet(7, 5, total, "cream card", wheel("orange") + atlas_label("orange", 1, "Poland", "10 złotych", "Nail Soup, page 82", "1979"), "Agent Orange's cipher wheel · Atlas label"),
+        sheet(7, 6, total, "cream card", blueprint_card("blue", "571") + blueprint_card("orange", "386") + location_note("The first parts of the Engine<br>are waiting for you:"), "Blueprint cards (keep all month) · location note"),
+    ]
+
+
+DAYS = {2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07}
 
 
 def build(day):
