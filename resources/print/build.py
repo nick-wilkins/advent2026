@@ -130,49 +130,72 @@ def padlock_tags():
     return tag("blue", "Agent Blue") + tag("orange", "Agent Orange")
 
 
+NOISE = ["#e8343c", "#f05a5f", "#ff7a7a", "#d9262f", "#ff9a9a", "#f7a23b", "#ffc857", "#f2784b"]
+CYAN = "#1fa3d6"
+
+
+def scribble(rnd, w, h, count, spread, width):
+    strokes = []
+    for _ in range(count):
+        x, y = rnd.uniform(-5, w + 5), rnd.uniform(-5, h + 5)
+        pts = [f"{x:.1f},{y:.1f}"]
+        for _ in range(rnd.randint(3, 6)):
+            x += rnd.uniform(-spread, spread)
+            y += rnd.uniform(-spread, spread)
+            pts.append(f"{x:.1f},{y:.1f}")
+        strokes.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{rnd.choice(NOISE)}" stroke-width="{rnd.uniform(*width):.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
+    return "".join(strokes)
+
+
+def hatch_defs(seed):
+    return (f'<defs><pattern id="hatch{seed}" width="1.1" height="1.1" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">'
+            f'<rect width="0.85" height="1.1" fill="{CYAN}"/></pattern></defs>')
+
+
 def red_noise(digits, width_mm, height_mm, seed, scale=1.0, title=""):
+    """Blue digits that only read through a red lens: red/orange noise vanishes under red light, cyan turns dark.
+    The noise crossing the digits is multiplied, never painted over them, so they stay whole through the lens."""
     rnd = random.Random(seed)
     w, h = width_mm, height_mm
-    strokes = []
-    reds = ["#e8343c", "#f05a5f", "#ff7a7a", "#d9262f", "#ff9a9a"]
-    for _ in range(int(230 * scale)):
-        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
-        pts = [f"{x:.1f},{y:.1f}"]
-        for _ in range(rnd.randint(3, 7)):
-            x += rnd.uniform(-9, 9)
-            y += rnd.uniform(-9, 9)
-            pts.append(f"{x:.1f},{y:.1f}")
-        strokes.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{rnd.choice(reds)}" stroke-width="{rnd.uniform(.5, 1.6):.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
-    decoys = []
-    for _ in range(int(14 * scale)):
-        decoys.append(f'<text x="{rnd.uniform(2, w - 8):.1f}" y="{rnd.uniform(8, h - 2):.1f}" font-size="{rnd.uniform(7, 13):.1f}" fill="{rnd.choice(reds)}" font-family="Special Elite" transform="rotate({rnd.uniform(-25, 25):.0f})">{rnd.randint(0, 9)}</text>')
-    size = h * 0.42
+    under = scribble(rnd, w, h, int(260 * scale), 7, (0.4, 1.3))
+    decoys = "".join(
+        f'<text x="{rnd.uniform(2, w - 8):.1f}" y="{rnd.uniform(10, h - 2):.1f}" font-size="{rnd.uniform(12, 24):.1f}" fill="{rnd.choice(NOISE)}" '
+        f'font-family="Arial Black, Arial, sans-serif" font-weight="900" transform="rotate({rnd.uniform(-20, 20):.0f} {w / 2} {h / 2})">{rnd.randint(0, 9)}</text>'
+        for _ in range(int(16 * scale)))
+    size = h * 0.62
     gap = w / (len(digits) + 1)
     message = "".join(
-        f'<text x="{gap * (i + 1):.1f}" y="{h * 0.62:.1f}" font-size="{size:.1f}" text-anchor="middle" fill="#14b4dc" font-family="Special Elite" font-weight="700">{esc(d)}</text>'
+        f'<text x="{gap * (i + 1):.1f}" y="{h * 0.72:.1f}" font-size="{size:.1f}" text-anchor="middle" fill="url(#hatch{seed})" '
+        f'font-family="Arial Black, Arial, sans-serif" font-weight="900">{esc(d)}</text>'
         for i, d in enumerate(digits))
-    return (f'<svg viewBox="0 0 {w} {h}" width="{w}mm" height="{h}mm" xmlns="http://www.w3.org/2000/svg">'
-            f'{"".join(strokes[:40])}{message}{"".join(decoys)}{"".join(strokes[40:])}</svg>')
+    over = scribble(rnd, w, h, int(260 * scale), 6, (0.4, 1.2))
+    blue_noise = []
+    for _ in range(int(300 * scale)):
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        a = rnd.uniform(0, math.pi)
+        length = rnd.uniform(1.5, 5)
+        blue_noise.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + length * math.cos(a):.1f}" y2="{y + length * math.sin(a):.1f}" stroke="{CYAN}" stroke-width="{rnd.uniform(0.2, 0.35):.2f}" stroke-linecap="round"/>')
+    return (f'<svg viewBox="0 0 {w} {h}" width="{w}mm" height="{h}mm" xmlns="http://www.w3.org/2000/svg">{hatch_defs(seed)}'
+            f'{under}{decoys}{message}{"".join(blue_noise)}<g style="mix-blend-mode:multiply">{over}</g></svg>')
 
 
 def red_noise_text(lines, width_mm, height_mm, seed, size=7.0):
     rnd = random.Random(seed)
     w, h = width_mm, height_mm
-    reds = ["#e8343c", "#f05a5f", "#ff7a7a", "#d9262f", "#ff9a9a"]
-    strokes = []
+    under = scribble(rnd, w, h, 480, 6, (0.4, 1.2))
+    top = (h - len(lines) * size * 1.3) / 2 + size
+    text = "".join(
+        f'<text x="{w / 2:.1f}" y="{top + i * size * 1.3:.1f}" font-size="{size}" text-anchor="middle" fill="{CYAN}" font-family="Caveat" font-weight="700">{esc(line)}</text>'
+        for i, line in enumerate(lines))
+    over = scribble(rnd, w, h, 520, 5, (0.4, 1.1))
+    dashes = []
     for _ in range(260):
         x, y = rnd.uniform(0, w), rnd.uniform(0, h)
-        pts = [f"{x:.1f},{y:.1f}"]
-        for _ in range(rnd.randint(3, 6)):
-            x += rnd.uniform(-7, 7)
-            y += rnd.uniform(-7, 7)
-            pts.append(f"{x:.1f},{y:.1f}")
-        strokes.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{rnd.choice(reds)}" stroke-width="{rnd.uniform(.4, 1.2):.2f}" stroke-linecap="round"/>')
-    top = (h - len(lines) * size * 1.35) / 2 + size
-    text = "".join(
-        f'<text x="{w / 2:.1f}" y="{top + i * size * 1.35:.1f}" font-size="{size}" text-anchor="middle" fill="#14b4dc" font-family="Caveat" font-weight="700">{esc(line)}</text>'
-        for i, line in enumerate(lines))
-    return f'<svg viewBox="0 0 {w} {h}" width="{w}mm" height="{h}mm" xmlns="http://www.w3.org/2000/svg">{"".join(strokes[:60])}{text}{"".join(strokes[60:])}</svg>'
+        a = rnd.uniform(0, math.pi)
+        length = rnd.uniform(1, 3)
+        dashes.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + length * math.cos(a):.1f}" y2="{y + length * math.sin(a):.1f}" stroke="{CYAN}" stroke-width="0.22" stroke-linecap="round"/>')
+    return (f'<svg viewBox="0 0 {w} {h}" width="{w}mm" height="{h}mm" xmlns="http://www.w3.org/2000/svg">'
+            f'{under}{text}{"".join(dashes)}<g style="mix-blend-mode:multiply">{over}</g></svg>')
 
 
 def specimen(ring_text, size_mm, font_mm, colour):
