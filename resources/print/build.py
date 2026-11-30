@@ -275,7 +275,7 @@ def day02():
 
 
 def day03():
-    total = 3
+    total = 4
     mirror = lambda colour, text, size: (
         f'<div class="card cut {colour}" style="width:92mm;height:62mm;color:{NAVY}"><div class="inner" style="align-items:center;justify-content:center">'
         f'<div class="banner {colour}" style="font-size:9pt;width:100%"><span class="mirror">Read me in a mirror</span></div>'
@@ -291,7 +291,7 @@ def day03():
                                 f'<div class="t">Evidence</div><div>Item: {text}</div><div>Recovered by: Agent {colour.title()}</div><div>Case: The Study, 28 Nov</div></div>')
     return [
         parent_sheet(3, total, "Thursday 3 December: The sealed parcel",
-                     needs=["The hollowed book (A05) wrapped as in 05-objects: brown paper, string crossways", "Two evidence bags (C06)", "Photos 'day03-window' and 'day03-lock' from ChatGPT, printed 6 x 4 in (or 10 x 7 cm to fit the bags)"],
+                     needs=["The hollowed book (A05) wrapped as in 05-objects: brown paper, string crossways", "Two evidence bags (C06)", "Sheet 4's two photos. If they don't fit the 7 x 10 cm evidence bags, fold the bag over or tuck the photo in an airmail envelope with the evidence label on it"],
                      tonight=["Build the parcel (once): inside the book cavity, the inner envelope labelled FOR THE KEEPERS, with the 'I knew you'd peek' note on top of it. Wrap, tie crossways, put the R.A. seal across the knot, stick the DO NOT OPEN label on top.",
                               "Window photo in an evidence bag with Blue's label, under the sofa cushions. Lock photo in a bag with Orange's label, in the fridge.",
                               "Basket: the parcel and both mirror cards. Arm the iPad."],
@@ -301,6 +301,7 @@ def day03():
                      answers=["Blue: LOOK UNDER THE SOFA CUSHIONS.", "Orange: IN THE FRIDGE.", "Both photos show nothing was forced. Let them notice; don't tell them."]),
         sheet(3, 2, total, "cream card", mirror("blue", "LOOK UNDER<br>THE SOFA<br>CUSHIONS", 26) + mirror("orange", "IN THE<br>FRIDGE", 40) + bag("blue", "Photograph, study window") + bag("orange", "Photograph, case lock"), "Mirror cards · evidence labels"),
         sheet(3, 3, total, "cream card", seal + parcel_label + peek + inner, "Parcel seal · label · inside notes (keep inside until Day 17)"),
+        sheet(3, 4, total, "photo paper or cream card", '<img class="cut" src="art/photo-day03-window.jpg" style="width:152.4mm"><img class="cut" src="art/photo-day03-case-lock.jpg" style="width:152.4mm">', "Photographs 6 x 4 in · window (Blue) · case lock (Orange)"),
     ]
 
 
