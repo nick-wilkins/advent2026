@@ -73,6 +73,6 @@ enum CallScript: string
 
     public function audioUrl(): string
     {
-        return asset($this->audioPath());
+        return asset($this->audioPath()).'?v='.substr(md5_file(public_path($this->audioPath())) ?: '', 0, 8);
     }
 }

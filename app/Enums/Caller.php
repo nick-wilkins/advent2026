@@ -34,6 +34,6 @@ enum Caller: string
             return null;
         }
 
-        return asset($path);
+        return asset($path).'?v='.substr(md5_file(public_path($path)) ?: '', 0, 8);
     }
 }

@@ -53,7 +53,7 @@ class TerminalCallTest extends TestCase
 
         $terminal->call('sync')
             ->assertSet('status', 'ringing')
-            ->assertSet('audioUrl', CallScript::Day01Recruitment->audioUrl())
+            ->assertSet('audioUrl', asset(CallScript::Day01Recruitment->audioPath()).'?v='.substr(md5_file($this->audioFile), 0, 8))
             ->assertSee('Professor Thistlewick')
             ->call('answer')
             ->assertSet('status', 'connected')
