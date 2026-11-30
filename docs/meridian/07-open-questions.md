@@ -19,6 +19,13 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - A corkboard Evidence Board is worth buying.
 - The granite pestle and mortar replaces the wooden one.
 - 1976 Keeper ages mirror the boys: Rowan 8, Thistlewick 6.
+- Calls come through the iPad terminal (this app), rung from Nick's phone, not a speaker or walkie-talkie. The iPad stays in or beside the basket, armed the night before.
+- The terminal has Answer only, no Decline, so a six-year-old can't refuse a call by mistake.
+- The torn photo is in three pieces: Orange's outer piece (Day 5), Blue's outer piece (Day 9) and a shared middle piece with the faces and the "T. & R.A., Jaipur, 1984" label (Day 12). Two halves would have revealed Rowan on Day 9.
+- Jigsaw pieces start on Day 14, not 13, keeping Day 13 for the skull egg.
+- Court Figures arrive from Day 8; the China stop (Day 14) explains where they come from.
+- The sealed parcel opens at dinner on Day 17, because Rowan's letter needs longer than a school morning.
+- Day 1: two wool trails to the field journals, with complementary before and after study photographs and oath slips in the Outbox.
 
 ## Unverified facts (don't design puzzles that depend on these yet)
 
