@@ -347,7 +347,7 @@ def day04():
 
 
 def day05():
-    total = 4
+    total = 5
     header = (f'<div class="cut" style="width:190mm;height:45mm;border:0.8mm solid {NAVY};display:flex;align-items:center;justify-content:center;gap:8mm">'
               f'{emblem(32)}<div style="text-align:center"><div class="serif" style="font-size:30pt;font-weight:700;letter-spacing:.12em">INCIDENT BOARD</div>'
               f'<div style="font-size:11pt">Case: The Meridian Stone · Opened 5 December</div></div>{emblem(32)}</div>')
@@ -359,13 +359,13 @@ def day05():
     chart_rows = "".join(f"<tr><td>{l} cm</td><td>about {h}</td></tr>" for l, h in [(22, "1.45 m"), (24, "1.55 m"), (26, "1.65 m"), (27, "1.70 m"), (28, "1.75 m"), (30, "1.85 m"), (32, "1.95 m")])
     chart = simple_card("plain", "Footprint to height", f'<div style="font-size:9pt">Measure the footprint from heel to toe.<table style="width:100%;margin-top:2mm;border-collapse:collapse">{chart_rows}</table></div>', width=70)
     lifted = (f'<div class="card cut" style="width:70mm;color:{NAVY}"><div class="inner" style="align-items:center">'
-              f'<div class="banner navy" style="font-size:9pt;width:100%">Lifted print</div>{fingerprint(11, "whorl")}'
+              f'<div class="banner navy" style="font-size:9pt;width:100%">Lifted print</div><img src="art/print-lifted.jpg" style="width:38mm;mix-blend-mode:multiply">'
               f'<div style="font-size:8pt;text-align:center">Recovered from the glass case<br>28 November · not yet identified</div></div></div>')
     bag = lambda colour, text: (f'<div class="label cut" style="width:62mm;border-color:{BLUE if colour == "blue" else ORANGE}">'
                                 f'<div class="t">Evidence</div><div>Item: {text}</div><div>Recovered by: Agent {colour.title()}</div><div>Case: The Study, 28 Nov</div></div>')
     return [
         parent_sheet(5, total, "Saturday 5 December: The evidence box (about 40 minutes)",
-                     needs=["Corkboard and pins (the Incident Board)", "A cardboard box, the kit's caution tape and evidence markers", "Cornflour (or the kit's cornstarch) and a dark tray or mat", "Torn photo piece 1 (from ChatGPT image 'day05-jaipur-1984', left third), in an evidence bag"],
+                     needs=["Corkboard and pins (the Incident Board)", "A cardboard box, the kit's caution tape and evidence markers", "Cornflour (or the kit's cornstarch) and a dark tray or mat", "Sheet 5: print the Jaipur photo once and tear it into three at the ticks. Today you need only the LEFT piece, in an evidence bag. Hide the other two (Day 9 and Day 12)"],
                      tonight=["Pin the INCIDENT BOARD header to the top of the corkboard and hang it in the kitchen.",
                               "Evidence box: stick on the box label. Inside: evidence markers, both case files, the footprint chart, Orange's bag (torn photo piece 1), Blue's bag (the lifted print card). Tape it shut.",
                               "Footprint: press a large adult shoe (not your usual) into cornflour on the tray and set it by the basket, or do this before they come down.",
@@ -380,7 +380,24 @@ def day05():
               + case_file("orange", "Find the footprint.<br>Measure how wide.<br>Open your evidence bag.<br>Pin it on the board.")
               + chart + lifted, "Case files · footprint chart · lifted print"),
         sheet(5, 4, total, "cream card", bag("blue", "Lifted fingerprint") + bag("orange", "Torn photograph, piece 1"), "Evidence labels"),
+        sheet(5, 5, total, "photo paper", jaipur_sheet(), "Jaipur 1984: print once, tear into three · back label for the middle piece"),
     ]
+
+
+def jaipur_sheet():
+    ticks = "".join(
+        f'<div style="position:absolute;left:{x}%;top:-4mm;height:3mm;border-left:0.3mm solid #999"></div>'
+        f'<div style="position:absolute;left:{x}%;bottom:-4mm;height:3mm;border-left:0.3mm solid #999"></div>'
+        for x in (28, 64.5))
+    photo = (f'<div style="position:relative;width:180mm;margin-top:6mm">{ticks}'
+             f'<img src="art/photo-jaipur-1984.jpg" style="width:180mm;display:block"></div>')
+    back = (f'<div class="cut" style="width:62mm;height:56mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm">'
+            f'<div class="hand" style="font-size:20pt;line-height:1">T. &amp; R.A.</div><div class="hand" style="font-size:16pt;line-height:1">Jaipur, 1984</div>'
+            f'<img src="art/print-lifted.jpg" style="width:20mm;opacity:.55;mix-blend-mode:multiply;transform:rotate(-8deg)"></div>')
+    note = ('<div style="width:180mm;font:9pt Georgia,serif;color:#444">Tear by hand from tick to tick. '
+            'Left piece: Orange, Day 5. Right piece: Blue, Day 9. Middle piece: Day 12, with the label below glued to its back '
+            '(the smudged print matches the lifted print from Day 5).</div>')
+    return photo + note + back
 
 
 def day06():
