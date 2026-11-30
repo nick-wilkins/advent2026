@@ -870,13 +870,13 @@ PARENTS = {
             ("R.A. seal strip ('Sealed by R.A. ...')", "Across the string knot on the wrapped parcel"),
             ("'Do not open' parcel label", "On top of the wrapped parcel"),
             ("'I knew you'd peek' note", "Inside the book's hollow, on top of the inner envelope"),
-            ("'For the Keepers. Not yet.' label", "On the inner envelope inside the hollow (empty until Day 17)"),
+            ("'For the Keepers. Not yet.' label", "On the inner envelope inside the hollow (holds the parcel-contents pack)"),
             ("Photo 'The window, 28 Nov'", "In Blue's evidence bag, under the sofa cushions"),
             ("Photo 'The case lock, 28 Nov'", "In Orange's evidence bag, in the fridge"),
         ],
-        needs=["The hollowed book, brown paper, string", "An envelope for inside the hollow", "Two evidence bags (or airmail envelopes if the photos don't fit)", "Two airmail envelopes (B and O)"],
+        needs=["The hollowed book, brown paper, string", "An envelope for inside the hollow, the long key, and the parcel-contents pack (Rowan's letters and photo)", "Two evidence bags (or airmail envelopes if the photos don't fit)", "Two airmail envelopes (B and O)"],
         tonight=[
-            "<b>The sealed parcel (a one-off job).</b> This is the hollowed book, wrapped up so the boys are forbidden to open it until Day 17. Take an ordinary envelope, stick the 'For the Keepers. Not yet.' label (Fig. 8) on it and put it in the book's hollow; it stays empty until Day 17. On top of it lay the 'I knew you'd peek' note (Fig. 7), so if they do sneak a look they find a joke instead of a spoiler. Close the book, wrap it in brown paper, tie string round it both ways, put the R.A. seal strip (Fig. 5) across the knot so any tampering shows, and stick the 'Do not open' label (Fig. 6) on top.",
+            "<b>The sealed parcel (a one-off job).</b> This is the hollowed book, wrapped up so the boys are forbidden to open it until Day 17. Take an ordinary envelope, stick the 'For the Keepers. Not yet.' label (Fig. 8) on it, fill it with Rowan's letters, the long key and the glowing-box photo (see the separate 'parcel-contents' pack), seal it and put it in the book's hollow. On top of it lay the 'I knew you'd peek' note (Fig. 7), so if they do sneak a look they find a joke instead of a spoiler. Close the book, wrap it in brown paper, tie string round it both ways, put the R.A. seal strip (Fig. 5) across the knot so any tampering shows, and stick the 'Do not open' label (Fig. 6) on top.",
             "<b>The evidence.</b> Put the window photo (Fig. 9) in an evidence bag with Blue's evidence label (Fig. 3) and hide it under the sofa cushions. Put the case-lock photo (Fig. 10) in a bag with Orange's label (Fig. 4) and put it in the fridge. Both photos quietly show that nothing was forced.",
             "<b>The envelopes.</b> Blue's envelope gets his backwards-writing mirror card (Fig. 1); Orange's gets his (Fig. 2). Each card, read in a mirror, says where his evidence is.",
             "<b>The basket:</b> the parcel and both envelopes. Arm the iPad.",
@@ -1160,6 +1160,62 @@ PARENTS = {
 def parent(day, total):
     return parent_sheet(day, total, **PARENTS[day])
 
+
+def rowan_letter(paragraphs, big=False):
+    size, lead = ("17pt", "1.25") if big else ("15pt", "1.3")
+    body = "".join(f"<p style='margin:0 0 3mm'>{x}</p>" for x in paragraphs)
+    return (f'<div class="cut" style="width:130mm;padding:12mm 14mm;background:#fbf7ee;border:0.3mm solid #d8cfbd">'
+            f'<div class="hand" style="font-size:{size};line-height:{lead};color:#2b2b2b">{body}'
+            f'<div style="font-size:26pt;margin-top:4mm">R.A.</div></div></div>')
+
+
+def parcel_contents():
+    blue = rowan_letter([
+        "Dear Agent Blue,",
+        "If you are reading this, it is the right moment, and you opened it together. Good.",
+        "You have been told I am a thief. I did take the Stone. But I did not steal it. I was keeping it safe for someone.",
+        "Every fifty years the Stone passes to two new Keepers. In 1976 it was Thistlewick and me. This year is the fiftieth. He forgot. He always forgets the important things and remembers every biscuit.",
+        "So I chose the new Keepers myself. You, and Agent Orange. I put your names in the Order's records, and I built every clue on this trail for the two of you.",
+        "The key in this parcel opens nothing you can see. Keep it safe. When the time comes, you will know where it fits.",
+        "This book has been in your house all along. The Stone is closer than you think.",
+    ])
+    orange = rowan_letter([
+        "Dear Agent Orange,",
+        "You opened it together. Good.",
+        "I took the Stone. But I am not a thief.",
+        "I was keeping it safe for YOU.",
+        "I chose you and Agent Blue to be the new Keepers.",
+        "Keep this key safe. You will know where it fits.",
+        "The Stone is closer than you think.",
+    ], big=True)
+    photo = '<img class="cut" src="art/photo-empty-glow.jpg" style="width:70mm">'
+    card = parent_sheet(17, 4, "Rowan's parcel contents (wrap these inside the book NOW)",
+        figures=[
+            ("Rowan's letter to Agent Blue", "Folded small, inside the inner envelope"),
+            ("Rowan's letter to Agent Orange", "Folded small, inside the inner envelope"),
+            ("Photo of the empty, glowing box", "Inside the inner envelope"),
+        ],
+        needs=["The long metal key", "The envelope labelled 'For the Keepers. Not yet.' (Day 3, Fig. 8)"],
+        tonight=[
+            "<b>Fill the inner envelope.</b> Fold both of Rowan's letters (Fig. 1, Fig. 2) small, and put them in the 'For the Keepers. Not yet.' envelope with the glowing-box photo (Fig. 3) and the long key. Seal it.",
+            "<b>Into the book.</b> Put the sealed envelope in the hollow and lay the 'I knew you'd peek' note on top. Then wrap the book as on the Day 3 card.",
+            "<b>If the cavity is too shallow</b>, fold the letters into quarters and trim the photo's white border.",
+        ],
+        morning=["Nothing until Day 17, when they open it together at dinner."])
+    sections = [card,
+                sheet(17, 2, 4, "cream or plain paper", blue, "Rowan's letter, Agent Blue"),
+                sheet(17, 3, 4, "cream or plain paper", orange, "Rowan's letter, Agent Orange"),
+                sheet(17, 4, 4, "photo paper", photo, "Glowing box photo, 7 x 7 cm")]
+    numbered, count = number_figures(sections)
+    assert count == 3
+    name = "parcel-contents"
+    html_path = PRINT / f"{name}.html"
+    html_path.write_text(page("Parcel contents", numbered))
+    pdf = OUT / f"{name}.pdf"
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000",
+                    f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
+    print(pdf.relative_to(ROOT))
+
 DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12}
 
 
@@ -1180,5 +1236,8 @@ def build(day):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:] == ["parcel"]:
+        parcel_contents()
+        raise SystemExit
     for d in [int(a) for a in sys.argv[1:]] or sorted(DAYS):
         build(d)
