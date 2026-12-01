@@ -52,6 +52,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | Day | Call | Caller | When |
 |---|---|---|---|
 | 1 | Recruitment | Professor | Morning |
+| 2 | The Field Kit | Professor | Morning, when they find the basket |
 | 3 | About that parcel | Professor | Morning |
 | 6 | The thief wants to be followed | Professor | After the box opens |
 | 7 | Arrived in Prague | Professor | Morning |
@@ -74,6 +75,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ### Day 2, Wed 2 Dec: The Field Kit (padlock)
 - **Basket:** the detective kit (A07) with a luggage tag "Order Field Kit, property of both agents", the Atlas (A01) with a bookmark letter, two short letters (Blue, Orange) answering their oaths with a P.S. line for Nick, two specimen cards.
+- **Call:** "The Field Kit" when they find the basket (oaths received, Agents Black and White the cats, why he's called Thistlewick, packing a bag to follow a lead).
 - **Challenge:** each specimen card is an engraved compass rose. Hidden in the engraving is tiny writing; with the kit's magnifying glass they find their 3 digits (Orange's digits are larger and fewer decoys).
 - **Box:** the two field mirrors (B09) and a note: "Every explorer needs to see behind them."
 - **Then:** fingerprint their own agent cards with the ink pad (kit). Agent cards go in their journals.

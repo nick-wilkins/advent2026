@@ -899,9 +899,10 @@ PARENTS = {
             "<b>The padlocks.</b> Set one padlock to 417 and tie the blue padlock tag (Fig. 5) on it; set the other to 283 with the orange tag (Fig. 6). The tags stay on all month so each boy knows his lock.",
             "<b>The box.</b> Put the two mirrors and the 'Field mirrors' note (Fig. 9) in the box and lock it with both padlocks.",
             "<b>The kit and the Atlas.</b> Tape the 'Order Field Kit' tag (Fig. 7) on the detective kit box. Tuck 'The Order's Atlas' card (Fig. 8) inside the Usborne book's front cover, on the map.",
-            "<b>The basket:</b> both envelopes, the kit, the book and the locked box.",
+            "<b>The basket:</b> both envelopes, the kit, the book and the locked box. Open /terminal on the iPad and tap it once.",
         ],
         morning=[
+            "<b>The call.</b> When they find the basket, press <b>The Field Kit</b> on /control (iPad tapped once and awake). About two minutes; it ends on its own.",
             "Each reads his letter, then uses the kit's magnifying glass on his specimen card, reading clockwise from the star.",
             "Each opens his own padlock; the box opens only with both. One mirror each.",
             "With the kit's ink pad, each puts a thumbprint on his Day 1 agent card. Agent cards go back in the journals.",

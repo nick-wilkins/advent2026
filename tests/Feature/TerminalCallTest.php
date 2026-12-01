@@ -88,9 +88,16 @@ class TerminalCallTest extends TestCase
 
     public function test_a_call_without_audio_cannot_be_rung(): void
     {
-        Livewire::test('pages::control')
-            ->call('ring', CallScript::Day24Keepers->value)
-            ->assertHasErrors('ring');
+        $audio = public_path(CallScript::Day24Keepers->audioPath());
+        File::move($audio, "{$audio}.hidden");
+
+        try {
+            Livewire::test('pages::control')
+                ->call('ring', CallScript::Day24Keepers->value)
+                ->assertHasErrors('ring');
+        } finally {
+            File::move("{$audio}.hidden", $audio);
+        }
 
         $this->assertSame(0, TerminalCall::count());
     }

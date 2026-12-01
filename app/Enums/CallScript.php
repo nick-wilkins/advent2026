@@ -5,6 +5,7 @@ namespace App\Enums;
 enum CallScript: string
 {
     case Day01Recruitment = 'day-01-recruitment';
+    case Day02FieldKit = 'day-02-field-kit';
     case Day03Parcel = 'day-03-parcel';
     case Day06FirstDoor = 'day-06-first-door';
     case Day07Prague = 'day-07-prague';
@@ -25,6 +26,7 @@ enum CallScript: string
     {
         return match ($this) {
             self::Day01Recruitment => 'Recruitment',
+            self::Day02FieldKit => 'The Field Kit',
             self::Day03Parcel => 'About that parcel',
             self::Day06FirstDoor => 'The thief wants to be followed',
             self::Day07Prague => 'Arrived in Prague',
@@ -51,6 +53,7 @@ enum CallScript: string
     {
         return match ($this) {
             self::Day01Recruitment, self::Day06FirstDoor => 'Location withheld',
+            self::Day02FieldKit => 'The study',
             self::Day03Parcel => 'A railway platform, somewhere',
             self::Day07Prague => 'Prague, Czech Republic',
             self::Day12Jaipur => 'Jaipur, India',
