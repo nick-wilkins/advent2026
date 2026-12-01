@@ -113,8 +113,11 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ## Chapter II: Following the trail (7 to 12)
 
+**The trail (runs Days 7 to 11).** Each box holds a trail card from R.A. naming the next stop by a story on the Atlas map (turtle, lamp, sun, "where nobody sinks", snake charmer). The boys agree, write the place on the card and return it in the basket; the next postcard opens "just as you said". A "What we know about R.A." file (Day 7) is pinned on the Incident Board, and each day adds one fact: one day ahead of the Professor; about 1.7 m tall (matches the Day 5 footprint); knows lamp-ink and has been in the Order since 1979; gives things back; knows the Professor's favourite biscuit. By Day 11 they should be able to guess "an old friend" before the photo confirms it.
+
 ### Day 7, Mon 7 Dec: Prague (padlock)
-- **Call:** "Arrived in Prague" in the morning.
+- **Call:** "Arrived in Prague" in the morning. Introduces the trail: R.A. signed the visitors' book yesterday and left a clue only two can read.
+- **Trail:** card 1 in the box, "where the turtle got its shell" (Turkey). R.A. file in the basket.
 - **Basket:** two postcards from Prague, the first **Atlas envelopes** (airmail C01 with printed labels): Blue gets the Czech note (or €10 if Czech is unconfirmed), Orange gets the Polish 10 złoty. The Order **cipher wheels** (two printed discs each, split pin).
 - **Challenge:** assemble the cipher wheel (2 minutes), decode three symbols on the postcard into digits.
 - **Box:** location note: "The Engine's first parts are in the cupboard under the stairs" (or wherever Nick picks). Inside: **Engine batch 1** and two blueprint cards.
@@ -123,6 +126,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ### Day 8, Tue 8 Dec: Istanbul (padlock)
 - **Basket:** postcard each; Atlas envelopes (Turkey 10 lira, Blue; 500,000 lira, Orange: "half a million!"). Playing cards hunt card each.
+- **Trail:** postcard confirms Istanbul. R.A. fact: about 1.7 m tall. Card 2: "follow the lamp" (Arabia).
 - **Challenge:** Blue finds three hearts (2, 5, 8) hidden in the lounge; Orange finds three diamonds (A, 3, 6) in the kitchen. Order smallest to largest. Ace is 1.
 - **Box:** the first Court Figures: two cream pawns (Blue), two red pawns (Orange), each in an evidence bag labelled "Recovered: Istanbul". Biscuit card No. 2: "Turkish delight. Not a biscuit. Disqualified."
 - **Story:** *How the Turtle got its Shell* (p19).
@@ -130,6 +134,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ### Day 9, Wed 9 Dec: Arabia (padlock)
 - **Basket:** postcard; Atlas envelopes (Saudi 5 riyal, Blue; UAE 5 dirhams, Orange). A letter: "Rowan's half of the Atlas was always written in lamp-ink."
+- **Trail:** card 3: "where somebody stole the sun" (East Africa). R.A. fact: the UV glow, R.A. since 1979.
 - **Challenge:** shine the kit's UV light on their Atlas envelope labels: the digits glow (written in advance with the UV pen). Blue's label also glows "R.A. 1979"; Orange's "R.A. 1980".
 - **Box:** **Blue's torn photo piece** (right: a girl's shoulder and hand on an elephant's harness). Two more Court Figures each.
 - **Story:** *Leyla and the Lamp* (p11).
@@ -137,11 +142,13 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ### Day 10, Thu 10 Dec: East Africa (padlock)
 - **Basket:** postcard; Atlas envelopes (Uganda 5000, Blue; 1000, Orange). Two mirror-writing digit cards.
+- **Trail:** R.A. fact: gives things back. Card 4: "where nobody sinks" (not on the map; any guess, proved on Day 11).
 - **Box:** location note: "Look in the oven" (cold!) or another spot. There: **the granite mortar** (A11) wrapped in brown paper and tagged "Returned with thanks. R.A." The Professor's letter: astonished, it's his mortar from the study photo. **Engine batch 2.**
 - **Story:** *Stealing the Sun* (p94).
 - **Setup (3 min).** The wooden jigsaws arrive today: put them away unseen.
 
 ### Day 11, Fri 11 Dec: The float glass (padlock)
+- **Trail:** R.A. left the two sea samples and the Professor's favourite biscuit at his hotel door (R.A. fact). Card 5: "where the snake charmer plays, the pink city" (India, Jaipur).
 - **Basket:** a letter: "Which sea?" Two "sea water samples" each (glasses labelled A and B; one fresh, one very salty), an egg each, a digit card under each glass.
 - **Challenge:** the egg floats in the salty sea (the "Dead Sea"). The code is under that glass. Nick shows the hydrometer (B05) floating higher in the salty glass if it is confirmed.
 - **Box:** Court Figures (two each) and biscuit card No. 3.

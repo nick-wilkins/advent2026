@@ -627,6 +627,31 @@ def blueprint_card(colour, digits):
             f'</div></div>')
 
 
+def trail_card(stop, icon, clue_html, ask="Where should the Professor go next?"):
+    return (f'<div class="card cut" style="width:120mm;color:{NAVY}"><div class="inner" style="gap:2mm">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center"><div class="serif" style="font-size:9pt;font-weight:700;letter-spacing:.1em">THE TRAIL · STOP {stop}</div>'
+            f'<div style="font-size:7pt">Left by R.A. for the Professor</div></div><div class="rule"></div>'
+            f'<div style="display:flex;gap:4mm;align-items:center;color:{RED_INK}"><div style="font-size:30pt;line-height:1">{icon}</div>'
+            f'<div class="hand" style="font-size:19pt;line-height:1.1">{clue_html}</div></div>'
+            f'<div style="font-size:8pt">Find it on the Atlas map in the Usborne book. Agree together: Rule of Two.</div>'
+            f'<div style="border:0.3mm solid {NAVY};padding:2mm"><b style="font-size:9pt">The Outbox · {ask}</b>'
+            f'<div style="height:11mm;border-bottom:0.3mm dotted {NAVY}"></div>'
+            f'<div style="font-size:7pt;margin-top:1mm">Return this card to the basket tonight. The Professor goes wherever you send him.</div></div></div></div>')
+
+
+def ra_file():
+    lines = "".join(f'<div style="display:flex;gap:2mm;align-items:flex-end;height:9mm;border-bottom:0.3mm dotted {NAVY}"><b>{i}.</b></div>' for i in range(1, 8))
+    return (f'<div class="card cut" style="width:150mm;color:{NAVY}"><div class="inner" style="gap:1mm">'
+            f'<div style="display:flex;align-items:center;gap:3mm">{emblem(16)}<div class="serif" style="font-size:18pt;font-weight:700;letter-spacing:.08em">WHAT WE KNOW ABOUT R.A.</div></div>'
+            f'<div style="font-size:8.5pt">Case: The Meridian Stone. Add one fact each time you learn something. Pin this on the Incident Board.</div>'
+            f'<div style="font-size:11pt">{lines}</div>'
+            f'<div style="font-size:8pt;margin-top:2mm">Our best guess so far: R.A. is <span style="display:inline-block;width:80mm;border-bottom:0.3mm dotted {NAVY}"></span></div></div></div>')
+
+
+def fact(text):
+    return f'<div style="margin-top:1.5mm;border-left:1mm solid {RED_INK};padding-left:2mm"><b>For the R.A. file:</b> {text}</div>'
+
+
 def location_note(text_html):
     return (f'<div class="card cut" style="width:95mm;color:{NAVY}"><div class="inner" style="align-items:center;text-align:center">'
             f'{emblem(14)}<div class="banner navy" style="font-size:9pt;width:100%">Location note</div>'
@@ -636,18 +661,20 @@ def location_note(text_html):
 
 
 def day07():
-    total = 6
+    total = 7
     key = 7
     blue_syms = " ".join(encode("360", key))
     orange_syms = " ".join(encode("847", key))
-    blue_msg = (f"Agents,<br>Arrived in Prague. The bridge has thirty statues and I have argued with four of them.<br>"
-                f"Enclosed: the Order's <b>cipher wheel</b>. Pin the small wheel on the big one. Turn the KEY arrow to <b>{SYMBOLS[key]}</b>. "
-                f"Each symbol then sits over a number.<br>Your code: <span style='font-size:16pt;letter-spacing:.2em'>{blue_syms}</span>")
-    orange_msg = (f"Agent Orange,<br>I am in Prague!<br>Make the wheel. Turn KEY to <b style='font-size:15pt'>{SYMBOLS[key]}</b>.<br>"
+    blue_msg = (f"Agents,<br>Prague. R.A. signed the castle visitors' book here <b>the day before me</b>.<br>"
+                f"Build the <b>cipher wheel</b>: small disc on the big one, KEY arrow to <b>{SYMBOLS[key]}</b>. Each symbol sits over a number.<br>"
+                f"Your code: <span style='font-size:15pt;letter-spacing:.2em'>{blue_syms}</span>"
+                + fact("R.A. is one day ahead of the Professor."))
+    orange_msg = (f"Agent Orange,<br>I am in Prague!<br>R.A. was here first.<br>Make the wheel. Turn KEY to <b style='font-size:15pt'>{SYMBOLS[key]}</b>.<br>"
                   f"Your code:<br><span style='font-size:22pt;letter-spacing:.2em'>{orange_syms}</span>")
     wheel = lambda colour: (f'<div class="cut" style="padding:2mm">{cipher_outer(BLUE if colour == "blue" else ORANGE)}</div>'
                             f'<div class="cut" style="padding:2mm">{cipher_inner(BLUE if colour == "blue" else ORANGE)}</div>')
     postcard_front = '<img class="cut" src="art/postcard-prague.jpg" style="width:152.4mm">'
+    clue = trail_card(1, "🐢", "Next stop: where the turtle<br>got its shell.<br>R.A.")
     return [
         parent(7, total),
         sheet(7, 2, total, "photo paper or cream card", postcard_front + postcard_front, "Postcard fronts (two copies)"),
@@ -655,6 +682,7 @@ def day07():
         sheet(7, 4, total, "cream card", wheel("blue") + atlas_label("blue", 1, "Czech Republic", "100 korun (or €10)", "Nail Soup, page 82", "1979"), "Agent Blue's cipher wheel · Atlas label"),
         sheet(7, 5, total, "cream card", wheel("orange") + atlas_label("orange", 1, "Poland", "10 złotych", "Nail Soup, page 82", "1979"), "Agent Orange's cipher wheel · Atlas label"),
         sheet(7, 6, total, "cream card", blueprint_card("blue", "571") + blueprint_card("orange", "386") + location_note("The first parts of the Engine<br>are waiting for you:"), "Blueprint cards (keep all month) · location note"),
+        sheet(7, 7, total, "cream card", clue + ra_file(), "Trail card 1 · the R.A. file (keep all month)"),
     ]
 
 
@@ -681,10 +709,11 @@ def hunt_card(colour, html_body, size):
 
 def day08():
     total = 5
-    blue_msg = ("Agents,<br>Istanbul! Two continents, one city, and a ferry captain who would not stop singing.<br>"
-                "Someone has hidden playing cards in your house. Agent Blue: three <b>hearts</b>, somewhere in the lounge. "
-                "Put them in order, smallest first. Ace counts as 1. That is your code.")
-    orange_msg = ("Agent Orange,<br>I am in Istanbul!<br>Find 3 <b style='color:#b22'>♦</b> cards in the kitchen.<br>"
+    blue_msg = ("Agents,<br>Istanbul, in Turkey, just as you said! The turtle was right.<br>"
+                "The ferry captain remembers R.A.: <i>tall, about 1.7 metres</i>. Does that match anything on your board?<br>"
+                "Agent Blue: three <b>hearts</b> are hidden in the lounge. Smallest first, ace is 1. That is your code."
+                + fact("R.A. is about 1.7 metres tall."))
+    orange_msg = ("Agent Orange,<br>Istanbul! You were right!<br>Find 3 <b style='color:#b22'>♦</b> cards in the kitchen.<br>"
                   "Smallest first.<br>That is your code.")
     return [
         parent(8, total),
@@ -698,8 +727,9 @@ def day08():
               "Atlas labels · hunt cards"),
         sheet(8, 5, total, "cream card",
               figures_label("blue", "Istanbul", 2) + figures_label("orange", "Istanbul", 2)
-              + biscuit_card(2, "Turkey", "Turkish delight", "Disqualified", "Not a biscuit. Delicious, though."),
-              "Figure labels · biscuit card"),
+              + biscuit_card(2, "Turkey", "Turkish delight", "Disqualified", "Not a biscuit. Delicious, though.")
+              + trail_card(2, "🪔", "Next stop:<br>follow the lamp.<br>R.A."),
+              "Figure labels · biscuit card · trail card 2"),
     ]
 
 
@@ -714,10 +744,11 @@ def uv_label(colour, stop, region, note, story, year):
 
 def day09():
     total = 5
-    blue_msg = ("Agents,<br>Arabia. Sand in my boots, sand in my tea, sand in places I will not discuss.<br>"
-                "The Atlas labels were always written in <b>lamp-ink</b>: invisible by day, bright under the Order's lamp. "
-                "Shine the Field Kit's light on your new label in a dark corner.")
-    orange_msg = ("Agent Orange,<br>Sand everywhere!<br>Take your new label to a dark place.<br>"
+    blue_msg = ("Agents,<br>Arabia! You followed the lamp, and so did I. Sand in my boots, sand in my tea.<br>"
+                "Atlas labels are written in <b>lamp-ink</b>: invisible by day, bright under the Order's lamp. "
+                "Shine the Field Kit's light on your new label in a dark corner. Only Keepers of the Order know lamp-ink."
+                + fact("whatever else your lamp shows you."))
+    orange_msg = ("Agent Orange,<br>Arabia! You were right!<br>Take your new label to a dark place.<br>"
                   "Shine the Field Kit lamp on it.<br>Look for your numbers.")
     return [
         parent(9, total),
@@ -728,8 +759,9 @@ def day09():
               + uv_label("orange", 3, "United Arab Emirates", "5 dirhams", "Leyla and the Lamp, page 11", "1980"),
               "Atlas labels with lamp-ink panels"),
         sheet(9, 5, total, "cream card",
-              evidence_label("blue", "Torn photograph, piece 2") + figures_label("blue", "Arabia", 2) + figures_label("orange", "Arabia", 2),
-              "Evidence labels"),
+              evidence_label("blue", "Torn photograph, piece 2") + figures_label("blue", "Arabia", 2) + figures_label("orange", "Arabia", 2)
+              + trail_card(3, "☀️", "Next stop: where somebody<br>stole the sun.<br>R.A."),
+              "Evidence labels · trail card 3"),
     ]
 
 
@@ -740,18 +772,19 @@ def mirror_digits(colour, digits, size):
 
 
 def day10():
-    total = 5
-    blue_msg = ("Agents,<br>East Africa. Sunrise over the plains, and a giraffe ate my map.<br>"
+    total = 6
+    blue_msg = ("Agents,<br>East Africa, where the sun was stolen, just as you said. A giraffe ate my map.<br>"
                 "Your field mirrors again: your code is written backwards. Then the box will tell you where to look. "
                 "I have a strange feeling about this one.")
-    orange_msg = ("Agent Orange,<br>A giraffe ate my map!<br>Use your mirror on the backwards card.<br>Then open the box.")
+    orange_msg = ("Agent Orange,<br>East Africa! Right again!<br>A giraffe ate my map!<br>Use your mirror on the backwards card.<br>Then open the box.")
     tag = (f'<div class="card cut" style="width:80mm;color:{NAVY}"><div class="inner" style="align-items:center;text-align:center">'
            f'<div style="width:5mm;height:5mm;border:0.3mm solid currentColor;border-radius:50%"></div>'
            f'<div class="hand" style="font-size:22pt;line-height:1.1">Returned with thanks.<br>R.A.</div></div></div>')
     prof_note = simple_card("plain", "From the Professor",
                             '<div style="font-size:10pt;line-height:1.5">That is MY mortar. From MY study. The one in the photograph. '
                             'How is it in your house? Who sends back a mortar with a thank-you note? '
-                            'Keep it safe. And look underneath it, but do not tell me what you find yet. I am not ready.</div><div class="sign" style="font-size:16pt">T.</div>',
+                            'Keep it safe. And look underneath it, but do not tell me what you find yet. I am not ready.<br>'
+                            '<b>For the R.A. file:</b> what sort of thief gives things back?</div><div class="sign" style="font-size:16pt">T.</div>',
                             width=92)
     return [
         parent(10, total),
@@ -763,6 +796,7 @@ def day10():
               + mirror_digits("blue", "643", 40) + mirror_digits("orange", "958", 48),
               "Atlas labels · mirror cards"),
         sheet(10, 5, total, "cream card", location_note("Something has been returned.<br>It is waiting:") + tag + prof_note, "Location note · R.A. tag · the Professor's note"),
+        sheet(10, 6, total, "cream card", trail_card(4, "🌊", "Next stop:<br>where nobody sinks.<br>R.A.", "Where does nobody sink? Your best guess."), "Trail card 4"),
     ]
 
 
@@ -780,13 +814,14 @@ def day11():
     total = 4
     blue_letter = letter([
         "Agent Blue,",
-        "A question every explorer should answer: which sea?",
-        "In one of your two glasses is water from the Dead Sea, so salty that things float in it. The other is plain water.",
-        "Lower your egg gently into each glass with a spoon. Where it floats, that is the Dead Sea. Your code is under that glass. The other code is a trap.",
-        "Mop up afterwards. Humphrey never does.",
+        "Your guesses arrived. Thank you. Now we test them.",
+        "This morning, outside my hotel door: two bottles of sea water marked A and B, and a speculoos biscuit. <b>My favourite.</b> Hardly anybody knows that. The note said: <i>Where nobody sinks.</i>",
+        "I have sent the bottles to you. Lower your egg gently into each glass with a spoon. Where it floats, that is the <b>Dead Sea</b>, the sea where nobody sinks. Your code is under that glass. The other is a trap.",
+        "For the R.A. file: R.A. knows my favourite biscuit. How?",
     ])
     orange_letter = letter([
         "Agent Orange,",
+        "R.A. sent me 2 sea samples.",
         "Which glass is the salty sea?",
         "Put your egg in each glass with a spoon.",
         "In the salty sea, the egg FLOATS!",
@@ -799,17 +834,18 @@ def day11():
         sheet(11, 4, total, "cream card",
               glass_label("blue", "A", "517") + glass_label("blue", "B", "179") + glass_label("orange", "A", "402") + glass_label("orange", "B", "360")
               + figures_label("blue", "the Dead Sea", 2) + figures_label("orange", "the Dead Sea", 2)
-              + biscuit_card(3, "Belgium", "Speculoos", "9 out of 10", "Ate it on the train. Regret nothing."),
-              "Glass labels and code slips · figure labels · biscuit card"),
+              + biscuit_card(3, "Belgium", "Speculoos", "10 out of 10", "Left at my door by R.A. Still my favourite.")
+              + trail_card(5, "🐍", "Last stop: where the snake<br>charmer plays. The pink city,<br>where it all began. R.A."),
+              "Glass labels and code slips · figure labels · biscuit card · trail card 5"),
     ]
 
 
 def day12():
     total = 5
-    blue_msg = ("Agents,<br>Jaipur. The pink city. I have not been back since I was fourteen.<br>"
+    blue_msg = ("Agents,<br>Jaipur, the pink city, just as you said. I have not been back since I was fourteen.<br>"
                 "A sealed envelope is in your basket. I did not send it. Open it together, both of you at once, "
                 "and put what is inside next to your two torn pieces. Then wait for my call.")
-    orange_msg = ("Agent Orange,<br>I am in Jaipur.<br>Open the envelope TOGETHER with Agent Blue.<br>"
+    orange_msg = ("Agent Orange,<br>Jaipur! You were right.<br>Open the envelope TOGETHER with Agent Blue.<br>"
                   "Put the pieces together.<br>Then wait for my call.")
     envelope = (f'<div class="card cut" style="width:120mm;height:60mm;border-color:{RED_INK};color:{RED_INK}"><div class="inner" style="align-items:center;justify-content:center;text-align:center">'
                 f'<div class="serif" style="font-size:18pt;font-weight:700;letter-spacing:.08em">FOR BOTH AGENTS</div>'
@@ -842,6 +878,7 @@ def day01():
 
 B = "<b style='color:#2f5d8a'>Blue</b>"
 O = "<b style='color:#c4581f'>Orange</b>"
+STEER = " If they're stuck or pick the wrong place, steer them: the next postcard says they were right."
 
 PARENTS = {
     1: dict(
@@ -1022,7 +1059,8 @@ PARENTS = {
     ),
     7: dict(
         title="Monday 7 December: Prague",
-        ps="yes, under the message on Fig. 3 and Fig. 4, answering their Day 6 Outbox ('Who is R.A.?'). Keep it vague: 'P.S. Interesting theory. I have no idea.'",
+        outbox="yes, trail card 1 (Fig. 14) comes back tonight",
+        ps="yes, under Fig. 3 and Fig. 4, answering their Day 6 'Who is R.A.?' vaguely: 'P.S. Interesting theory.'",
         codes=[("Blue lock", "360"), ("Orange lock", "847")],
         figures=[
             ("Prague postcard picture", "Glue onto the back of Fig. 3"),
@@ -1038,24 +1076,27 @@ PARENTS = {
             ("Engine blueprint, Tower Blue", "Cover the digits with a scratch-off sticker. Hide with Engine batch 1"),
             ("Engine blueprint, Tower Orange", "Scratch-off over the digits. Hide with Engine batch 1"),
             ("Location note", "Write the Engine's hiding place on the line. Inside the locked box"),
+            ("Trail card 1 (turtle): R.A.'s clue to the next stop", "Inside the locked box"),
+            ("'What we know about R.A.' file", "Basket. Pinned on the Incident Board all month"),
         ],
-        needs=["Czech 100 korun (or €10) and Poland 10 złoty", "Two airmail envelopes, four split pins, two scratch-off stickers", "Engine batch 1 from your test build (bases and first pieces, split evenly)"],
+        needs=["Czech 100 korun (or €10), Poland 10 złoty, 2 airmail envelopes, 4 split pins, 2 scratch-offs, Engine batch 1"],
         tonight=[
-            "<b>The postcards.</b> Glue a Prague picture (Fig. 1) to the back of Blue's postcard message (Fig. 3), and the other (Fig. 2) to the back of Orange's (Fig. 4). Add a postmark sticker in the dotted box, and write your P.S. under the message.",
-            "<b>The Atlas envelopes.</b> Stick Blue's Atlas label (Fig. 7) on an airmail envelope and slide in the Czech note (or €10); Orange's label (Fig. 10) goes on another with the Polish note. Never stick anything to the notes themselves.",
-            "<b>The Engine.</b> Hide Engine batch 1 with both blueprint cards (Blue Fig. 11, Orange Fig. 12). First cover the digits at the bottom of each blueprint with a scratch-off sticker: they're only a backup for Day 20. Write that hiding place on the location note (Fig. 13) and put it in the box. Lock: 360 blue, 847 orange.",
-            "<b>The basket:</b> both postcards, the four cipher-wheel discs (Blue's big Fig. 5 and small Fig. 6, Orange's big Fig. 8 and small Fig. 9) with four split pins loose for them to build, both Atlas envelopes and the box. Arm the iPad.",
+            "<b>The postcards.</b> Glue the Prague pictures (Fig. 1, 2) to the backs of the messages (Blue Fig. 3, Orange Fig. 4). Postmark stickers in the dotted boxes, then your P.S.",
+            "<b>The Atlas envelopes.</b> Blue's label (Fig. 7) on an airmail envelope with the Czech note; Orange's (Fig. 10) with the Polish note.",
+            "<b>The Engine.</b> Hide Engine batch 1 with both blueprints (Fig. 11, 12). Scratch-off stickers over each blueprint's digits (a Day 20 backup). Write the hiding place on the location note (Fig. 13) and put it in the box with trail card 1 (Fig. 14). Lock: 360 blue, 847 orange.",
+            "<b>The trail (new).</b> Until Day 11 the box holds an R.A. card naming the next stop by an Atlas-map story; they work it out, write it on and return it, and the next postcard says 'just as you said'. The R.A. file (Fig. 15) goes in the basket.",
+            "<b>The basket:</b> postcards, the four cipher-wheel discs (Fig. 5, 6, 8, 9) with four split pins, the Atlas envelopes, the R.A. file and the box. Arm the iPad.",
         ],
         morning=[
-            "Press Ring on Day 7 'Arrived in Prague'.",
-            "Each pins his small disc onto his big one, turns the KEY arrow to the ☀ symbol, and decodes the symbols on his postcard.",
-            "The box holds the location note: off they go to find the Engine and blueprints.",
-            "Atlas envelopes go in the journals. Bedtime story (optional): Nail Soup, page 82.",
+            "Press Ring on Day 7 'Arrived in Prague'. Each pins his small disc onto his big one, turns the KEY arrow to the ☀ symbol, and decodes the symbols on his postcard.",
+            "The box: the location note (to the Engine) and trail card 1. Atlas envelopes into journals. Story (optional): Nail Soup, p82.",
+            "Pin the R.A. file on the board; fact 1 is on Blue's postcard. Trail card 1: the turtle story on the Atlas map (Turkey)." + STEER,
         ],
-        answers=["Blue: ◆ ■ ☀ = 360.", "Orange: ✚ ▲ ★ = 847.", "Blueprint backup digits (Day 20 only): Blue 571, Orange 386."],
+        answers=["Blue ◆ ■ ☀ = 360 · Orange ✚ ▲ ★ = 847 · Trail: Turkey (the turtle story) · Blueprint backup digits, Day 20 only: Blue 571, Orange 386."],
     ),
     8: dict(
         title="Tuesday 8 December: Istanbul",
+        outbox="yes, trail card 2 (Fig. 12) comes back tonight",
         codes=[("Blue lock", "258"), ("Orange lock", "136")],
         figures=[
             ("Istanbul postcard picture", "Glue onto the back of Fig. 3"),
@@ -1069,24 +1110,28 @@ PARENTS = {
             ("Evidence label, Blue: 2 Court Figures (cream)", "On a bag with two cream pawns, in the box"),
             ("Evidence label, Orange: 2 Court Figures (red)", "On a bag with two red pawns, in the box"),
             ("Biscuit Rankings No. 2", "In the box, with a Turkish delight each if you have them"),
+            ("Trail card 2 (lamp)", "In the box"),
         ],
         needs=["Cards: 2, 5, 8 of hearts; ace, 3, 6 of diamonds", "Turkey 10 lira and 500,000 lira, two airmail envelopes", "Two cream pawns, two red pawns, two evidence bags"],
         tonight=[
             "<b>The card hunt.</b> Hide the 2, 5 and 8 of hearts around the lounge (Blue's) and the ace, 3 and 6 of diamonds around the kitchen (Orange's), one card per spot.",
             "<b>The postcards.</b> Glue an Istanbul picture (Fig. 1, Fig. 2) on the back of each message (Blue Fig. 3, Orange Fig. 4).",
             "<b>The Atlas envelopes.</b> Blue's label (Fig. 5) on an envelope with the 10 lira note; Orange's (Fig. 6) with the 500,000 lira note.",
-            "<b>The box.</b> Two cream pawns in a bag with Blue's evidence label (Fig. 9), two red pawns in a bag with Orange's (Fig. 10), the Biscuit Rankings card (Fig. 11) and a Turkish delight each if you have them. Lock: 258, 136.",
+            "<b>The box.</b> Two cream pawns in a bag with Blue's evidence label (Fig. 9), two red pawns in a bag with Orange's (Fig. 10), the Biscuit Rankings card (Fig. 11), trail card 2 (Fig. 12) and a Turkish delight each if you have them. Lock: 258, 136.",
             "<b>The basket:</b> postcards, Atlas envelopes, both hunt cards (Blue Fig. 7, Orange Fig. 8) and the box.",
         ],
         morning=[
             "Each hunts his own room and lays his cards out smallest first: that's his code.",
+            "R.A. file, fact 2: R.A. is about 1.7 metres tall. Point them at the footprint chart on the board from Day 5: same height as the courier.",
             "The box holds the first Court Figures. Nobody explains them yet; the China stop on Day 14 does.",
+            "Trail card 2: 'follow the lamp'. Leyla and the Lamp on the Atlas map (Arabia)." + STEER,
             "Bedtime story (optional): How the Turtle got its Shell, page 19.",
         ],
-        answers=["Blue: 2, 5, 8 = 258.", "Orange: ace, 3, 6 = 136."],
+        answers=["Blue: 2, 5, 8 = 258.", "Orange: ace, 3, 6 = 136.", "Trail: Arabia (Leyla and the Lamp)."],
     ),
     9: dict(
         title="Wednesday 9 December: Arabia",
+        outbox="yes, trail card 3 (Fig. 10) comes back tonight",
         codes=[("Blue lock", "804"), ("Orange lock", "172")],
         figures=[
             ("Arabia postcard picture", "Glue onto the back of Fig. 3"),
@@ -1098,24 +1143,28 @@ PARENTS = {
             ("Evidence label, Blue: torn photograph, piece 2", "On a bag holding the RIGHT Jaipur piece, in the box"),
             ("Evidence label, Blue: 2 Court Figures", "On a bag with two more cream figures, in the box"),
             ("Evidence label, Orange: 2 Court Figures", "On a bag with two more red figures, in the box"),
+            ("Trail card 3 (sun)", "In the box"),
         ],
         needs=["Saudi 5 riyals, UAE 5 dirhams, two airmail envelopes", "The kit's UV pen and light", "The RIGHT Jaipur piece; two more figures each; three evidence bags"],
         tonight=[
             "<b>The invisible codes</b> (ideally a day early, so the ink dries). With the kit's UV pen, write 8 0 4 and 'R.A. 1979' in the dashed panel on Blue's Atlas label (Fig. 5), and 1 7 2 and 'R.A. 1980' on Orange's (Fig. 6). Check they glow under the UV light.",
             "<b>The Atlas envelopes.</b> Blue's label on an envelope with the 5 riyal note; Orange's with the 5 dirham note.",
             "<b>The postcards.</b> Arabia pictures (Fig. 1, Fig. 2) glued on the back of each message (Blue Fig. 3, Orange Fig. 4).",
-            "<b>The box.</b> The RIGHT piece of the torn Jaipur photo in a bag with Blue's label (Fig. 7), plus two more cream figures (label Fig. 8) and two more red ones (label Fig. 9). Lock: 804, 172.",
+            "<b>The box.</b> The RIGHT piece of the torn Jaipur photo in a bag with Blue's label (Fig. 7), plus two more cream figures (label Fig. 8), two more red ones (label Fig. 9) and trail card 3 (Fig. 10). Lock: 804, 172.",
             "<b>The basket:</b> postcards, Atlas envelopes and the box. The UV light stays in the kit for them to find.",
         ],
         morning=[
             "Each takes his Atlas label somewhere dark and shines the UV light on it to find his code.",
+            "R.A. file, fact 3: the lamp also shows 'R.A. 1979' and 'R.A. 1980'. So R.A. has been in the Order for years, and knows lamp-ink.",
             "Blue's photo piece: let them try it against Orange's from Saturday. There's still a gap in the middle.",
+            "Trail card 3: 'where somebody stole the sun'. Stealing the Sun on the Atlas map (East Africa)." + STEER,
             "Bedtime story (optional): Leyla and the Lamp, page 11.",
         ],
-        answers=["Blue: 804.", "Orange: 172."],
+        answers=["Blue: 804.", "Orange: 172.", "Trail: East Africa (Stealing the Sun)."],
     ),
     10: dict(
         title="Thursday 10 December: East Africa",
+        outbox="yes, trail card 4 (Fig. 12) comes back tonight with their guess",
         codes=[("Blue lock", "643"), ("Orange lock", "958")],
         figures=[
             ("East Africa postcard picture", "Glue onto the back of Fig. 3"),
@@ -1129,23 +1178,26 @@ PARENTS = {
             ("Location note", "Write where the mortar is hidden. Inside the locked box"),
             ("'Returned with thanks. R.A.' tag", "Tied to the wrapped mortar"),
             ("The Professor's note about his mortar", "With the mortar"),
+            ("Trail card 4 (wave)", "In the box, with the location note"),
         ],
         needs=["Uganda 5000 and 1000, two airmail envelopes", "The granite pestle and mortar, brown paper, string", "Engine batch 2", "The jigsaws arrive today: put them away unseen"],
         tonight=[
             "<b>The mortar.</b> Wrap the granite pestle and mortar in brown paper and tie on the 'Returned with thanks. R.A.' tag (Fig. 10). Hide it with the Professor's astonished note (Fig. 11) and Engine batch 2. The boys saw this mortar in the Day 1 study photos.",
-            "<b>The location note.</b> Write the mortar's hiding place on the location note (Fig. 9) and lock it in the box: 643 blue, 958 orange.",
+            "<b>The location note.</b> Write the mortar's hiding place on the location note (Fig. 9) and lock it in the box with trail card 4 (Fig. 12): 643 blue, 958 orange.",
             "<b>The postcards and Atlas envelopes.</b> East Africa pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the Uganda 5000 note; Orange's (Fig. 6) with the 1000.",
             "<b>The basket:</b> postcards, Atlas envelopes, both mirror code cards (Blue Fig. 7, Orange Fig. 8) and the box. The wooden jigsaws arrive today: put them away unseen.",
         ],
         morning=[
             "Each reads his backwards code with his mirror and opens his lock.",
-            "The location note leads them to the mortar.",
+            "The location note leads them to the mortar. R.A. file, fact 4: R.A. gives things back (so not an ordinary thief).",
+            "Trail card 4: 'where nobody sinks'. This one is NOT on the Atlas map, so any guess is fine. Tomorrow's egg test answers it.",
             "Bedtime story (optional): Stealing the Sun, page 94.",
         ],
-        answers=["Blue: 643.", "Orange: 958."],
+        answers=["Blue: 643.", "Orange: 958.", "Trail: the Dead Sea (proved tomorrow)."],
     ),
     11: dict(
         title="Friday 11 December: The float glass",
+        outbox="yes, trail card 5 (Fig. 14) comes back tonight",
         codes=[("Blue lock", "179"), ("Orange lock", "402")],
         figures=[
             ("Letter to Agent Blue", "Basket"),
@@ -1160,20 +1212,23 @@ PARENTS = {
             ("Code slip 360 (decoy)", "Under Orange's glass B"),
             ("Evidence label, Blue: 2 Court Figures", "On a bag with two more cream figures, in the box"),
             ("Evidence label, Orange: 2 Court Figures", "On a bag with two more red figures, in the box"),
-            ("Biscuit Rankings No. 3", "In the box"),
+            ("Biscuit Rankings No. 3", "In the box, with a speculoos biscuit each if you have them"),
+            ("Trail card 5 (snake)", "In the box"),
         ],
         needs=["Four glasses, salt (about 6 big spoonfuls per salty glass), two eggs, two spoons, a tray", "Two more figures each, two evidence bags"],
         tonight=[
             "<b>The sea samples.</b> On a tray, fill four glasses two-thirds with water. Stir lots of salt (about 6 big spoonfuls) into Blue's glass B and Orange's glass A until no more dissolves. Label the glasses: Blue A (Fig. 3), Blue B (Fig. 5), Orange A (Fig. 7), Orange B (Fig. 9).",
             "<b>The codes.</b> Each glass sits on a code slip. Under the salty ones go the real codes: 179 under Blue B (Fig. 6) and 402 under Orange A (Fig. 8). Under the plain ones go the decoys: 517 under Blue A (Fig. 4) and 360 under Orange B (Fig. 10).",
-            "<b>The box.</b> Two more cream figures (label Fig. 11), two more red ones (label Fig. 12) and Biscuit Rankings No. 3 (Fig. 13). Lock: 179, 402.",
+            "<b>The box.</b> Two more cream figures (label Fig. 11), two more red ones (label Fig. 12), Biscuit Rankings No. 3 (Fig. 13) and trail card 5 (Fig. 14). Lock: 179, 402.",
             "<b>The basket:</b> both letters (Blue Fig. 1, Orange Fig. 2), two eggs and two spoons. Leave the tray on the kitchen table.",
         ],
         morning=[
             "Each lowers his egg into both his glasses. It floats in the salty one, and his code is underneath that glass.",
             "If the hydrometer is real, show it floating higher in the salty water.",
+            "R.A. file, fact 5: R.A. knows the Professor's favourite biscuit. Ask them who would know that.",
+            "Trail card 5: 'where the snake charmer plays, the pink city'. The Snake Charmer on the Atlas map (India)." + STEER,
         ],
-        answers=["Blue: B is salty, 179.", "Orange: A is salty, 402."],
+        answers=["Blue: B is salty, 179.", "Orange: A is salty, 402.", "Trail: India, the pink city is Jaipur."],
     ),
     12: dict(
         title="Saturday 12 December: Jaipur, 1984",

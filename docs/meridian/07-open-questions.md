@@ -43,3 +43,8 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - B10 Red squares: test cyan or blue print against red noise.
 - C02 Paper: printer compatibility.
 - Household items in `02-inventory.md` section E.
+
+## Decided 1 Dec: the trail (Days 7 to 11)
+- Nick felt Days 7 to 11 read as "puzzle of the day, then a postcard". Added a trail: each box holds an R.A. card naming the next stop by an Atlas-map story; the boys send the Professor there via the Outbox and the next postcard confirms it. Puzzles and codes unchanged.
+- Added a "What we know about R.A." board file with one fact a day, so the Day 12 reveal is something they can half-guess.
+- Day 11: R.A. leaves the sea samples and a speculoos (his favourite) at his hotel door; biscuit card No. 3 now 10/10. Day 7 call re-rendered to introduce the trail.
