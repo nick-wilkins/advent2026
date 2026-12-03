@@ -7,6 +7,8 @@ enum CallScript: string
     case Day01Recruitment = 'day-01-recruitment';
     case Day02FieldKit = 'day-02-field-kit';
     case Day03Parcel = 'day-03-parcel';
+    case Day04Lenses = 'day-04-lenses';
+    case Day05EvidenceBox = 'day-05-evidence-box';
     case Day06FirstDoor = 'day-06-first-door';
     case Day07Prague = 'day-07-prague';
     case Day12Jaipur = 'day-12-jaipur';
@@ -28,6 +30,8 @@ enum CallScript: string
             self::Day01Recruitment => 'Recruitment',
             self::Day02FieldKit => 'The Field Kit',
             self::Day03Parcel => 'About that parcel',
+            self::Day04Lenses => 'My old lenses',
+            self::Day05EvidenceBox => 'The evidence box',
             self::Day06FirstDoor => 'The thief wants to be followed',
             self::Day07Prague => 'Arrived in Prague',
             self::Day12Jaipur => 'Jaipur, 1984',
@@ -55,6 +59,8 @@ enum CallScript: string
             self::Day01Recruitment, self::Day06FirstDoor => 'Location withheld',
             self::Day02FieldKit => 'The study',
             self::Day03Parcel => 'A railway platform, somewhere',
+            self::Day04Lenses => 'A train, somewhere north',
+            self::Day05EvidenceBox => 'A cafe, somewhere',
             self::Day07Prague => 'Prague, Czech Republic',
             self::Day12Jaipur => 'Jaipur, India',
             self::Day18Rowan => 'Location unknown',

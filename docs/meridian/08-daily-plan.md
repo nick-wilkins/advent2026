@@ -54,6 +54,8 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 1 | Recruitment | Professor | Morning |
 | 2 | The Field Kit | Professor | Morning, when they find the basket |
 | 3 | About that parcel | Professor | Morning |
+| 4 | My old lenses | Professor | Morning |
+| 5 | The evidence box | Professor | When they find the taped box, before they open it |
 | 6 | The thief wants to be followed | Professor | After the box opens |
 | 7 | Arrived in Prague | Professor | Morning |
 | 12 | Jaipur, 1984 | Professor | After the photo is complete |

@@ -48,3 +48,8 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Nick felt Days 7 to 11 read as "puzzle of the day, then a postcard". Added a trail: each box holds an R.A. card naming the next stop by an Atlas-map story; the boys send the Professor there via the Outbox and the next postcard confirms it. Puzzles and codes unchanged.
 - Added a "What we know about R.A." board file with one fact a day, so the Day 12 reveal is something they can half-guess.
 - Day 11: R.A. leaves the sea samples and a speculoos (his favourite) at his hotel door; biscuit card No. 3 now 10/10. Day 7 call re-rendered to introduce the trail.
+
+## Decided 3 Dec: a call every day
+- Nick wants a short Professor call every day. Days 4 and 5 now have calls ("My old lenses", morning; "The evidence box", before they open it). Days 4 to 6 are already printed, so their parent cards don't mention the new calls.
+- Day 5 call frames the footprint lightly ("it isn't mine, my feet are in this cafe") and has the Professor puzzled by the photo piece he doesn't remember sealing in the box.
+- Nick finds the puzzles too easy and single-step. Days 7 onwards get multi-step, less prescriptive puzzles; Nick reviews one or two samples before the Day 7+ PDFs are rebuilt.
