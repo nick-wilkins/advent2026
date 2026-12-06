@@ -53,3 +53,7 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Nick wants a short Professor call every day. Days 4 and 5 now have calls ("My old lenses", morning; "The evidence box", before they open it). Days 4 to 6 are already printed, so their parent cards don't mention the new calls.
 - Day 5 call frames the footprint lightly ("it isn't mine, my feet are in this cafe") and has the Professor puzzled by the photo piece he doesn't remember sealing in the box.
 - Nick finds the puzzles too easy and single-step. Days 7 onwards get multi-step, less prescriptive puzzles; Nick reviews one or two samples before the Day 7+ PDFs are rebuilt.
+
+## Decided 6 Dec: Engine batches
+
+- The 105-piece marble run goes out in five batches (Days 7, 10, 13, 15 and 18), about 20 pieces each, split evenly so each tower gets the same kinds of piece. Batch 1 is enough to start a tower: one base, a few tubes and connectors, a funnel or chute each, and no marbles yet. Each later batch adds height and moving parts; spinners and the bridge pieces come last.
