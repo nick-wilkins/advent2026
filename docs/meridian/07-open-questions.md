@@ -57,3 +57,10 @@ Nick has delegated story judgement: agents decide and record here rather than as
 ## Decided 6 Dec: Engine batches
 
 - The 105-piece marble run goes out in five batches (Days 7, 10, 13, 15 and 18), about 20 pieces each, split evenly so each tower gets the same kinds of piece. Batch 1 is enough to start a tower: one base, a few tubes and connectors, a funnel or chute each, and no marbles yet. Each later batch adds height and moving parts; spinners and the bridge pieces come last.
+
+## Decided 7 Dec: Day 8 is a catch-up day
+
+- Nick asked for a plain recap of the case and found the Day 7 Engine pieces confusing. New Day 8 call "What we know" (about 2 minutes) lists the case in six numbered points and explains the Engine simply: an Order machine R.A. took apart and is sending back; two towers; nothing to do yet.
+- The boys measured the Day 5 footprint as 1.95 m, so R.A. is 1.95 m from now on (R.A. file, Day 8 puzzle, call).
+- The card hunt is replaced by a multi-step pen-and-paper puzzle: a Bosphorus ferry log with several "R.A." passengers, crossed out clue by clue from the Incident Board, then the seat decoded on the cipher wheel. Codes unchanged (258, 136). New R.A. fact: carries a big old book.
+- The first Court Figures move from Day 8 to Day 9 to keep Day 8 free of new unexplained objects.

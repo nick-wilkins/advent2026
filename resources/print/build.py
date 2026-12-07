@@ -703,33 +703,73 @@ def figures_label(colour, place, count):
     return evidence_label(colour, f"{count} Court Figures ({court}), recovered in {place}")
 
 
-def hunt_card(colour, html_body, size):
-    return simple_card(colour, f"Field exercise · Agent {colour.title()}", f'<div style="font-size:{size}pt;line-height:1.5;text-align:center">{html_body}</div>', width=92)
+def ferry_log(colour, columns, rows, clues, width, size):
+    c = BLUE if colour == "blue" else ORANGE
+    head = "".join(f'<th style="border:0.3mm solid {NAVY};padding:1.5mm 2mm;font-size:{size * 0.75:.1f}pt">{h}</th>' for h in columns)
+    body = "".join(
+        f'<tr><td style="border:0.3mm solid {NAVY};padding:1.5mm 2mm;font-size:{size * 0.75:.1f}pt;color:#888">{i}</td>'
+        + "".join(f'<td style="border:0.3mm solid {NAVY};padding:1.5mm 2mm;white-space:nowrap">{cell}</td>' for cell in row) + "</tr>"
+        for i, row in enumerate(rows, 1))
+    clue_list = "".join(f"<li style='margin-bottom:1mm'>{x}</li>" for x in clues)
+    return (f'<div class="card cut {colour}" style="width:{width}mm;color:{NAVY}"><div class="inner" style="gap:2mm">'
+            f'<div style="display:flex;align-items:center;gap:3mm">{emblem(13)}<div><div class="serif" style="font-size:15pt;font-weight:700;letter-spacing:.08em">THE CAPTAIN\'S LOG</div>'
+            f'<div style="font-size:8pt">Bosphorus ferry, Istanbul · copied for Agent {colour.title()}</div></div></div>'
+            f'<table style="border-collapse:collapse;font-size:{size}pt;width:100%"><tr><th style="border:0.3mm solid {NAVY}"></th>{head}</tr>{body}</table>'
+            f'<div class="banner {colour}" style="font-size:9pt">Which one is our R.A.? Cross out the rest.</div>'
+            f'<ol style="margin:0;padding-left:6mm;font-size:{size}pt;line-height:1.35">{clue_list}</ol></div></div>')
 
 
 def day08():
     total = 5
+    key = 7
+    seat = lambda code: f"<span style='letter-spacing:.15em'>{' '.join(encode(code, key))}</span>"
+    blue_rows = [
+        ("R.A.", "1.70 m", "Mon 7 Dec", "a big old book", seat("614")),
+        ("M.K.", "1.95 m", "Mon 7 Dec", "a big old book", seat("903")),
+        ("R.A.", "1.95 m", "Tue 8 Dec", "a big old book", seat("471")),
+        ("R.A.", "1.95 m", "Mon 7 Dec", "a goat", seat("385")),
+        ("R.A.", "1.95 m", "Mon 7 Dec", "a big old book", seat("258")),
+        ("S.O.", "1.50 m", "Mon 7 Dec", "a lamp", seat("720")),
+    ]
+    blue_clues = [
+        "Our R.A. signs with the letters <b>R.A.</b>",
+        "Our R.A. is about <b>1.95 metres</b> tall. (Check the footprint chart on your board.)",
+        "Our R.A. is always <b>one day ahead</b> of the Professor. He crossed on <b>Tuesday 8 December</b>.",
+        "The captain says our R.A. carried <b>a big old book</b>.",
+        f"One row is left. Its seat is in Order symbols: decode it with your cipher wheel, KEY on <b>{SYMBOLS[key]}</b>. That is your code.",
+    ]
+    orange_rows = [
+        ("<b>R.A.</b>", "1.70 m", "<span style='font-size:20pt'>📖</span>", seat("592")),
+        ("<b>R.A.</b>", "1.95 m", "<span style='font-size:20pt'>🐐</span>", seat("407")),
+        ("<b>B.T.</b>", "1.95 m", "<span style='font-size:20pt'>📖</span>", seat("828")),
+        ("<b>R.A.</b>", "1.95 m", "<span style='font-size:20pt'>📖</span>", seat("136")),
+    ]
+    orange_clues = [
+        "Not <b>R.A.</b>? Cross it out.",
+        "Not <b>1.95 m</b>? Cross it out.",
+        "No <span style='font-size:16pt'>📖</span>? Cross it out.",
+        f"One left! Its seat goes on your wheel. KEY on <b style='font-size:15pt'>{SYMBOLS[key]}</b>.",
+    ]
     blue_msg = ("Agents,<br>Istanbul, in Turkey, just as you said! The turtle was right.<br>"
-                "The ferry captain remembers R.A.: <i>tall, about 1.7 metres</i>. Does that match anything on your board?<br>"
-                "Agent Blue: three <b>hearts</b> are hidden in the lounge. Smallest first, ace is 1. That is your code."
-                + fact("R.A. is about 1.7 metres tall."))
-    orange_msg = ("Agent Orange,<br>Istanbul! You were right!<br>Find 3 <b style='color:#b22'>♦</b> cards in the kitchen.<br>"
-                  "Smallest first.<br>That is your code.")
+                "The ferry captain kept a log, and <b>four</b> passengers signed it R.A. (I told you. Could be anyone.)<br>"
+                "Agent Blue: use what we already know to find <i>our</i> R.A. Their seat is your code."
+                + fact("R.A. is about 1.95 metres tall and carries a big old book."))
+    orange_msg = ("Agent Orange,<br>Istanbul! You were right!<br>Lots of people on the ferry<br>wrote R.A.!<br>"
+                  "Find the real one.<br>The seat is your code.")
     return [
         parent(8, total),
         sheet(8, 2, total, "photo paper or cream card", postcard_fronts("istanbul"), "Postcard fronts"),
         sheet(8, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
         sheet(8, 4, total, "cream card",
-              atlas_label("blue", 2, "Turkey", "10 lira", "How the Turtle got its Shell, page 19", "1979")
-              + atlas_label("orange", 2, "Turkey", "500,000 lira (half a million!)", "How the Turtle got its Shell, page 19", "1979")
-              + hunt_card("blue", "Three hearts.<br>The lounge.<br>Smallest first.<br>Ace = 1.", 12)
-              + hunt_card("orange", "<span style='font-size:34pt;color:#b22'>♦ ♦ ♦</span><br>The kitchen.<br>Smallest first.", 16),
-              "Atlas labels · hunt cards"),
+              ferry_log("blue", ["Signed", "Height", "Crossed", "Carrying", "Seat"], blue_rows, blue_clues, 190, 10.5)
+              + atlas_label("blue", 2, "Turkey", "10 lira", "How the Turtle got its Shell, page 19", "1979")
+              + atlas_label("orange", 2, "Turkey", "500,000 lira (half a million!)", "How the Turtle got its Shell, page 19", "1979"),
+              "Agent Blue's captain's log · Atlas labels"),
         sheet(8, 5, total, "cream card",
-              figures_label("blue", "Istanbul", 2) + figures_label("orange", "Istanbul", 2)
+              ferry_log("orange", ["Signed", "Height", "Carrying", "Seat"], orange_rows, orange_clues, 150, 13)
               + biscuit_card(2, "Turkey", "Turkish delight", "Disqualified", "Not a biscuit. Delicious, though.")
               + trail_card(2, "🪔", "Next stop:<br>follow the lamp.<br>R.A."),
-              "Figure labels · biscuit card · trail card 2"),
+              "Agent Orange's captain's log · biscuit card · trail card 2"),
     ]
 
 
@@ -1095,39 +1135,39 @@ PARENTS = {
         answers=["Blue ◆ ■ ☀ = 360 · Orange ✚ ▲ ★ = 847 · Trail: Turkey (the turtle story) · Blueprint backup digits, Day 20 only: Blue 571, Orange 386."],
     ),
     8: dict(
-        title="Tuesday 8 December: Istanbul",
-        outbox="yes, trail card 2 (Fig. 12) comes back tonight",
+        title="Tuesday 8 December: Istanbul (a catch-up day)",
+        outbox="yes, trail card 2 (Fig. 10) comes back tonight",
         codes=[("Blue lock", "258"), ("Orange lock", "136")],
         figures=[
             ("Istanbul postcard picture", "Glue onto the back of Fig. 3"),
             ("Istanbul postcard picture", "Glue onto the back of Fig. 4"),
             ("Postcard message, Agent Blue", "Basket"),
             ("Postcard message, Agent Orange", "Basket"),
+            ("The captain's log, Agent Blue (six passengers)", "Basket, with a pencil"),
             ("Atlas label, Blue: Turkey 10 lira", "On an airmail envelope holding the 10 lira note"),
             ("Atlas label, Orange: Turkey 500,000 lira", "On an airmail envelope holding the 500,000 lira note"),
-            ("Hunt card, Agent Blue (three hearts)", "Basket"),
-            ("Hunt card, Agent Orange (three diamonds)", "Basket"),
-            ("Evidence label, Blue: 2 Court Figures (cream)", "On a bag with two cream pawns, in the box"),
-            ("Evidence label, Orange: 2 Court Figures (red)", "On a bag with two red pawns, in the box"),
+            ("The captain's log, Agent Orange (four passengers)", "Basket, with a pencil"),
             ("Biscuit Rankings No. 2", "In the box, with a Turkish delight each if you have them"),
             ("Trail card 2 (lamp)", "In the box"),
         ],
-        needs=["Cards: 2, 5, 8 of hearts; ace, 3, 6 of diamonds", "Turkey 10 lira and 500,000 lira, two airmail envelopes", "Two cream pawns, two red pawns, two evidence bags"],
+        needs=["Turkey 10 lira and 500,000 lira, two airmail envelopes", "Two pencils; both cipher wheels from yesterday", "Turkish delight if you have it"],
         tonight=[
-            "<b>The card hunt.</b> Hide the 2, 5 and 8 of hearts around the lounge (Blue's) and the ace, 3 and 6 of diamonds around the kitchen (Orange's), one card per spot.",
             "<b>The postcards.</b> Glue an Istanbul picture (Fig. 1, Fig. 2) on the back of each message (Blue Fig. 3, Orange Fig. 4).",
-            "<b>The Atlas envelopes.</b> Blue's label (Fig. 5) on an envelope with the 10 lira note; Orange's (Fig. 6) with the 500,000 lira note.",
-            "<b>The box.</b> Two cream pawns in a bag with Blue's evidence label (Fig. 9), two red pawns in a bag with Orange's (Fig. 10), the Biscuit Rankings card (Fig. 11), trail card 2 (Fig. 12) and a Turkish delight each if you have them. Lock: 258, 136.",
-            "<b>The basket:</b> postcards, Atlas envelopes, both hunt cards (Blue Fig. 7, Orange Fig. 8) and the box.",
+            "<b>The Atlas envelopes.</b> Blue's label (Fig. 6) on an envelope with the 10 lira note; Orange's (Fig. 7) with the 500,000 lira note.",
+            "<b>The box.</b> The Biscuit Rankings card (Fig. 9), trail card 2 (Fig. 10) and a Turkish delight each if you have them. Lock: 258, 136. No Court Figures today: they start tomorrow.",
+            "<b>The basket:</b> postcards, both captain's logs (Blue Fig. 5, Orange Fig. 8), two pencils, the Atlas envelopes and the box. Make sure both cipher wheels are on the table or the Incident Board. Arm the iPad.",
         ],
         morning=[
-            "Each hunts his own room and lays his cards out smallest first: that's his code.",
-            "R.A. file, fact 2: R.A. is about 1.7 metres tall. Point them at the footprint chart on the board from Day 5: same height as the courier.",
-            "The box holds the first Court Figures. Nobody explains them yet; the China stop on Day 14 does.",
+            "Press Ring on Day 8 'What we know'. It recaps the whole case in plain words and explains the Engine pieces (a machine R.A. took apart; two towers, more pieces every few days, nothing to do with it today).",
+            "Each reads his postcard and works through his captain's log with a pencil, crossing out passengers clue by clue. The last one left has a seat in Order symbols; with the cipher wheel (KEY on ☀, same as yesterday) that's his code. Let them use the Incident Board: they worked out 1.95 m from the footprint, and the R.A. file says one day ahead.",
+            "R.A. file, fact 2 (on Blue's postcard): about 1.95 metres tall and carries a big old book. (The book is Rowan's half of the Atlas; don't say so.)",
             "Trail card 2: 'follow the lamp'. Leyla and the Lamp on the Atlas map (Arabia)." + STEER,
             "Bedtime story (optional): How the Turtle got its Shell, page 19.",
         ],
-        answers=["Blue: 2, 5, 8 = 258.", "Orange: ace, 3, 6 = 136.", "Trail: Arabia (Leyla and the Lamp)."],
+        answers=["Blue: row 5 (R.A., 1.95 m, Mon 7 Dec, big old book). Seat ⚓ ● ✚ = 258.",
+                 "Orange: row 4 (R.A., 1.95 m, book). Seat ♥ ◆ ■ = 136.",
+                 "If a wheel goes missing, KEY on ☀ gives: ☀ 0 · ♥ 1 · ⚓ 2 · ◆ 3 · ▲ 4 · ● 5 · ■ 6 · ★ 7 · ✚ 8 · ☾ 9.",
+                 "Trail: Arabia (Leyla and the Lamp)."],
     ),
     9: dict(
         title="Wednesday 9 December: Arabia",
@@ -1141,22 +1181,23 @@ PARENTS = {
             ("Atlas label with lamp-ink panel, Blue: Saudi 5 riyals", "Write 8 0 4 and 'R.A. 1979' in UV pen in the panel. On an airmail envelope with the riyal note"),
             ("Atlas label with lamp-ink panel, Orange: UAE 5 dirhams", "Write 1 7 2 and 'R.A. 1980' in UV pen. On an envelope with the dirham note"),
             ("Evidence label, Blue: torn photograph, piece 2", "On a bag holding the RIGHT Jaipur piece, in the box"),
-            ("Evidence label, Blue: 2 Court Figures", "On a bag with two more cream figures, in the box"),
-            ("Evidence label, Orange: 2 Court Figures", "On a bag with two more red figures, in the box"),
+            ("Evidence label, Blue: 2 Court Figures", "On a bag with two cream pawns, in the box"),
+            ("Evidence label, Orange: 2 Court Figures", "On a bag with two red pawns, in the box"),
             ("Trail card 3 (sun)", "In the box"),
         ],
-        needs=["Saudi 5 riyals, UAE 5 dirhams, two airmail envelopes", "The kit's UV pen and light", "The RIGHT Jaipur piece; two more figures each; three evidence bags"],
+        needs=["Saudi 5 riyals, UAE 5 dirhams, two airmail envelopes", "The kit's UV pen and light", "The RIGHT Jaipur piece; two pawns each (cream for Blue, red for Orange); three evidence bags"],
         tonight=[
             "<b>The invisible codes</b> (ideally a day early, so the ink dries). With the kit's UV pen, write 8 0 4 and 'R.A. 1979' in the dashed panel on Blue's Atlas label (Fig. 5), and 1 7 2 and 'R.A. 1980' on Orange's (Fig. 6). Check they glow under the UV light.",
             "<b>The Atlas envelopes.</b> Blue's label on an envelope with the 5 riyal note; Orange's with the 5 dirham note.",
             "<b>The postcards.</b> Arabia pictures (Fig. 1, Fig. 2) glued on the back of each message (Blue Fig. 3, Orange Fig. 4).",
-            "<b>The box.</b> The RIGHT piece of the torn Jaipur photo in a bag with Blue's label (Fig. 7), plus two more cream figures (label Fig. 8), two more red ones (label Fig. 9) and trail card 3 (Fig. 10). Lock: 804, 172.",
+            "<b>The box.</b> The RIGHT piece of the torn Jaipur photo in a bag with Blue's label (Fig. 7), plus two cream pawns (label Fig. 8), two red pawns (label Fig. 9) and trail card 3 (Fig. 10). Lock: 804, 172.",
             "<b>The basket:</b> postcards, Atlas envelopes and the box. The UV light stays in the kit for them to find.",
         ],
         morning=[
             "Each takes his Atlas label somewhere dark and shines the UV light on it to find his code.",
             "R.A. file, fact 3: the lamp also shows 'R.A. 1979' and 'R.A. 1980'. So R.A. has been in the Order for years, and knows lamp-ink.",
             "Blue's photo piece: let them try it against Orange's from Saturday. There's still a gap in the middle.",
+            "The box also holds the first Court Figures. Nobody explains them yet; the China stop on Day 14 does.",
             "Trail card 3: 'where somebody stole the sun'. Stealing the Sun on the Atlas map (East Africa)." + STEER,
             "Bedtime story (optional): Leyla and the Lamp, page 11.",
         ],
@@ -1210,8 +1251,8 @@ PARENTS = {
             ("Code slip 402 (real)", "Under Orange's glass A"),
             ("Glass label: Orange, B", "On Orange's glass B (plain water)"),
             ("Code slip 360 (decoy)", "Under Orange's glass B"),
-            ("Evidence label, Blue: 2 Court Figures", "On a bag with two more cream figures, in the box"),
-            ("Evidence label, Orange: 2 Court Figures", "On a bag with two more red figures, in the box"),
+            ("Evidence label, Blue: 2 Court Figures", "On a bag with two cream pawns, in the box"),
+            ("Evidence label, Orange: 2 Court Figures", "On a bag with two red pawns, in the box"),
             ("Biscuit Rankings No. 3", "In the box, with a speculoos biscuit each if you have them"),
             ("Trail card 5 (snake)", "In the box"),
         ],

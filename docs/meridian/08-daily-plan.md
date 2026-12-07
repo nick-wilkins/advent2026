@@ -20,7 +20,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | Red-lens noise | Day 4 | B10 red squares in printed frames |
 | Multiple-choice evidence forms | Day 6 | Print |
 | The Order cipher wheel (10 symbols to digits) | Day 7 | C05 card, B13 split pins |
-| Playing-card hunt | Day 8 | B04 |
+| Cross-out logic log (clues from the board) | Day 8 | Print, pencil |
 | UV writing on note-envelope labels | Day 9 | Kit UV pen and light |
 | Location notes | Day 10 | Print |
 | Science test with a code on the answer | Days 11, 15, 16 | Household, kit |
@@ -35,7 +35,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 4 | 952 | 614 | Red lens |
 | 6 | 738 | 125 | Evidence form |
 | 7 | 360 | 847 | Cipher wheel |
-| 8 | 258 | 136 | Card hunt (smallest to largest) |
+| 8 | 258 | 136 | Captain's log cross-out, then cipher wheel |
 | 9 | 804 | 172 | UV on the envelope label |
 | 10 | 643 | 958 | Mirror writing |
 | 11 | 179 | 402 | Float test (egg in salt water) |
@@ -58,6 +58,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 5 | The evidence box | Professor | When they find the taped box, before they open it |
 | 6 | The thief wants to be followed | Professor | After the box opens |
 | 7 | Arrived in Prague | Professor | Morning |
+| 8 | What we know (case recap, the Engine explained) | Professor | Morning |
 | 12 | Jaipur, 1984 | Professor | After the photo is complete |
 | 18 | R.A. speaks | Rowan | Morning (contains the codes) |
 | 20 | The Engine runs | Professor | After the first full run |
@@ -102,7 +103,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ### Day 5, Sat 5 Dec: The evidence box (weekend, about 40 min)
 - **Basket:** a taped box marked EVIDENCE, STUDY, 28 NOV with caution tape (kit). Inside: evidence markers, the Incident Board header card, both earlier study photos as copies for the board, a "case file" card for each child.
 - **Morning:** set up the **Incident Board** (corkboard) in the kitchen. Pin the study photos. Tape off "the scene" (the basket) with caution tape.
-- **The footprint:** Nick makes one cornflour shoe print on a dark tray or mat by the basket (a large adult shoe, not Nick's usual). Blue measures the length; Orange measures the width; together they read the height from the printed footprint chart ("the courier is about 1.7 m tall").
+- **The footprint:** Nick makes one cornflour shoe print on a dark tray or mat by the basket (a large adult shoe, not Nick's usual). Blue measures the length; Orange measures the width; together they read the height from the printed footprint chart. **They got 1.95 m**; every later clue uses 1.95 m.
 - **Finds:** Orange's evidence bag holds **torn photo piece 1** (left: a pink palace wall, a boy's elbow and hat). Blue's holds **the lifted print**: a card with a fingerprint "lifted from the case, 28 Nov".
 - **Setup (10 min):** corkboard up, evidence box packed, footprint made in the morning before they come down or the night before on a tray.
 
@@ -115,7 +116,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ## Chapter II: Following the trail (7 to 12)
 
-**The trail (runs Days 7 to 11).** Each box holds a trail card from R.A. naming the next stop by a story on the Atlas map (turtle, lamp, sun, "where nobody sinks", snake charmer). The boys agree, write the place on the card and return it in the basket; the next postcard opens "just as you said". A "What we know about R.A." file (Day 7) is pinned on the Incident Board, and each day adds one fact: one day ahead of the Professor; about 1.7 m tall (matches the Day 5 footprint); knows lamp-ink and has been in the Order since 1979; gives things back; knows the Professor's favourite biscuit. By Day 11 they should be able to guess "an old friend" before the photo confirms it.
+**The trail (runs Days 7 to 11).** Each box holds a trail card from R.A. naming the next stop by a story on the Atlas map (turtle, lamp, sun, "where nobody sinks", snake charmer). The boys agree, write the place on the card and return it in the basket; the next postcard opens "just as you said". A "What we know about R.A." file (Day 7) is pinned on the Incident Board, and each day adds one fact: one day ahead of the Professor; about 1.95 m tall and carries a big old book (matches the Day 5 footprint); knows lamp-ink and has been in the Order since 1979; gives things back; knows the Professor's favourite biscuit. By Day 11 they should be able to guess "an old friend" before the photo confirms it.
 
 ### Day 7, Mon 7 Dec: Prague (padlock)
 - **Call:** "Arrived in Prague" in the morning. Introduces the trail: R.A. signed the visitors' book yesterday and left a clue only two can read.
@@ -126,19 +127,20 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Story:** *Nail Soup* (p82): something made from nothing, by sharing.
 - **Setup (5 min).** **Engine blueprints need the marble-run test build first (weekend of 5/6).**
 
-### Day 8, Tue 8 Dec: Istanbul (padlock)
-- **Basket:** postcard each; Atlas envelopes (Turkey 10 lira, Blue; 500,000 lira, Orange: "half a million!"). Playing cards hunt card each.
-- **Trail:** postcard confirms Istanbul. R.A. fact: about 1.7 m tall. Card 2: "follow the lamp" (Arabia).
-- **Challenge:** Blue finds three hearts (2, 5, 8) hidden in the lounge; Orange finds three diamonds (A, 3, 6) in the kitchen. Order smallest to largest. Ace is 1.
-- **Box:** the first Court Figures: two cream pawns (Blue), two red pawns (Orange), each in an evidence bag labelled "Recovered: Istanbul". Biscuit card No. 2: "Turkish delight. Not a biscuit. Disqualified."
+### Day 8, Tue 8 Dec: Istanbul, a catch-up day (padlock)
+- **Call:** "What we know" in the morning. A plain recap of the whole case (Stone taken, before and after photos, nothing forced, the print matches nobody, footprint 1.95 m, R.A.'s note, the trail on the Order's first route, one day ahead, R.A. knows the Order) and a simple explanation of the Engine pieces from Day 7.
+- **Basket:** postcard each; Atlas envelopes (Turkey 10 lira, Blue; 500,000 lira, Orange: "half a million!"). A captain's log each, two pencils; both cipher wheels from Day 7.
+- **Challenge (multi-step, pen and paper):** the Bosphorus ferry log lists passengers, several signed "R.A.". Cross out rows clue by clue using the Incident Board (initials, 1.95 m, one day ahead, carried a big old book); the last row's seat is in Order symbols, decoded with the cipher wheel (KEY on ☀). Blue: six rows, four clues. Orange: four rows, three picture clues.
+- **Trail:** postcard confirms Istanbul. R.A. fact: about 1.95 m tall and carries a big old book (Rowan's half of the Atlas, unsaid). Card 2: "follow the lamp" (Arabia).
+- **Box:** biscuit card No. 2: "Turkish delight. Not a biscuit. Disqualified." Trail card 2. No Court Figures: they start on Day 9.
 - **Story:** *How the Turtle got its Shell* (p19).
-- **Setup (5 min):** hide six cards.
+- **Setup (3 min).**
 
 ### Day 9, Wed 9 Dec: Arabia (padlock)
 - **Basket:** postcard; Atlas envelopes (Saudi 5 riyal, Blue; UAE 5 dirhams, Orange). A letter: "Rowan's half of the Atlas was always written in lamp-ink."
 - **Trail:** card 3: "where somebody stole the sun" (East Africa). R.A. fact: the UV glow, R.A. since 1979.
 - **Challenge:** shine the kit's UV light on their Atlas envelope labels: the digits glow (written in advance with the UV pen). Blue's label also glows "R.A. 1979"; Orange's "R.A. 1980".
-- **Box:** **Blue's torn photo piece** (right: a girl's shoulder and hand on an elephant's harness). Two more Court Figures each.
+- **Box:** **Blue's torn photo piece** (right: a girl's shoulder and hand on an elephant's harness). The first Court Figures: two cream pawns (Blue), two red pawns (Orange), in evidence bags. Not explained until Day 14.
 - **Story:** *Leyla and the Lamp* (p11).
 - **Setup (2 min).** UV labels are written today, in advance.
 
