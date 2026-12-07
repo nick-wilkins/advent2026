@@ -725,11 +725,11 @@ def day08():
     seat = lambda code: f"<span style='letter-spacing:.15em'>{' '.join(encode(code, key))}</span>"
     blue_rows = [
         ("R.A.", "1.70 m", "Mon 7 Dec", "a big old book", seat("614")),
-        ("M.K.", "1.95 m", "Mon 7 Dec", "a big old book", seat("903")),
+        ("M.K.", "1.95 m", "Tue 8 Dec", "a big old book", seat("903")),
         ("R.A.", "1.95 m", "Tue 8 Dec", "a big old book", seat("471")),
         ("R.A.", "1.95 m", "Mon 7 Dec", "a goat", seat("385")),
         ("R.A.", "1.95 m", "Mon 7 Dec", "a big old book", seat("258")),
-        ("S.O.", "1.50 m", "Mon 7 Dec", "a lamp", seat("720")),
+        ("S.O.", "1.50 m", "Tue 8 Dec", "a lamp", seat("720")),
     ]
     blue_clues = [
         "Our R.A. signs with the letters <b>R.A.</b>",
