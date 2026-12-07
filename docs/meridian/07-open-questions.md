@@ -64,3 +64,9 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - The boys measured the Day 5 footprint as 1.95 m, so R.A. is 1.95 m from now on (R.A. file, Day 8 puzzle, call).
 - The card hunt is replaced by a multi-step pen-and-paper puzzle: a Bosphorus ferry log with several "R.A." passengers, crossed out clue by clue from the Incident Board, then the seat decoded on the cipher wheel. Codes unchanged (258, 136). New R.A. fact: carries a big old book.
 - The first Court Figures move from Day 8 to Day 9 to keep Day 8 free of new unexplained objects.
+
+## Decided 7 Dec: Days 9 and 10 calls, Day 10 multi-step
+
+- Day 9 puzzle unchanged (Nick: fine as is). New call "Lamp-ink" (about 75 s): lamp-ink is a Keepers' secret, the Court Figures get one line ("explained in China"), Blue's photo piece and the elephant.
+- Day 10: the mirror card now asks three questions whose answers are in their own evidence (Day 8 captain's log, Atlas envelopes). Orange's code changes from 958 to 433; Blue's stays 643. Today's Atlas envelopes are held back until the locks open so question 3 stays clear.
+- Day 10 call "My mortar!" (about 70 s) replaces the Professor's written mortar note. The "look underneath it" line is dropped until the Chapter IV mark exists.

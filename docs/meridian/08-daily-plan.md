@@ -37,7 +37,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 7 | 360 | 847 | Cipher wheel |
 | 8 | 258 | 136 | Captain's log cross-out, then cipher wheel |
 | 9 | 804 | 172 | UV on the envelope label |
-| 10 | 643 | 958 | Mirror writing |
+| 10 | 643 | 433 | Mirror questions answered from the board and journals |
 | 11 | 179 | 402 | Float test (egg in salt water) |
 | 14 | 526 | 391 | Red lens |
 | 15 | 815 | 264 | Iodine invisible writing |
@@ -59,6 +59,8 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 6 | The thief wants to be followed | Professor | After the box opens |
 | 7 | Arrived in Prague | Professor | Morning |
 | 8 | What we know (case recap, the Engine explained) | Professor | Morning |
+| 9 | Lamp-ink | Professor | Morning, when they find the basket |
+| 10 | My mortar! | Professor | After they find the mortar |
 | 12 | Jaipur, 1984 | Professor | After the photo is complete |
 | 18 | R.A. speaks | Rowan | Morning (contains the codes) |
 | 20 | The Engine runs | Professor | After the first full run |
@@ -139,17 +141,20 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ### Day 9, Wed 9 Dec: Arabia (padlock)
 - **Basket:** postcard; Atlas envelopes (Saudi 5 riyal, Blue; UAE 5 dirhams, Orange). A letter: "Rowan's half of the Atlas was always written in lamp-ink."
 - **Trail:** card 3: "where somebody stole the sun" (East Africa). R.A. fact: the UV glow, R.A. since 1979.
+- **Call:** "Lamp-ink" when they find the basket (lamp-ink is a Keepers' secret; the Court Figures, explained in China; Blue's photo piece).
 - **Challenge:** shine the kit's UV light on their Atlas envelope labels: the digits glow (written in advance with the UV pen). Blue's label also glows "R.A. 1979"; Orange's "R.A. 1980".
 - **Box:** **Blue's torn photo piece** (right: a girl's shoulder and hand on an elephant's harness). The first Court Figures: two cream pawns (Blue), two red pawns (Orange), in evidence bags. Not explained until Day 14.
 - **Story:** *Leyla and the Lamp* (p11).
 - **Setup (2 min).** UV labels are written today, in advance.
 
 ### Day 10, Thu 10 Dec: East Africa (padlock)
-- **Basket:** postcard; Atlas envelopes (Uganda 5000, Blue; 1000, Orange). Two mirror-writing digit cards.
+- **Basket:** postcard; two mirror question cards. Atlas envelopes (Uganda 5000, Blue; 1000, Orange) are held back until the locks open.
+- **Challenge (multi-step):** each mirror card asks three questions written backwards; the answers are in their journals and on the board. Blue: passengers on his Day 8 log (6), how many signed R.A. (4), Atlas envelopes before today (3) = 643. Orange: the same with pictures from his log, 4, 3, 3 = 433.
 - **Trail:** R.A. fact: gives things back. Card 4: "where nobody sinks" (not on the map; any guess, proved on Day 11).
-- **Box:** location note: "Look in the oven" (cold!) or another spot. There: **the granite mortar** (A11) wrapped in brown paper and tagged "Returned with thanks. R.A." The Professor's letter: astonished, it's his mortar from the study photo. **Engine batch 2.**
+- **Box:** location note to **the granite mortar** (A11) wrapped in brown paper and tagged "Returned with thanks. R.A.", hidden with **Engine batch 2**.
+- **Call:** "My mortar!" after they find it (replaces the Professor's written note; mentions the Engine pieces simply).
 - **Story:** *Stealing the Sun* (p94).
-- **Setup (3 min).** The wooden jigsaws arrive today: put them away unseen.
+- **Setup (3 min).** Check both Day 8 logs are in their journals. The wooden jigsaws arrive today: put them away unseen.
 
 ### Day 11, Fri 11 Dec: The float glass (padlock)
 - **Trail:** R.A. left the two sea samples and the Professor's favourite biscuit at his hotel door (R.A. fact). Card 5: "where the snake charmer plays, the pink city" (India, Jaipur).

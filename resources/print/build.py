@@ -805,27 +805,34 @@ def day09():
     ]
 
 
-def mirror_digits(colour, digits, size):
-    return (f'<div class="card cut {colour}" style="width:92mm;height:62mm;color:{NAVY}"><div class="inner" style="align-items:center;justify-content:center">'
-            f'<div class="banner {colour}" style="font-size:9pt;width:100%"><span class="mirror">Agent {colour.title()} · use your mirror</span></div>'
-            f'<div class="mirror" style="font-size:{size}pt;letter-spacing:.25em">{digits}</div></div></div>')
+def mirror_questions(colour, questions, size, width):
+    items = "".join(f'<div style="display:flex;gap:3mm;align-items:center"><b>{i}.</b><span>{q}</span></div>' for i, q in enumerate(questions, 1))
+    return (f'<div class="card cut {colour}" style="width:{width}mm;color:{NAVY}"><div class="inner mirror" style="display:flex;gap:2.5mm">'
+            f'<div class="banner {colour}" style="font-size:9pt">Agent {colour.title()} · use your mirror</div>'
+            f'<div style="font-size:{size}pt;line-height:1.35;display:flex;flex-direction:column;gap:2mm">{items}</div>'
+            f'<div style="font-size:{size * 0.8:.1f}pt">Answer 1, then 2, then 3. That is your code.</div></div></div>')
 
 
 def day10():
     total = 6
     blue_msg = ("Agents,<br>East Africa, where the sun was stolen, just as you said. A giraffe ate my map.<br>"
-                "Your field mirrors again: your code is written backwards. Then the box will tell you where to look. "
-                "I have a strange feeling about this one.")
-    orange_msg = ("Agent Orange,<br>East Africa! Right again!<br>A giraffe ate my map!<br>Use your mirror on the backwards card.<br>Then open the box.")
+                "Your field mirrors again, but this time the card is not your code. It asks three questions. "
+                "The answers are in your journal and on your board. A good agent keeps every scrap.")
+    orange_msg = ("Agent Orange,<br>East Africa! Right again!<br>A giraffe ate my map!<br>Use your mirror.<br>Answer 3 questions.<br>That is your code.")
     tag = (f'<div class="card cut" style="width:80mm;color:{NAVY}"><div class="inner" style="align-items:center;text-align:center">'
            f'<div style="width:5mm;height:5mm;border:0.3mm solid currentColor;border-radius:50%"></div>'
            f'<div class="hand" style="font-size:22pt;line-height:1.1">Returned with thanks.<br>R.A.</div></div></div>')
-    prof_note = simple_card("plain", "From the Professor",
-                            '<div style="font-size:10pt;line-height:1.5">That is MY mortar. From MY study. The one in the photograph. '
-                            'How is it in your house? Who sends back a mortar with a thank-you note? '
-                            'Keep it safe. And look underneath it, but do not tell me what you find yet. I am not ready.<br>'
-                            '<b>For the R.A. file:</b> what sort of thief gives things back?</div><div class="sign" style="font-size:16pt">T.</div>',
-                            width=92)
+    blue_questions = [
+        "How many passengers are on your captain's log from Istanbul?",
+        "How many of them signed it R.A.?",
+        "How many Atlas envelopes did you have before today's?",
+    ]
+    big = "font-size:20pt;vertical-align:middle"
+    orange_questions = [
+        f"How many people on your <span style='{big}'>⛴️</span> log?",
+        "How many say <b>R.A.</b>?",
+        f"How many <span style='{big}'>✉️</span> before today?",
+    ]
     return [
         parent(10, total),
         sheet(10, 2, total, "photo paper or cream card", postcard_fronts("east-africa"), "Postcard fronts"),
@@ -833,9 +840,9 @@ def day10():
         sheet(10, 4, total, "cream card",
               atlas_label("blue", 4, "Uganda", "5000 shillings", "Stealing the Sun, page 94", "1980")
               + atlas_label("orange", 4, "Uganda", "1000 shillings", "Stealing the Sun, page 94", "1980")
-              + mirror_digits("blue", "643", 40) + mirror_digits("orange", "958", 48),
-              "Atlas labels · mirror cards"),
-        sheet(10, 5, total, "cream card", location_note("Something has been returned.<br>It is waiting:") + tag + prof_note, "Location note · R.A. tag · the Professor's note"),
+              + mirror_questions("blue", blue_questions, 12, 150) + mirror_questions("orange", orange_questions, 17, 120),
+              "Atlas labels · mirror question cards"),
+        sheet(10, 5, total, "cream card", location_note("Something has been returned.<br>It is waiting:") + tag, "Location note · R.A. tag"),
         sheet(10, 6, total, "cream card", trail_card(4, "🌊", "Next stop:<br>where nobody sinks.<br>R.A.", "Where does nobody sink? Your best guess."), "Trail card 4"),
     ]
 
@@ -1194,7 +1201,7 @@ PARENTS = {
             "<b>The basket:</b> postcards, Atlas envelopes and the box. The UV light stays in the kit for them to find.",
         ],
         morning=[
-            "Each takes his Atlas label somewhere dark and shines the UV light on it to find his code.",
+            "Press Ring on Day 9 'Lamp-ink' when they find the basket. Each takes his Atlas label somewhere dark and shines the UV light on it to find his code.",
             "R.A. file, fact 3: the lamp also shows 'R.A. 1979' and 'R.A. 1980'. So R.A. has been in the Order for years, and knows lamp-ink.",
             "Blue's photo piece: let them try it against Orange's from Saturday. There's still a gap in the middle.",
             "The box also holds the first Court Figures. Nobody explains them yet; the China stop on Day 14 does.",
@@ -1205,36 +1212,39 @@ PARENTS = {
     ),
     10: dict(
         title="Thursday 10 December: East Africa",
-        outbox="yes, trail card 4 (Fig. 12) comes back tonight with their guess",
-        codes=[("Blue lock", "643"), ("Orange lock", "958")],
+        outbox="yes, trail card 4 (Fig. 11) comes back tonight with their guess",
+        codes=[("Blue lock", "643"), ("Orange lock", "433")],
         figures=[
             ("East Africa postcard picture", "Glue onto the back of Fig. 3"),
             ("East Africa postcard picture", "Glue onto the back of Fig. 4"),
             ("Postcard message, Agent Blue", "Basket"),
             ("Postcard message, Agent Orange", "Basket"),
-            ("Atlas label, Blue: Uganda 5000", "On an airmail envelope with the 5000 note"),
-            ("Atlas label, Orange: Uganda 1000", "On an airmail envelope with the 1000 note"),
-            ("Mirror code card, Agent Blue", "Basket"),
-            ("Mirror code card, Agent Orange", "Basket"),
+            ("Atlas label, Blue: Uganda 5000", "On an airmail envelope with the 5000 note. Hold back until the locks open"),
+            ("Atlas label, Orange: Uganda 1000", "On an airmail envelope with the 1000 note. Hold back until the locks open"),
+            ("Mirror question card, Agent Blue", "Basket"),
+            ("Mirror question card, Agent Orange", "Basket"),
             ("Location note", "Write where the mortar is hidden. Inside the locked box"),
             ("'Returned with thanks. R.A.' tag", "Tied to the wrapped mortar"),
-            ("The Professor's note about his mortar", "With the mortar"),
             ("Trail card 4 (wave)", "In the box, with the location note"),
         ],
-        needs=["Uganda 5000 and 1000, two airmail envelopes", "The granite pestle and mortar, brown paper, string", "Engine batch 2", "The jigsaws arrive today: put them away unseen"],
+        needs=["Uganda 5000 and 1000, two airmail envelopes", "The granite pestle and mortar, brown paper, string", "Engine batch 2", "Both Day 8 captain's logs and each boy's Atlas envelopes from Days 7 to 9", "The jigsaws arrive today: put them away unseen"],
         tonight=[
-            "<b>The mortar.</b> Wrap the granite pestle and mortar in brown paper and tie on the 'Returned with thanks. R.A.' tag (Fig. 10). Hide it with the Professor's astonished note (Fig. 11) and Engine batch 2. The boys saw this mortar in the Day 1 study photos.",
-            "<b>The location note.</b> Write the mortar's hiding place on the location note (Fig. 9) and lock it in the box with trail card 4 (Fig. 12): 643 blue, 958 orange.",
-            "<b>The postcards and Atlas envelopes.</b> East Africa pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the Uganda 5000 note; Orange's (Fig. 6) with the 1000.",
-            "<b>The basket:</b> postcards, Atlas envelopes, both mirror code cards (Blue Fig. 7, Orange Fig. 8) and the box. The wooden jigsaws arrive today: put them away unseen.",
+            "<b>Check the evidence is findable.</b> Each boy's Day 8 captain's log and his three Atlas envelopes (Prague, Istanbul, Arabia) should be in his journal or on the board. If a log is lost, the answers are below.",
+            "<b>The mortar.</b> Wrap the granite pestle and mortar in brown paper and tie on the 'Returned with thanks. R.A.' tag (Fig. 10). Hide it with Engine batch 2. The boys saw this mortar in the Day 1 study photos.",
+            "<b>The location note.</b> Write the mortar's hiding place on the location note (Fig. 9) and lock it in the box with trail card 4 (Fig. 11): 643 blue, 433 orange.",
+            "<b>The postcards and Atlas envelopes.</b> East Africa pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the Uganda 5000 note; Orange's (Fig. 6) with the 1000. Keep the new envelopes out of the basket until the locks open, or question 3 gets confusing.",
+            "<b>The basket:</b> postcards, both mirror question cards (Blue Fig. 7, Orange Fig. 8) and the box. The wooden jigsaws arrive today: put them away unseen. Arm the iPad.",
         ],
         morning=[
-            "Each reads his backwards code with his mirror and opens his lock.",
-            "The location note leads them to the mortar. R.A. file, fact 4: R.A. gives things back (so not an ordinary thief).",
+            "Each reads his backwards questions with his mirror, then finds the answers in his own journal and on the board: his Day 8 captain's log and his Atlas envelopes. The three answers in order are his code.",
+            "The location note leads them to the mortar and Engine batch 2. Then press Ring on Day 10 'My mortar!'.",
+            "R.A. file, fact 4: R.A. gives things back (so not an ordinary thief). Hand over today's Atlas envelopes.",
             "Trail card 4: 'where nobody sinks'. This one is NOT on the Atlas map, so any guess is fine. Tomorrow's egg test answers it.",
             "Bedtime story (optional): Stealing the Sun, page 94.",
         ],
-        answers=["Blue: 643.", "Orange: 958.", "Trail: the Dead Sea (proved tomorrow)."],
+        answers=["Blue: 6 passengers, 4 signed R.A., 3 envelopes = 643.",
+                 "Orange: 4 people, 3 say R.A., 3 envelopes = 433.",
+                 "Trail: the Dead Sea (proved tomorrow)."],
     ),
     11: dict(
         title="Friday 11 December: The float glass",

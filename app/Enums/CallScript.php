@@ -12,6 +12,8 @@ enum CallScript: string
     case Day06FirstDoor = 'day-06-first-door';
     case Day07Prague = 'day-07-prague';
     case Day08WhatWeKnow = 'day-08-what-we-know';
+    case Day09LampInk = 'day-09-lamp-ink';
+    case Day10MyMortar = 'day-10-my-mortar';
     case Day12Jaipur = 'day-12-jaipur';
     case Day18Rowan = 'day-18-rowan';
     case Day20Engine = 'day-20-engine';
@@ -36,6 +38,8 @@ enum CallScript: string
             self::Day06FirstDoor => 'The thief wants to be followed',
             self::Day07Prague => 'Arrived in Prague',
             self::Day08WhatWeKnow => 'What we know',
+            self::Day09LampInk => 'Lamp-ink',
+            self::Day10MyMortar => 'My mortar!',
             self::Day12Jaipur => 'Jaipur, 1984',
             self::Day18Rowan => 'R.A. speaks',
             self::Day20Engine => 'The Engine runs',
@@ -65,6 +69,8 @@ enum CallScript: string
             self::Day05EvidenceBox => 'A cafe, somewhere',
             self::Day07Prague => 'Prague, Czech Republic',
             self::Day08WhatWeKnow => 'A ferry, Istanbul',
+            self::Day09LampInk => 'The desert, Arabia',
+            self::Day10MyMortar => 'East Africa',
             self::Day12Jaipur => 'Jaipur, India',
             self::Day18Rowan => 'Location unknown',
             self::Day20Engine, self::Day22ThreeHours, self::Day24Briefing => 'The study',
