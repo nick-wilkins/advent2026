@@ -75,3 +75,9 @@ Nick has delegated story judgement: agents decide and record here rather than as
 
 - *Leyla and the Lamp* is set in Persia, but Day 9 stays in Arabia (Saudi and UAE notes). The "Lamp-ink" call gains one line: Leyla's story began in Persia (now Iran) and storytellers carried her lamp to Arabia along the trade roads. Adds about 10 s; re-record the audio if already made.
 - Same check across all calls: Day 8 now says the turtle story is from Greece but turtles swim the Turkish coast too; Day 10 now names Uganda, East Africa and the stolen sun; Day 12 names Jaipur, India and the snake charmers. Day 7 (Prague, Nail Soup) already matched. Days 11, 13 to 17, 19 and 21 have no call; Days 18 and 20 onward don't name a stop.
+
+## Decided 8 Dec: a call every day
+
+- Nick: every day needs a call. New Professor calls for Days 11 (Dead Sea), 13 (Angkor Wat), 14 (China, the Court Figures story promised on Day 9), 15 (Mexico), 16 (Chile), 17 (on a plane north; the parcel tonight), 19 (Rome) and 21 (Highgate Hill, London). Each names the place and that night's story.
+- Arc beats added: Day 16 Rowan loved the birds; Day 19 he holds the phone but can't ring her; Day 21 "tonight I'm going to do something brave", paying off in Day 22's call. Day 21 doesn't name Grandma's house, so the jigsaw still reveals it.
+- Days 8, 9, 10 and 12 re-rendered with their place lines.

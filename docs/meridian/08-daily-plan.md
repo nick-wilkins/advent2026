@@ -157,6 +157,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Setup (3 min).** Check both Day 8 logs are in their journals. The wooden jigsaws arrive today: put them away unseen.
 
 ### Day 11, Fri 11 Dec: The float glass (padlock)
+- **Call:** "Where nobody sinks" after the box opens: he's at the Dead Sea, the speculoos at his door, more Court Figures, card 5.
 - **Trail:** R.A. left the two sea samples and the Professor's favourite biscuit at his hotel door (R.A. fact). Card 5: "where the snake charmer plays, the pink city" (India, Jaipur).
 - **Basket:** a letter: "Which sea?" Two "sea water samples" each (glasses labelled A and B; one fresh, one very salty), an egg each, a digit card under each glass.
 - **Challenge:** the egg floats in the salty sea (the "Dead Sea"). The code is under that glass. Nick shows the hydrometer (B05) floating higher in the salty glass if it is confirmed.
@@ -174,12 +175,14 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ## Chapter III: The truth (13 to 18)
 
 ### Day 13, Sun 13 Dec: The puzzle egg (weekend)
+- **Call:** "A bet about a crocodile" in the morning: Angkor Wat, Cambodia, tonight's story is from here, the skull egg and shared turns.
 - **Basket:** postcard from Cambodia; Atlas envelopes (Thailand 20 baht, Blue; Indonesia 2000, Orange). The skull egg (A10) in a box: "Rowan won this from me in 1981. She never gave it back. R.A. has now returned it, which is somehow worse."
 - **Challenge:** shared turns (one holds, one steers; swap every 2 minutes). The rod's tip label: "Still mine. R. 1981". Hint card for Nick if they get stuck.
 - **Engine batch 3** and building time.
 - **Story:** *A Bag Full of Stories* (p123).
 
 ### Day 14, Mon 14 Dec: China (padlock)
+- **Call:** "The Court Figures" in the morning: China, the chamber with the chequered floor and its two courts of guardians, the wooden pieces.
 - **Basket:** postcard from China; Atlas envelope (China note if confirmed, otherwise Indonesia 10000), one each. A letter explaining the Court Figures: guardians from the chamber where the Stone was once kept.
 - **Challenge:** red lens again on a red-noise card.
 - **Box:** the rest of both courts (Blue cream, Orange red) and **the first jigsaw pieces** ("Rowan's map", two each, unrecognisable). Rowan's red-noise note: "Keep the pieces. They are not where you think."
@@ -187,6 +190,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Setup (3 min).** Nick has drawn the house plan on the jigsaws by now (after 10 Dec).
 
 ### Day 15, Tue 15 Dec: Mexico (padlock)
+- **Call:** "Across the Pacific" in the morning: Mexico, the Singing Toad, grown-ups do the iodine.
 - **Basket:** postcard; Atlas envelopes (Mexico 20 pesos, Blue; Guatemala 10 quetzales, Orange). Two blank-looking cards and the kit's iodine.
 - **Challenge:** on a tray, dab iodine on their card: digits written in starch water appear blue-black. Adult handles the iodine.
 - **Box:** jigsaw pieces (two each) and **Engine batch 4**.
@@ -194,6 +198,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Setup (2 min).** Starch cards are written today, in advance.
 
 ### Day 16, Wed 16 Dec: South America (padlock)
+- **Call:** "Bright feathers" in the morning: the mountains of Chile, the birds, one strip per flask.
 - **Basket:** postcard; Atlas envelopes (Chile 1000, Blue; Colombia 2000 or Costa Rica 1000, Orange). Three "expedition flasks" each (lemon juice, milk, soapy water in labelled cups) and a colour key card each.
 - **Challenge:** one pH strip per flask; match each strip's colour to the key to get a digit.
 - **Box:** jigsaw pieces and biscuit card No. 4.
@@ -201,6 +206,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Setup (5 min).** Backup if strips run out: the digits are under scratch-off on the key card.
 
 ### Day 17, Thu 17 Dec: The parcel opens (revelation 3)
+- **Call:** "Tonight. Together." after they read the zip bag: on a plane north to Canada; one string each, break the seal together; he doesn't know what's inside.
 - **Morning:** a zip bag in a glass of water in the basket. From above it looks empty; from the side it reads "TONIGHT. TOGETHER. R.A." (kit's "evidence vanish").
 - **Dinner time:** each child cuts one string; they break the seal together. Inside: Rowan's letter (Blue and Orange each get their own copy inside), the long key (B06), the photograph of an empty, glowing space.
 - **Rowan's letter:** the fiftieth year, the Professor forgot, she chose them, she put their names in the records. "The book was in your house all along. So is everything else that matters."
@@ -215,6 +221,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ## Chapter IV: Coming home (19 to 24)
 
 ### Day 19, Sat 19 Dec: Italy, buried treasure (padlock, weekend)
+- **Call:** "Not where you think" in the morning: Rome, the chamber floor, he still hasn't dared ring Rowan.
 - **Basket:** postcard from Italy; the shared €10 for the Atlas. The printed **chamber floor** (8x8) and a placement card each.
 - **Challenge:** place your figures on the squares your card shows (Blue by coordinates, Orange by matching pictures). Lift them: the digits are printed under where they stand. "The treasure is never where you think."
 - **Box:** jigsaw pieces. Build both Engine towers to completion.
@@ -226,6 +233,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Box:** a letter, "The Keepers' test is passed", and the last jigsaw pieces but one each.
 
 ### Day 21, Mon 21 Dec: Britain (revelation 4)
+- **Call:** "Turn again" in the morning: Highgate Hill, London, Dick Whittington; tonight he'll do something brave. It doesn't name the house.
 - **Basket:** postcard: "Turn again." The shared £5 for the Atlas. The last jigsaw piece each.
 - **Challenge:** finish both jigsaws side by side: it's **Grandma's house**. The route on the Atlas map loops back to Britain.
 - **Incident Board:** the house map replaces the world map.
