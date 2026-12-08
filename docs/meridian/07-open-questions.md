@@ -70,3 +70,7 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Day 9 puzzle unchanged (Nick: fine as is). New call "Lamp-ink" (about 75 s): lamp-ink is a Keepers' secret, the Court Figures get one line ("explained in China"), Blue's photo piece and the elephant.
 - Day 10: the mirror card now asks three questions whose answers are in their own evidence (Day 8 captain's log, Atlas envelopes). Orange's code changes from 958 to 433; Blue's stays 643. Today's Atlas envelopes are held back until the locks open so question 3 stays clear.
 - Day 10 call "My mortar!" (about 70 s) replaces the Professor's written mortar note. The "look underneath it" line is dropped until the Chapter IV mark exists.
+
+## Decided 8 Dec: Day 9 call names Persia
+
+- *Leyla and the Lamp* is set in Persia, but Day 9 stays in Arabia (Saudi and UAE notes). The "Lamp-ink" call gains one line: Leyla's story began in Persia (now Iran) and storytellers carried her lamp to Arabia along the trade roads. Adds about 10 s; re-record the audio if already made.
