@@ -74,3 +74,4 @@ Nick has delegated story judgement: agents decide and record here rather than as
 ## Decided 8 Dec: Day 9 call names Persia
 
 - *Leyla and the Lamp* is set in Persia, but Day 9 stays in Arabia (Saudi and UAE notes). The "Lamp-ink" call gains one line: Leyla's story began in Persia (now Iran) and storytellers carried her lamp to Arabia along the trade roads. Adds about 10 s; re-record the audio if already made.
+- Same check across all calls: Day 8 now says the turtle story is from Greece but turtles swim the Turkish coast too; Day 10 now names Uganda, East Africa and the stolen sun; Day 12 names Jaipur, India and the snake charmers. Day 7 (Prague, Nail Soup) already matched. Days 11, 13 to 17, 19 and 21 have no call; Days 18 and 20 onward don't name a stop.
