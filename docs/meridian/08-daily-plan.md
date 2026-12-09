@@ -39,7 +39,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 9 | 804 | 172 | UV on the envelope label |
 | 10 | 643 | 433 | Mirror questions answered from the board and journals |
 | 11 | 179 | 402 | Float test (egg in salt water) |
-| 14 | 526 | 391 | Red lens |
+| 14 | 526 | 391 | Red lens reveals Order symbols, then cipher wheel (Blue's KEY is hidden in red too) |
 | 15 | 815 | 264 | Iodine invisible writing |
 | 16 | 437 | 780 | pH colour key |
 | 18 | 962 | 153 | Rowan's broadcast |
@@ -177,15 +177,16 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ### Day 13, Sun 13 Dec: The puzzle egg (weekend)
 - **Call:** "A bet about a crocodile" in the morning: Angkor Wat, Cambodia, tonight's story is from here, the skull egg and shared turns.
 - **Basket:** postcard from Cambodia; Atlas envelopes (Thailand 20 baht, Blue; Indonesia 2000, Orange). The skull egg (A10) in a box: "Rowan won this from me in 1981. She never gave it back. R.A. has now returned it, which is somehow worse."
-- **Challenge:** shared turns (one holds, one steers; swap every 2 minutes). The rod's tip label: "Still mine. R. 1981". Hint card for Nick if they get stuck.
-- **Engine batch 3** and building time.
+- **Challenge:** shared turns (one holds, one steers; swap every 2 minutes; a printed rules card). The rod's tip label: "Still mine. R. 1981". Hints for Nick are on the parent card.
+- **Engine batch 3** and building time: its location note is in a sealed envelope, "Do not open until the grey rod is all the way out".
+- **Postcard:** the Professor has read their Day 12 Outbox slips ("What would you say to Rowan?").
 - **Story:** *A Bag Full of Stories* (p123).
 
 ### Day 14, Mon 14 Dec: China (padlock)
 - **Call:** "The Court Figures" in the morning: China, the chamber with the chequered floor and its two courts of guardians, the wooden pieces.
-- **Basket:** postcard from China; Atlas envelope (China note if confirmed, otherwise Indonesia 10000), one each. A letter explaining the Court Figures: guardians from the chamber where the Stone was once kept.
-- **Challenge:** red lens again on a red-noise card.
-- **Box:** the rest of both courts (Blue cream, Orange red) and **the first jigsaw pieces** ("Rowan's map", two each, unrecognisable). Rowan's red-noise note: "Keep the pieces. They are not where you think."
+- **Basket:** postcard from China; Atlas envelopes (China note if confirmed, otherwise Indonesia 10000, Blue; another Indonesia note, Orange). "The Chamber of Two Courts" record card for the Incident Board: guardians from the chamber where the Stone was once kept, sixteen to a court.
+- **Challenge (two-step):** the red lens shows three Order symbols, not digits; the cipher wheel turns them into the code. Blue: a second red card hides the new KEY (♥), then ■ ◆ ★ = 526. Orange: his postcard gives KEY on ▲, then ★ ◆ ● = 391.
+- **Box:** the rest of both courts (twelve each; Blue cream, Orange red) and **the first jigsaw pieces** ("Rowan's map", two each, unrecognisable). Rowan's red-noise note: "Keep the pieces. They are not where you think."
 - **Story:** *The Ivory Wand* (p77).
 - **Setup (3 min).** Nick has drawn the house plan on the jigsaws by now (after 10 Dec).
 

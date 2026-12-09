@@ -81,3 +81,11 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Nick: every day needs a call. New Professor calls for Days 11 (Dead Sea), 13 (Angkor Wat), 14 (China, the Court Figures story promised on Day 9), 15 (Mexico), 16 (Chile), 17 (on a plane north; the parcel tonight), 19 (Rome) and 21 (Highgate Hill, London). Each names the place and that night's story.
 - Arc beats added: Day 16 Rowan loved the birds; Day 19 he holds the phone but can't ring her; Day 21 "tonight I'm going to do something brave", paying off in Day 22's call. Day 21 doesn't name Grandma's house, so the jigsaw still reveals it.
 - Days 8, 9, 10 and 12 re-rendered with their place lines.
+
+## Decided 9 Dec: Day 13 and Day 14 print packs
+
+- Day 13: the egg gates Engine batch 3. Its location note sits in a sealed envelope marked "Do not open until the grey rod is all the way out". A printed "rules of the egg" card carries the turn structure; the hint card became three lines on the parent card (Nick solves the egg the night before). If the rod label jams the maze it goes under the egg's box lid instead.
+- Day 13 postcard acknowledges the Day 12 Outbox slips. Cambodia Atlas labels are dated 1979 (the call says it was their first expedition, and Prague is 1979); China is dated 1982.
+- Day 14 is two-step, in line with the 3 Dec note on single-step puzzles: the red lens reveals Order symbols and the cipher wheel decodes them. Blue's KEY (♥) is hidden on a second red card; Orange's KEY (▲) is given on his postcard. Codes unchanged (526, 391). Only solid symbols are used because thin ones (☾, ☀, ⚓) read badly through the lens. The Day 14 call ("your numbers are hidden in red again") still fits.
+- The Court Figures letter became one shared record card, "The Chamber of Two Courts", for the Incident Board, since the call already tells the story. It asks them to count their court (sixteen each).
+- Orange's Day 14 Atlas note is a second Indonesia note; Blue gets the possible China note or the Indonesia 10000.

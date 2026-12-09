@@ -152,7 +152,7 @@ def hatch_defs(seed):
             f'<rect width="0.85" height="1.1" fill="{CYAN}"/></pattern></defs>')
 
 
-def red_noise(digits, width_mm, height_mm, seed, scale=1.0, title=""):
+def red_noise(digits, width_mm, height_mm, seed, scale=1.0, title="", font="Arial Black, Arial, sans-serif"):
     """Blue digits that only read through a red lens: red/orange noise vanishes under red light, cyan turns dark.
     The noise crossing the digits is multiplied, never painted over them, so they stay whole through the lens."""
     rnd = random.Random(seed)
@@ -166,7 +166,7 @@ def red_noise(digits, width_mm, height_mm, seed, scale=1.0, title=""):
     gap = w / (len(digits) + 1)
     message = "".join(
         f'<text x="{gap * (i + 1):.1f}" y="{h * 0.72:.1f}" font-size="{size:.1f}" text-anchor="middle" fill="url(#hatch{seed})" '
-        f'font-family="Arial Black, Arial, sans-serif" font-weight="900">{esc(d)}</text>'
+        f'font-family="{font}" font-weight="900">{esc(d)}</text>'
         for i, d in enumerate(digits))
     over = scribble(rnd, w, h, int(260 * scale), 6, (0.4, 1.2))
     blue_noise = []
@@ -910,6 +910,99 @@ def day12():
     ]
 
 
+SYMBOL_FONT = "Apple Symbols, Segoe UI Symbol, sans-serif"
+
+
+def sym(symbol, size_pt=15):
+    return f"<span style=\"font-family:{SYMBOL_FONT};font-size:{size_pt}pt;line-height:1\">{symbol}</span>"
+
+
+def wheel_table(key):
+    return " · ".join(f"{SYMBOLS[(d + key) % 10]} {d}" for d in range(10))
+
+
+def day13():
+    total = 4
+    blue_msg = ("Agents,<br>Cambodia. Angkor Wat, deep in the jungle. I read what you would say to Rowan. Twice.<br>"
+                "Today's parcel is a puzzle egg, and there is only one of it. So: one of you holds, one of you steers. "
+                "Swap every two minutes. Get the grey rod all the way out, and read what is on its tip.<br>"
+                "Only then may you open the envelope.")
+    orange_msg = ("Agent Orange,<br>I am in the jungle!<br>Thank you for your note about Rowan.<br>"
+                  "The egg is a puzzle.<br>One holds. One steers. Then swap!<br>Get the grey rod OUT.")
+    egg_note = simple_card("plain", "Returned property", (
+        '<div style="font-size:10pt;line-height:1.4">One puzzle egg, with skulls. <b>Mine.</b><br>'
+        'Rowan won it from me in 1981, in a bet about a crocodile. She never gave it back.<br>'
+        'Now she has. Which is somehow worse.</div><div class="sign" style="font-size:16pt">T.</div>'), width=92, stamp="1981")
+    rule = lambda n, text: f'<div style="display:flex;gap:3mm;align-items:baseline"><b style="font-size:16pt">{n}</b><span>{text}</span></div>'
+    turns = simple_card("plain", "The rules of the egg", (
+        '<div style="font-size:11.5pt;line-height:1.3;display:flex;flex-direction:column;gap:1.5mm">'
+        + rule(1, "One agent <b>holds</b> the egg. One agent <b>steers</b> the rod.")
+        + rule(2, "Swap jobs every <b>two minutes</b>. Use the timer.")
+        + rule(3, "The holder may give advice. The steerer may ignore it.")
+        + rule(4, "No shaking. Shaking is cheating.")
+        + rule(5, "Stuck? Go back the way you came and try another path.")
+        + '</div><div style="font-size:8pt;text-align:center">Rule of Two: nobody solves this alone.</div>'), width=120)
+    rod_label = (f'<div class="cut" style="width:34mm;height:9mm;border:0.2mm solid #999;display:flex;align-items:center;justify-content:center;color:{RED_INK}">'
+                 f'<span class="hand" style="font-size:11pt;line-height:1;white-space:nowrap">Still mine. R. 1981</span></div>')
+    envelope = (f'<div class="card cut" style="width:110mm;height:50mm;border-color:{NAVY};color:{NAVY}"><div class="inner" style="align-items:center;justify-content:center;text-align:center">'
+                f'<div class="serif" style="font-size:16pt;font-weight:700;letter-spacing:.08em">DO NOT OPEN</div>'
+                f'<div style="font-size:11pt;line-height:1.4">until the grey rod is all the way out<br>and you have both read its tip.</div></div></div>')
+    return [
+        parent(13, total),
+        sheet(13, 2, total, "photo paper or cream card", postcard_fronts("cambodia"), "Postcard fronts"),
+        sheet(13, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
+        sheet(13, 4, total, "cream card",
+              atlas_label("blue", 6, "Thailand", "20 baht", "A Bag Full of Stories, page 123", "1979")
+              + atlas_label("orange", 6, "Indonesia", "2000 rupiah", "A Bag Full of Stories, page 123", "1979")
+              + egg_note + turns + rod_label + envelope + location_note("More of the Engine has come home.<br>It is waiting:"),
+              "Atlas labels · egg note · rules · rod label · envelope label · location note"),
+    ]
+
+
+def day14():
+    total = 5
+    blue_key, orange_key = 8, 1
+    red_card = lambda colour, title, hidden, seed, width=78, scale=1.0: (
+        f'<div class="card cut {colour}" style="width:{width + 14}mm;color:{NAVY}"><div class="inner" style="align-items:center">'
+        f'<div class="banner {colour}" style="font-size:9pt;width:100%">{title}</div>'
+        f'{red_noise(hidden, width, 46, seed, scale, font=SYMBOL_FONT)}<div style="font-size:7.5pt">View through a red lens</div></div></div>')
+    blue_msg = ("Agents,<br>China! Rowan was here before me, of course. She has hidden your numbers in red again, "
+                "but this time she has turned them into <b>Order symbols</b>. And she has <b>moved the KEY</b>.<br>"
+                "Agent Blue: you have two red cards. One hides the new KEY. One hides your code. "
+                "You will need your lens <i>and</i> your cipher wheel. I am told this is good for the brain.")
+    orange_msg = ("Agent Orange,<br>I am in China!<br>Get your red lens.<br>Find 3 shapes on your red card.<br>"
+                  f"Turn KEY to {sym(SYMBOLS[orange_key], 18)} on your wheel.<br>The shapes turn into numbers!")
+    courts = (f'<div class="card cut" style="width:150mm;color:{NAVY}"><div class="inner" style="gap:2mm">'
+              f'<div style="display:flex;align-items:center;gap:3mm">{emblem(16)}<div><div class="serif" style="font-size:17pt;font-weight:700;letter-spacing:.08em">THE CHAMBER OF TWO COURTS</div>'
+              f'<div style="font-size:8pt">From the records of the Order · for the Incident Board</div></div></div><div class="rule"></div>'
+              f'<div style="font-size:10.5pt;line-height:1.45">Long ago the Order kept the Meridian Stone in a secret chamber in China. '
+              f'The floor was <b>squares, light and dark</b>, eight across and eight down.<br>'
+              f'Around the Stone stood two courts of carved guardians, the <b>Court Figures</b>: one court cream, one court red. '
+              f'Two courts, because the Stone always has <b>two Keepers</b>.<br>'
+              f'Each court has <b>sixteen</b> guardians. The cream court answers to Agent Blue. The red court answers to Agent Orange.</div>'
+              f'<div style="font-size:9pt">Count your court. Is anyone missing? &nbsp; Blue: <span style="display:inline-block;width:14mm;border-bottom:0.3mm dotted {NAVY}"></span> &nbsp; Orange: <span style="display:inline-block;width:14mm;border-bottom:0.3mm dotted {NAVY}"></span></div>'
+              f'</div></div>')
+    rowan_note = (f'<div class="card cut" style="width:104mm;border-color:{RED_INK};color:{NAVY}"><div class="inner" style="align-items:center">'
+                  f'{red_noise_text(["Keep the pieces.", "They are not", "where you think.", "R.A."], 90, 46, 142, 8.0)}'
+                  f'<div style="font-size:7.5pt">Found with the wooden pieces</div></div></div>')
+    return [
+        parent(14, total),
+        sheet(14, 2, total, "photo paper or cream card", postcard_fronts("china"), "Postcard fronts"),
+        sheet(14, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
+        sheet(14, 4, total, "cream card",
+              atlas_label("blue", 7, "China", "5 yuan (or Indonesia 10000 rupiah)", "The Ivory Wand, page 77", "1982")
+              + atlas_label("orange", 7, "Indonesia", "rupiah, carried home through China", "The Ivory Wand, page 77", "1982")
+              + red_card("blue", "Agent Blue · the code", encode("526", blue_key), 140, scale=1.4)
+              + red_card("blue", "Agent Blue · the KEY", [SYMBOLS[blue_key]], 141, width=46, scale=0.9)
+              + red_card("orange", "Agent Orange · the code", encode("391", orange_key), 143, scale=1.4),
+              "Atlas labels · red-noise cards"),
+        sheet(14, 5, total, "cream card",
+              courts + rowan_note
+              + figures_label("blue", "the chamber, China", 12) + figures_label("orange", "the chamber, China", 12)
+              + evidence_label("blue", "2 wooden pieces, purpose unknown", "Rowan's map") + evidence_label("orange", "2 wooden pieces, purpose unknown", "Rowan's map"),
+              "The Two Courts record · Rowan's note · evidence labels"),
+    ]
+
 
 def day01():
     total = 5
@@ -1309,6 +1402,80 @@ PARENTS = {
         ],
         answers=["No padlock today."],
     ),
+    13: dict(
+        title="Sunday 13 December: The puzzle egg",
+        figures=[
+            ("Cambodia postcard picture", "Glue onto the back of Fig. 3"),
+            ("Cambodia postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: Thailand 20 baht", "On an airmail envelope with the 20 baht note"),
+            ("Atlas label, Orange: Indonesia 2000 rupiah", "On an airmail envelope with the 2000 rupiah note"),
+            ("'Returned property' note from the Professor", "In the egg's box, on top of the egg"),
+            ("The rules of the egg", "Basket, next to the egg's box"),
+            ("Rod label: 'Still mine. R. 1981'", "Wrapped round the tip of the grey rod, hidden inside the egg"),
+            ("'Do not open' envelope label", "On a sealed envelope holding Fig. 11"),
+            ("Location note", "Write where Engine batch 3 is hidden. Inside the sealed envelope"),
+        ],
+        needs=["Thailand 20 baht and Indonesia 2000 rupiah, three airmail envelopes", "The skull puzzle egg and a small box for it", "Engine batch 3", "A two-minute timer (phone or kitchen timer)"],
+        tonight=[
+            "<b>Solve the egg yourself first</b> (5 to 10 minutes), so you know the route and can hint tomorrow.",
+            "<b>The rod label.</b> With the rod out, wrap the tiny label (Fig. 9) round the rod's tip with a dab of glue or clear tape, then feed the rod back in to the start. Check it doesn't jam. If it does, stick the label under the egg's box lid instead and tell them to look there once the rod is free.",
+            "<b>The egg's box.</b> The egg goes in a small box with the Professor's note (Fig. 7) on top.",
+            "<b>The sealed envelope.</b> Hide Engine batch 3, write the place on the location note (Fig. 11), seal it in an envelope and stick the 'Do not open' label (Fig. 10) on the front.",
+            "<b>The postcards and Atlas envelopes.</b> Cambodia pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the 20 baht note; Orange's (Fig. 6) with the 2000 rupiah note.",
+            "<b>The basket:</b> postcards, Atlas envelopes, the egg's box, the rules card (Fig. 8) and the sealed envelope. Arm the iPad.",
+        ],
+        morning=[
+            "Press Ring on Day 13 'A bet about a crocodile' when they find the basket.",
+            "The egg: one holds, one steers, swap every two minutes (you run the timer). No shaking. Orange gets exactly as many turns as Blue.",
+            "If they're stuck for more than a few minutes: 'Peer into the slot. Tilt, don't push. At a dead end, go back to the last fork.' Then point at the right fork, but let them move the rod.",
+            "When the rod is out they read its tip: 'Still mine. R. 1981'. Rowan is teasing the Professor from 45 years away. Then they may open the envelope, which sends them to Engine batch 3.",
+            "Weekend Engine building. Bedtime story: A Bag Full of Stories, page 123.",
+        ],
+        answers=["No padlock today.", "Rod label: 'Still mine. R. 1981'."],
+    ),
+    14: dict(
+        title="Monday 14 December: China",
+        codes=[("Blue lock", "526"), ("Orange lock", "391")],
+        figures=[
+            ("China postcard picture", "Glue onto the back of Fig. 3"),
+            ("China postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: China (or Indonesia 10000)", "On an airmail envelope with the China note, or the Indonesia 10000 if it isn't Chinese"),
+            ("Atlas label, Orange: Indonesia", "On an airmail envelope with another Indonesia note"),
+            ("Red card, Agent Blue: the code (hidden ■ ◆ ★)", "Basket"),
+            ("Red card, Agent Blue: the KEY (hidden ♥)", "Basket"),
+            ("Red card, Agent Orange: the code (hidden ★ ◆ ●)", "Basket"),
+            ("The Chamber of Two Courts record", "Basket; pin on the Incident Board afterwards"),
+            ("Rowan's red-noise note", "In the box, with the wooden pieces"),
+            ("Evidence label, Blue: 12 Court Figures", "On a bag with the rest of the cream court, in the box"),
+            ("Evidence label, Orange: 12 Court Figures", "On a bag with the rest of the red court, in the box"),
+            ("Evidence label, Blue: 2 wooden pieces", "On a bag with two pieces of Blue's jigsaw, in the box"),
+            ("Evidence label, Orange: 2 wooden pieces", "On a bag with two pieces of Orange's jigsaw, in the box"),
+        ],
+        needs=["The China note (or Indonesia 10000) and one more Indonesia note, two airmail envelopes",
+               "The other 12 cream and 12 red chess pieces, four evidence bags",
+               "Two pieces from each jigsaw, with the house plan already drawn on. Pick middle pieces that give nothing away",
+               "Both red lenses and both cipher wheels, on the table or in their journals"],
+        tonight=[
+            "<b>Test first.</b> Hold a red square over Blue's code card (Fig. 7): three blue shapes (■ ◆ ★) should stand out. If they don't, reprint that sheet with colour set to vivid or photo.",
+            "<b>The box.</b> The rest of both courts in two bags (labels Fig. 12 cream, Fig. 13 red), two jigsaw pieces each in two more bags (labels Fig. 14, Fig. 15) and Rowan's red-noise note (Fig. 11). If it won't all fit, the figures go in the box and the rest sits under it. Lock: 526 blue, 391 orange.",
+            "<b>The postcards and Atlas envelopes.</b> China pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the China note; Orange's (Fig. 6) with an Indonesia note.",
+            "<b>The basket:</b> postcards, Atlas envelopes, Blue's two red cards (Fig. 7, Fig. 8), Orange's red card (Fig. 9), the Two Courts record (Fig. 10) and the box. Check the lenses and cipher wheels are findable. Arm the iPad.",
+        ],
+        morning=[
+            "Press Ring on Day 14 'The Court Figures' when they find the basket.",
+            "Two steps each. Blue: the lens shows ♥ on his KEY card and three shapes on his code card; he turns his wheel's KEY arrow to ♥ and reads the number under each shape. Orange: the lens shows three shapes; his postcard tells him KEY on ▲. Don't explain the wheel unless they ask: they used it on Days 7 and 8.",
+            "In the box: the rest of both courts. Let them count (16 each) and fill in the Two Courts record, then pin it on the board.",
+            "Rowan's note needs the lens too: 'Keep the pieces. They are not where you think. R.A.' Nobody knows what the wooden pieces are yet. They go in the journals or an evidence bag on the board.",
+            "Bedtime story (optional): The Ivory Wand, page 77.",
+        ],
+        answers=[f"Blue: KEY on ♥, then ■ ◆ ★ = 526. (KEY on ♥ gives: {wheel_table(8)}.)",
+                 f"Orange: KEY on ▲, then ★ ◆ ● = 391. (KEY on ▲ gives: {wheel_table(1)}.)",
+                 "Rowan's note: 'Keep the pieces. They are not where you think. R.A.'"],
+    ),
 }
 
 
@@ -1370,7 +1537,7 @@ def parcel_contents():
                     f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
     print(pdf.relative_to(ROOT))
 
-DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12}
+DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14}
 
 
 def build(day):
