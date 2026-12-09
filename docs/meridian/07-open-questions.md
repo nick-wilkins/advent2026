@@ -89,3 +89,11 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Day 14 is two-step, in line with the 3 Dec note on single-step puzzles: the red lens reveals Order symbols and the cipher wheel decodes them. Blue's KEY (♥) is hidden on a second red card; Orange's KEY (▲) is given on his postcard. Codes unchanged (526, 391). Only solid symbols are used because thin ones (☾, ☀, ⚓) read badly through the lens. The Day 14 call ("your numbers are hidden in red again") still fits.
 - The Court Figures letter became one shared record card, "The Chamber of Two Courts", for the Incident Board, since the call already tells the story. It asks them to count their court (sixteen each).
 - Orange's Day 14 Atlas note is a second Indonesia note; Blue gets the possible China note or the Indonesia 10000.
+
+## Decided 9 Dec: mumbled recap on every Professor call
+
+- Nick: each call should start with the Professor mumbling a small recap to himself, with more weight on the last couple of days. Added to all 14 Professor calls from Day 10 to the Day 24 briefing and re-rendered; calls are 8 to 18 seconds longer (60 to 93 s).
+- Day 18 (Rowan) and the shared Day 24 "Keepers" call have none: Rowan is brief and doesn't mumble.
+- The spine changes with the story: "Stone gone, R.A. one day ahead" (Days 10 to 12), "it was Rowan" (13 to 17), "not stolen, kept safe, two new Keepers" (19 on). Day 24's recap sweeps the whole case.
+- Day 12's recap is quieter and ends "And now Jaipur. Of course it's Jaipur", so he half-admits it before the reveal.
+- The Day 19 recap assumes the boys told him what Rowan's letter said (Day 17 Outbox). The Day 22 and 23 recaps have him know the map is a house, learned from Rowan on the phone.

@@ -6,7 +6,8 @@ Technology brings the Professor and the world to life with minimal screen time. 
 
 - Prerecorded only (no live conversational AI), for full control of continuity and content.
 - ElevenLabs: one consistent original voice for the Professor; a second for Rowan (see `04-characters.md`).
-- A call every day (Nick, 8 Dec). Each travel call names where the Professor is and links it to that night's story. Calls of 20 to 90 seconds.
+- A call every day (Nick, 8 Dec). Each travel call names where the Professor is and links it to that night's story. Calls of 20 to 90 seconds, plus the recap.
+- Every Professor call from Day 10 opens with a short mumbled recap of the case, weighted to the last two days (rule in `04-characters.md`).
 - Forms: incoming calls, voicemails, expedition updates, interrupted messages, congratulations, gentle warnings, final briefing.
 - Atmosphere: phone distortion, radio interference, rain, jungle, laboratory, distant trains, rustling maps, a disconnect click.
 - Some transmissions at dinner time rather than breakfast.

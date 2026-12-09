@@ -69,6 +69,8 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 24 | Final briefing | Professor | Start of the finale |
 | 24 | The Keepers | Both | After the Stone is lifted |
 
+From Day 10 every Professor call opens with a mumbled recap of the case (see `04-characters.md`); when a day's story changes, update the recap in the next two days' calls too.
+
 Scripts: `docs/meridian/calls/<call-key>.txt`. Render: `docs/meridian/calls/render.sh <call-key>`.
 
 ---
