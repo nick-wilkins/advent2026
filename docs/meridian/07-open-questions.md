@@ -97,3 +97,7 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - The spine changes with the story: "Stone gone, R.A. one day ahead" (Days 10 to 12), "it was Rowan" (13 to 17), "not stolen, kept safe, two new Keepers" (19 on). Day 24's recap sweeps the whole case.
 - Day 12's recap is quieter and ends "And now Jaipur. Of course it's Jaipur", so he half-admits it before the reveal.
 - The Day 19 recap assumes the boys told him what Rowan's letter said (Day 17 Outbox). The Day 22 and 23 recaps have him know the map is a house, learned from Rowan on the phone.
+
+## Decided 10 Dec: Day 12 box and Outbox
+- The Day 12 Outbox question "What would you say to Rowan?" gave the boys no reason to answer, and the slips would have spoiled the reveal sitting in the basket. Now the slips live in a padlocked box. The Professor reads out the codes in the call (Blue 365, Orange 947, unused elsewhere), so Day 12 is a padlock day.
+- New question: he is stuck on a first sentence to Rowan (tick box: sorry first or hello first). The Day 13 call and postcard say he has read their advice; Nick quotes each boy's answer in a P.S. on the Day 13 postcards. Later calls can reuse their sentences (Day 19 bench scene, Day 24 call).

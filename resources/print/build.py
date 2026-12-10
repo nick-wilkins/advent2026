@@ -897,7 +897,7 @@ def day12():
     envelope = (f'<div class="card cut" style="width:120mm;height:60mm;border-color:{RED_INK};color:{RED_INK}"><div class="inner" style="align-items:center;justify-content:center;text-align:center">'
                 f'<div class="serif" style="font-size:18pt;font-weight:700;letter-spacing:.08em">FOR BOTH AGENTS</div>'
                 f'<div class="hand" style="font-size:22pt;line-height:1.1">Open together.<br>R.A.</div></div></div>')
-    outbox = lambda colour: simple_card(colour, "The Outbox", f'<div style="font-size:{10 if colour == "blue" else 13}pt">Question from the Professor:<br><b>What would you say to Rowan?</b></div><div style="height:30mm;border:0.3mm dashed {NAVY};margin-top:2mm"></div><div style="font-size:8pt">Return to the basket tonight.</div>', width=92)
+    outbox = lambda colour: simple_card(colour, "The Outbox", f'<div style="font-size:{10 if colour == "blue" else 13}pt">Question from the Professor:<br><b>I want to say sorry to Rowan, but I am stuck. What should my first sentence be?</b></div><div style="height:26mm;border:0.3mm dashed {NAVY};margin-top:2mm"></div><div style="font-size:9pt">Or tick one: &#9744; Say sorry first &nbsp; &#9744; Say hello first</div><div style="font-size:8pt">Return to the basket tonight.</div>', width=92)
     return [
         parent(12, total),
         sheet(12, 2, total, "photo paper or cream card", postcard_fronts("jaipur"), "Postcard fronts"),
@@ -923,12 +923,12 @@ def wheel_table(key):
 
 def day13():
     total = 4
-    blue_msg = ("Agents,<br>Cambodia. Angkor Wat, deep in the jungle. I read what you would say to Rowan. Twice.<br>"
+    blue_msg = ("Agents,<br>Cambodia. Angkor Wat, deep in the jungle. I read your advice for Rowan. Twice. It is on my hand so I do not forget.<br>"
                 "Today's parcel is a puzzle egg, and there is only one of it. So: one of you holds, one of you steers. "
                 "Swap every two minutes. Get the grey rod all the way out, and read what is on its tip.<br>"
-                "Only then may you open the envelope.")
-    orange_msg = ("Agent Orange,<br>I am in the jungle!<br>Thank you for your note about Rowan.<br>"
-                  "The egg is a puzzle.<br>One holds. One steers. Then swap!<br>Get the grey rod OUT.")
+                "Only then may you open the envelope.<div class=\"ps\">P.S. <span class=\"line\"></span></div>")
+    orange_msg = ("Agent Orange,<br>I am in the jungle!<br>Thank you for your advice about Rowan.<br>"
+                  "The egg is a puzzle.<br>One holds. One steers. Then swap!<br>Get the grey rod OUT.<div class=\"ps\">P.S. <span class=\"line\"></span></div>")
     egg_note = simple_card("plain", "Returned property", (
         '<div style="font-size:10pt;line-height:1.4">One puzzle egg, with skulls. <b>Mine.</b><br>'
         'Rowan won it from me in 1981, in a bet about a crocodile. She never gave it back.<br>'
@@ -1376,7 +1376,8 @@ PARENTS = {
     ),
     12: dict(
         title="Saturday 12 December: Jaipur, 1984",
-        outbox="yes, Fig. 8 and Fig. 9 come back tonight ('What would you say to Rowan?')",
+        codes=[("Blue lock", "365"), ("Orange lock", "947")],
+        outbox="yes, Fig. 8 and Fig. 9 come back tonight ('What should the Professor's first sentence to Rowan be?')",
         figures=[
             ("Jaipur postcard picture", "Glue onto the back of Fig. 3"),
             ("Jaipur postcard picture", "Glue onto the back of Fig. 4"),
@@ -1385,25 +1386,28 @@ PARENTS = {
             ("Atlas label, Blue: India", "On an airmail envelope with the India note"),
             ("Atlas label, Orange: Nepal (Everest 50)", "On an airmail envelope with the Nepal note"),
             ("'For both agents. Open together.' label", "On a sealed airmail envelope holding the MIDDLE Jaipur piece (label already on its back)"),
-            ("Outbox slip, Agent Blue", "Basket"),
-            ("Outbox slip, Agent Orange", "Basket"),
+            ("Outbox slip, Agent Blue", "In the box"),
+            ("Outbox slip, Agent Orange", "In the box"),
         ],
         needs=["India and Nepal notes, three airmail envelopes", "The MIDDLE Jaipur piece (Fig. 10 from Day 5 glued on its back)"],
         tonight=[
             "<b>The sealed envelope.</b> Put the MIDDLE piece of the Jaipur photo (with the 'T. & R.A.' label already glued on its back) in an airmail envelope, seal it, and stick the 'For both agents. Open together.' label (Fig. 7) on the front.",
             "<b>The postcards and Atlas envelopes.</b> Jaipur pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the India note; Orange's (Fig. 6) with the Nepal Everest note.",
-            "<b>The basket:</b> postcards, Atlas envelopes, the sealed envelope, both Outbox slips (Blue Fig. 8, Orange Fig. 9) and pens. Arm the iPad.",
+            "<b>The box.</b> Both Outbox slips (Blue Fig. 8, Orange Fig. 9) go inside. They name Rowan, so they stay hidden until the call. Lock it with both padlocks: 365 (Blue) and 947 (Orange).",
+            "<b>The basket:</b> postcards, Atlas envelopes, the sealed envelope, the box (locked, see below) and pens. Arm the iPad.",
         ],
         morning=[
             "They open the sealed envelope together and complete the photograph with their two earlier pieces.",
             "On the back: the label and a smudged fingerprint that matches the lifted print on the board.",
-            "Press Ring on Day 12 'Jaipur, 1984': the Professor admits who R.A. is. The photo goes in the centre of the board, and the Outbox slips back in the basket.",
+            "Press Ring on Day 12 'Jaipur, 1984': the Professor admits who R.A. is. The photo goes in the centre of the board.",
+            "In the call the Professor reads out the two codes (Blue 365, Orange 947) and each boy opens his own lock. The Outbox slips are inside. They answer them and put them in the basket tonight.",
             "Weekend Engine building. Bedtime story: The Snake Charmer, page 51.",
         ],
-        answers=["No padlock today."],
+        answers=["Blue: 365 (said in the call).", "Orange: 947 (said in the call)."],
     ),
     13: dict(
         title="Sunday 13 December: The puzzle egg",
+        ps="yes, on the postcards (Fig. 3 and Fig. 4): quote what each boy wrote on his Day 12 slip as the Professor's first sentence to Rowan, e.g. 'P.S. Dylan, I will start with \"Sorry about the biscuit\".' If a slip is blank, 'P.S. I am still thinking about your advice.'",
         figures=[
             ("Cambodia postcard picture", "Glue onto the back of Fig. 3"),
             ("Cambodia postcard picture", "Glue onto the back of Fig. 4"),

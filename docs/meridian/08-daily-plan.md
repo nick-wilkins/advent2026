@@ -39,6 +39,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 9 | 804 | 172 | UV on the envelope label |
 | 10 | 643 | 433 | Mirror questions answered from the board and journals |
 | 11 | 179 | 402 | Float test (egg in salt water) |
+| 12 | 365 | 947 | The Professor reads them out in the call |
 | 14 | 526 | 391 | Red lens reveals Order symbols, then cipher wheel (Blue's KEY is hidden in red too) |
 | 15 | 815 | 264 | Iodine invisible writing |
 | 16 | 437 | 780 | pH colour key |
@@ -166,11 +167,12 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Box:** Court Figures (two each) and biscuit card No. 3.
 - **Setup (5 min):** four glasses (two with several spoonfuls of salt stirred in), eggs.
 
-### Day 12, Sat 12 Dec: Jaipur, 1984 (revelation 2, weekend)
+### Day 12, Sat 12 Dec: Jaipur, 1984 (revelation 2, weekend, padlock)
 - **Basket:** postcard from Jaipur; Atlas envelopes (India, Blue; Nepal Everest 50, Orange). A sealed envelope marked "For both agents. Open together."
 - **Challenge:** the envelope holds **the middle piece**: two young explorers' faces, and on the back "T. & R.A., Jaipur, 1984". With both outer pieces it is complete. The fingerprint on its back matches the lifted print from Day 5.
-- **Call:** "Jaipur, 1984" once the photo is complete. The Professor admits who she is.
-- **Pin it in the centre of the Incident Board.** Outbox: "What would you say to Rowan?"
+- **Call:** "Jaipur, 1984" once the photo is complete. The Professor admits who she is, then reads out the box codes: "Blue: three, six, five. Orange: nine, four, seven."
+- **Box (padlock, 365 / 947):** the two Outbox slips only. They name Rowan, so they stay hidden until the call.
+- **Pin it in the centre of the Incident Board.** Outbox: "The Professor wants to say sorry to Rowan but is stuck. What should his first sentence be?" (tick box: sorry first or hello first)
 - **Weekend build:** Engine batches so far, both towers.
 - **Story:** *The Snake Charmer* (p51).
 
@@ -181,7 +183,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Basket:** postcard from Cambodia; Atlas envelopes (Thailand 20 baht, Blue; Indonesia 2000, Orange). The skull egg (A10) in a box: "Rowan won this from me in 1981. She never gave it back. R.A. has now returned it, which is somehow worse."
 - **Challenge:** shared turns (one holds, one steers; swap every 2 minutes; a printed rules card). The rod's tip label: "Still mine. R. 1981". Hints for Nick are on the parent card.
 - **Engine batch 3** and building time: its location note is in a sealed envelope, "Do not open until the grey rod is all the way out".
-- **Postcard:** the Professor has read their Day 12 Outbox slips ("What would you say to Rowan?").
+- **Postcard:** the Professor has read their Day 12 Outbox slips (his first sentence to Rowan). Nick quotes each boy's answer in a P.S. on the postcard.
 - **Story:** *A Bag Full of Stories* (p123).
 
 ### Day 14, Mon 14 Dec: China (padlock)
