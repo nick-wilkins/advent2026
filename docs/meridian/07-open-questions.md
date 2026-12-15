@@ -101,3 +101,9 @@ Nick has delegated story judgement: agents decide and record here rather than as
 ## Decided 10 Dec: Day 12 box and Outbox
 - The Day 12 Outbox question "What would you say to Rowan?" gave the boys no reason to answer, and the slips would have spoiled the reveal sitting in the basket. Now the slips live in a padlocked box. The Professor reads out the codes in the call (Blue 365, Orange 947, unused elsewhere), so Day 12 is a padlock day.
 - New question: he is stuck on a first sentence to Rowan (tick box: sorry first or hello first). The Day 13 call and postcard say he has read their advice; Nick quotes each boy's answer in a P.S. on the Day 13 postcards. Later calls can reuse their sentences (Day 19 bench scene, Day 24 call).
+
+## Decided 15 Dec: Day 15 print pack
+- Two-step, in line with the 3 Dec note: the iodine reveals three digits under pictures (toad, cactus, sun) in the wrong order, and each postcard gives the order (clues for Blue, pictures for Orange). Codes unchanged (815, 264); the recorded call still fits.
+- Nick keeps the iodine instead of it going in the basket, and Atlas envelopes are moved away before dabbing because iodine marks banknotes.
+- Some card contains starch and would darken all over, so the parent card asks for a test first, with kitchen paper or coffee filter as the fallback.
+- Engine batch 4 uses a location note in the box. Mexico and Guatemala labels are dated 1983.

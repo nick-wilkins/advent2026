@@ -41,7 +41,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 11 | 179 | 402 | Float test (egg in salt water) |
 | 12 | 365 | 947 | The Professor reads them out in the call |
 | 14 | 526 | 391 | Red lens reveals Order symbols, then cipher wheel (Blue's KEY is hidden in red too) |
-| 15 | 815 | 264 | Iodine invisible writing |
+| 15 | 815 | 264 | Iodine invisible writing, then put the digits in order |
 | 16 | 437 | 780 | pH colour key |
 | 18 | 962 | 153 | Rowan's broadcast |
 | 19 | 248 | 619 | Chamber floor |
@@ -196,11 +196,11 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ### Day 15, Tue 15 Dec: Mexico (padlock)
 - **Call:** "Across the Pacific" in the morning: Mexico, the Singing Toad, grown-ups do the iodine.
-- **Basket:** postcard; Atlas envelopes (Mexico 20 pesos, Blue; Guatemala 10 quetzales, Orange). Two blank-looking cards and the kit's iodine.
-- **Challenge:** on a tray, dab iodine on their card: digits written in starch water appear blue-black. Adult handles the iodine.
-- **Box:** jigsaw pieces (two each) and **Engine batch 4**.
+- **Basket:** postcard; Atlas envelopes (Mexico 20 pesos, Blue; Guatemala 10 quetzales, Orange). Two blank-looking cards. Nick keeps the iodine.
+- **Challenge (two-step):** on a tray, an adult dabs iodine on each card: digits written in starch water appear blue-black, each under a picture (toad, cactus, sun) and in the wrong order. Blue works out the order from three clues on his postcard; Orange's postcard shows it in pictures.
+- **Box:** jigsaw pieces (two each) and a location note to **Engine batch 4**.
 - **Story:** *The Singing Toad* (p45).
-- **Setup (2 min).** Starch cards are written today, in advance.
+- **Setup (5 min).** Test the starch ink on a scrap of the same card first, write the digits and let them dry.
 
 ### Day 16, Wed 16 Dec: South America (padlock)
 - **Call:** "Bright feathers" in the morning: the mountains of Chile, the birds, one strip per flask.

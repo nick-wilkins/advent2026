@@ -1004,6 +1004,42 @@ def day14():
     ]
 
 
+def ink_card(colour, pictures):
+    boxes = "".join(
+        f'<div style="display:flex;flex-direction:column;align-items:center;gap:1.5mm"><div style="font-size:22pt;line-height:1.35">{picture}</div>'
+        f'<div style="width:32mm;height:34mm;border:0.3mm dashed {NAVY}"></div></div>' for picture in pictures)
+    return (f'<div class="card cut {colour}" style="width:124mm;color:{NAVY}"><div class="inner" style="align-items:center;gap:2mm">'
+            f'<div class="banner {colour}" style="font-size:10pt;width:100%">Agent {colour.title()} · secret ink</div>'
+            f'<div style="display:flex;gap:5mm;justify-content:center">{boxes}</div>'
+            f'<div style="font-size:8pt;text-align:center">Not blank. A grown-up dabs the iodine. Agents watch.</div></div></div>')
+
+
+def day15():
+    total = 5
+    blue_msg = ("Agents,<br>Mexico! A toad has been singing outside my window since midnight. He knows one song.<br>"
+                "Your card is not blank. Ask a grown-up to dab it with iodine and three numbers will appear. "
+                "But Rowan has <b>muddled the order</b>. Work it out:<br>"
+                "The cactus is not first.<br>The toad sings before the cactus wakes.<br>The sun comes last of all.")
+    big = "font-size:22pt;vertical-align:middle"
+    orange_msg = ("Agent Orange,<br>I am in Mexico!<br>A toad sings ALL NIGHT.<br>Ask a grown-up to dab your card.<br>"
+                  "3 numbers will appear!<br>Put them in this order:<br>"
+                  f"<span style='{big}'>🐸</span> then <span style='{big}'>☀️</span> then <span style='{big}'>🌵</span>")
+    return [
+        parent(15, total),
+        sheet(15, 2, total, "photo paper or cream card", postcard_fronts("mexico"), "Postcard fronts"),
+        sheet(15, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 13), "Postcard backs"),
+        sheet(15, 4, total, "cream card",
+              atlas_label("blue", 8, "Mexico", "20 pesos", "The Singing Toad, page 45", "1983")
+              + atlas_label("orange", 8, "Guatemala", "10 quetzales", "The Singing Toad, page 45", "1983")
+              + ink_card("blue", ["🌵", "☀️", "🐸"]) + ink_card("orange", ["☀️", "🌵", "🐸"]),
+              "Atlas labels · secret ink cards"),
+        sheet(15, 5, total, "cream card",
+              evidence_label("blue", "2 wooden pieces, purpose unknown", "Rowan's map") + evidence_label("orange", "2 wooden pieces, purpose unknown", "Rowan's map")
+              + location_note("More of the Engine has come home.<br>It is waiting:"),
+              "Evidence labels · location note"),
+    ]
+
+
 def day01():
     total = 5
     img = lambda src, w: f'<img class="cut" src="art/{src}" style="width:{w}">'
@@ -1480,6 +1516,40 @@ PARENTS = {
                  f"Orange: KEY on ▲, then ★ ◆ ● = 391. (KEY on ▲ gives: {wheel_table(1)}.)",
                  "Rowan's note: 'Keep the pieces. They are not where you think. R.A.'"],
     ),
+    15: dict(
+        title="Tuesday 15 December: Mexico",
+        codes=[("Blue lock", "815"), ("Orange lock", "264")],
+        figures=[
+            ("Mexico postcard picture", "Glue onto the back of Fig. 3"),
+            ("Mexico postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: Mexico 20 pesos", "On an airmail envelope with the 20 pesos note"),
+            ("Atlas label, Orange: Guatemala 10 quetzales", "On an airmail envelope with the 10 quetzales note"),
+            ("Secret ink card, Agent Blue", "Write the starch digits, let it dry, then basket"),
+            ("Secret ink card, Agent Orange", "Write the starch digits, let it dry, then basket"),
+            ("Evidence label, Blue: 2 wooden pieces", "On a bag with two more pieces of Blue's jigsaw, in the box"),
+            ("Evidence label, Orange: 2 wooden pieces", "On a bag with two more pieces of Orange's jigsaw, in the box"),
+            ("Location note", "Write where Engine batch 4 is hidden. Inside the locked box"),
+        ],
+        needs=["Mexico 20 pesos and Guatemala 10 quetzales, two airmail envelopes",
+               "Cornflour, warm water, two cotton buds, the kit's iodine, a tray and kitchen paper. <b>Keep the iodine yourself, not in the basket</b>",
+               "Two more pieces from each jigsaw, two evidence bags", "Engine batch 4"],
+        tonight=[
+            "<b>Test the ink first.</b> Stir half a teaspoon of cornflour into 2 tablespoons of warm water. Write on a scrap of the same card, let it dry, then dab on iodine. The writing should go blue-black. If the whole scrap goes dark, the card has starch in it: write the digits on three squares of kitchen paper or coffee filter instead, test that too, and lay them on the boxes.",
+            "<b>The secret digits.</b> With a cotton bud, write one large digit in each box. Blue (Fig. 7): cactus <b>1</b>, sun <b>5</b>, toad <b>8</b>. Orange (Fig. 8): sun <b>6</b>, cactus <b>4</b>, toad <b>2</b>. Let them dry flat.",
+            "<b>The box.</b> Two jigsaw pieces each in two bags (labels Fig. 9, Fig. 10). Hide Engine batch 4, write the place on the location note (Fig. 11) and put it in too. Lock: 815 blue, 264 orange.",
+            "<b>The postcards and Atlas envelopes.</b> Mexico pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the 20 pesos; Orange's (Fig. 6) with the 10 quetzales.",
+            "<b>The basket:</b> postcards, Atlas envelopes, both secret ink cards and the box. Arm the iPad.",
+        ],
+        morning=[
+            "Press Ring on Day 15 'Across the Pacific' when they find the basket.",
+            "Put the Atlas envelopes well out of the way: iodine marks banknotes. Cards on the tray. <b>You dab the iodine</b>, lightly, one card each. It stains skin, clothes and worktops.",
+            "Three digits appear on each card, in the wrong order. Blue works out the order from the three clues on his postcard. Orange follows the pictures on his.",
+            "In the box: two more wooden pieces each, and the location note that sends them to Engine batch 4. Bedtime story (optional): The Singing Toad, page 45.",
+        ],
+        answers=["Blue: toad 8, cactus 1, sun 5 = 815. Orange: toad 2, sun 6, cactus 4 = 264."],
+    ),
 }
 
 
@@ -1541,7 +1611,7 @@ def parcel_contents():
                     f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
     print(pdf.relative_to(ROOT))
 
-DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14}
+DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15}
 
 
 def build(day):
