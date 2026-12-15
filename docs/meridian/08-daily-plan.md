@@ -206,7 +206,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Call:** "Bright feathers" in the morning: the mountains of Chile, the birds, one strip per flask.
 - **Basket:** postcard; Atlas envelopes (Chile 1000, Blue; Colombia 2000 or Costa Rica 1000, Orange). Three "expedition flasks" each (lemon juice, milk, soapy water in labelled cups) and a colour key card each.
 - **Challenge (two-step):** one pH strip per flask; match each strip's colour on the feather key, then Blue solves the sum beside it and Orange counts the bird's tail feathers. Flasks: Blue soap, lemon, milk; Orange milk, soap, lemon.
-- **Box:** one jigsaw piece each (10 of 12 now out) and biscuit card No. 4.
+- **Box:** one jigsaw piece each (the boys then hold 8 of 12; Nick took 2 back on 15 Dec) and biscuit card No. 4.
 - **Story:** *How Birds got Bright Feathers* (p28).
 - **Setup (5 min).** Use a bar of soap, not washing-up liquid, and test the colours first. Backup if strips run out: the digits are under scratch-off on the key card.
 
@@ -229,7 +229,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Call:** "Not where you think" in the morning: Rome, the chamber floor, he still hasn't dared ring Rowan.
 - **Basket:** postcard from Italy; the shared €10 for the Atlas. The printed **chamber floor** (8x8) and a placement card each.
 - **Challenge:** place your figures on the squares your card shows (Blue by coordinates, Orange by matching pictures). Lift them: the digits are printed under where they stand. "The treasure is never where you think."
-- **Box:** biscuit card No. 5 (Italy) and Rowan's red-noise note: "Two pieces left. I am keeping them until you are ready. R.A." No jigsaw pieces. Build both Engine towers to completion.
+- **Box:** one jigsaw piece each (the two Nick took back; 10 of 12 now out), biscuit card No. 5 (Italy) and Rowan's red-noise note: "I borrowed two pieces back. Here they are. Two more to come. R.A." Build both Engine towers to completion.
 - **Story:** *Buried Treasure* (p62).
 
 ### Day 20, Sun 20 Dec: The Engine runs (padlock)

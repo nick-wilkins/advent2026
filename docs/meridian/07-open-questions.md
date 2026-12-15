@@ -115,7 +115,7 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Orange's note is the Colombia 2000; both labels are dated 1985.
 
 ## Decided 15 Dec: one shared jigsaw
-- Nick made one 12-piece jigsaw for both boys, not one each. Days 14 and 15 gave out 8 pieces (two each a day). Nick's call: Day 16 gives one each, leaving 2.
-- The last two are held until Day 21 (one each), because the Day 21 call says "one last wooden piece" each and that is the house reveal. Days 18 to 20 have no pieces. No calls need re-recording.
-- The two held back should be the pieces that most give the house away, since 10 of 12 can be assembled from Day 16.
-- Day 19's box would have been empty, so it gets biscuit card No. 5 and a red-noise note from Rowan explaining that she is keeping the last two pieces.
+- Nick made one 12-piece jigsaw for both boys, not one each. Days 14 and 15 gave out 8 pieces (two each a day). Nick's call: Day 16 gives one each. He also quietly took 2 back on 15 Dec, so 4 are left after Day 16.
+- The last two are held until Day 21 (one each), because the Day 21 call says "one last wooden piece" each and that is the house reveal. Day 19 returns the two he took back (one each). Days 18 and 20 have no pieces. No calls need re-recording.
+- The two held back should be the pieces that most give the house away, since 10 of 12 can be assembled from Day 19.
+- Day 19's box also gets biscuit card No. 5 and a red-noise note from Rowan owning up to borrowing two pieces back, which covers it if the boys notice they are missing.
