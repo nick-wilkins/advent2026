@@ -42,7 +42,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 12 | 365 | 947 | The Professor reads them out in the call |
 | 14 | 526 | 391 | Red lens reveals Order symbols, then cipher wheel (Blue's KEY is hidden in red too) |
 | 15 | 815 | 264 | Iodine invisible writing, then put the digits in order |
-| 16 | 437 | 780 | pH colour key |
+| 16 | 437 | 780 | pH strips, then a feather key (sums for Blue, counting for Orange) |
 | 18 | 962 | 153 | Rowan's broadcast |
 | 19 | 248 | 619 | Chamber floor |
 | 20 | 571 | 386 | The Engine (scratch-off backup on blueprints) |
@@ -205,10 +205,10 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ### Day 16, Wed 16 Dec: South America (padlock)
 - **Call:** "Bright feathers" in the morning: the mountains of Chile, the birds, one strip per flask.
 - **Basket:** postcard; Atlas envelopes (Chile 1000, Blue; Colombia 2000 or Costa Rica 1000, Orange). Three "expedition flasks" each (lemon juice, milk, soapy water in labelled cups) and a colour key card each.
-- **Challenge:** one pH strip per flask; match each strip's colour to the key to get a digit.
+- **Challenge (two-step):** one pH strip per flask; match each strip's colour on the feather key, then Blue solves the sum beside it and Orange counts the bird's tail feathers. Flasks: Blue soap, lemon, milk; Orange milk, soap, lemon.
 - **Box:** jigsaw pieces and biscuit card No. 4.
 - **Story:** *How Birds got Bright Feathers* (p28).
-- **Setup (5 min).** Backup if strips run out: the digits are under scratch-off on the key card.
+- **Setup (5 min).** Use a bar of soap, not washing-up liquid, and test the colours first. Backup if strips run out: the digits are under scratch-off on the key card.
 
 ### Day 17, Thu 17 Dec: The parcel opens (revelation 3)
 - **Call:** "Tonight. Together." after they read the zip bag: on a plane north to Canada; one string each, break the seal together; he doesn't know what's inside.

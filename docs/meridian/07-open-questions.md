@@ -107,3 +107,9 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Nick keeps the iodine instead of it going in the basket, and Atlas envelopes are moved away before dabbing because iodine marks banknotes.
 - Some card contains starch and would darken all over, so the parent card asks for a test first, with kitchen paper or coffee filter as the fallback.
 - Engine batch 4 uses a location note in the box. Mexico and Guatemala labels are dated 1983.
+
+## Decided 15 Dec: Day 16 print pack
+- Two-step: strip colour, then the feather key (Blue sums, Orange counts tail feathers; the red bird has none, for his 0). Codes unchanged (437, 780); the recorded call still fits.
+- The key uses three broad colour bands because the kit's strips are untested. The soapy flask uses bar soap (bicarbonate of soda as fallback), since washing-up liquid is often near neutral. The scratch-off backup stays.
+- Biscuit card No. 4: Chile, alfajor, 9/10, "Two biscuits, stuck together. Better than one."
+- Orange's note is the Colombia 2000; both labels are dated 1985.

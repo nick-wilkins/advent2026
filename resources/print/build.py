@@ -1040,6 +1040,67 @@ def day15():
     ]
 
 
+def feathers(count, fill):
+    plumes = "".join(
+        f'<ellipse cx="20" cy="9" rx="2.1" ry="7.5" fill="{fill}" stroke="{NAVY}" stroke-width="0.3" transform="rotate({(i - (count - 1) / 2) * 17:.1f} 20 25)"/>'
+        for i in range(count))
+    return (f'<svg viewBox="-3 0 46 30" width="46mm" height="30mm" xmlns="http://www.w3.org/2000/svg">{plumes}'
+            f'<ellipse cx="20" cy="25" rx="5" ry="4" fill="{fill}" stroke="{NAVY}" stroke-width="0.4"/>'
+            f'<circle cx="18.5" cy="24" r="0.7" fill="{NAVY}"/><circle cx="21.5" cy="24" r="0.7" fill="{NAVY}"/>'
+            f'<polygon points="19.2,25.3 20.8,25.3 20,27" fill="{NAVY}"/></svg>')
+
+
+def feather_key(colour, clues, code):
+    bands = [("Red or orange", "#d8322b", "#ee8a2c"), ("Yellow or pale green", "#f2cf3a", "#b9cf5a"), ("Dark green, blue or purple", "#2c7a4b", "#34508f")]
+    rows = "".join(
+        f'<div style="display:flex;align-items:center;gap:4mm;height:31mm;border-bottom:0.3mm dotted {NAVY}">'
+        f'<div style="width:20mm;height:20mm;border:0.3mm solid {NAVY};background:linear-gradient(90deg,{a} 50%,{b} 50%)"></div>'
+        f'<div style="width:32mm;font-size:10pt;line-height:1.3">{name}</div>'
+        f'<div style="flex:1;text-align:center;font-size:15pt">{clue}</div></div>'
+        for (name, a, b), clue in zip(bands, clues))
+    task = "Solve the sum beside your colour." if colour == "blue" else "Count the tail feathers!"
+    return (f'<div class="card cut {colour}" style="width:135mm;color:{NAVY}"><div class="inner" style="gap:1.5mm">'
+            f'<div class="banner {colour}" style="font-size:10pt">Agent {colour.title()} · the feather key</div>'
+            f'<div style="font-size:9.5pt;text-align:center">Dip one strip in each flask. Find its colour. <b>{task}</b></div>{rows}'
+            f'<div style="font-size:10pt;display:flex;justify-content:space-around;margin-top:2mm"><span>Flask 1: ____</span><span>Flask 2: ____</span><span>Flask 3: ____</span></div>'
+            f'<div style="display:flex;align-items:center;gap:3mm;justify-content:center;margin-top:1mm"><div style="font-size:7.5pt;width:40mm">Scratch only if the strips let you down:</div>'
+            f'<div style="width:46mm;height:13mm;border:0.3mm dashed #999;display:flex;align-items:center;justify-content:center;font:700 16pt system-ui;letter-spacing:.3em">{code}</div></div></div></div>')
+
+
+def flask_labels(colour):
+    c = BLUE if colour == "blue" else ORANGE
+    labels = "".join(
+        f'<div style="width:40mm;height:30mm;border:0.5mm solid {c};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm">'
+        f'<div class="serif" style="font-size:9pt;font-weight:700;letter-spacing:.08em">EXPEDITION FLASK</div>'
+        f'<div class="serif" style="font-size:26pt;font-weight:700;line-height:1;font-variant-numeric:lining-nums">{n}</div><div style="font-size:7.5pt">Agent {colour.title()} · do not taste</div></div>' for n in (1, 2, 3))
+    return f'<div class="cut" style="width:128mm;display:flex;gap:4mm">{labels}</div>'
+
+
+def day16():
+    total = 5
+    blue_msg = ("Agents,<br>Chile! High in the mountains, with more birds than I can count. A green one has stolen my pencil, so this is written with his.<br>"
+                "Three expedition flasks each. I forgot to write down what is in them. The strips will tell you: <b>one strip, one flask</b>.<br>"
+                "Find each colour on your feather key and solve the sum beside it. Flask 1 first, then 2, then 3.")
+    orange_msg = ("Agent Orange,<br>I am up a mountain!<br>A bird stole my pencil!<br>Dip 1 strip in each flask.<br>"
+                  "Find the colour on your key.<br>Count the tail feathers.<br>That is your number!")
+    return [
+        parent(16, total),
+        sheet(16, 2, total, "photo paper or cream card", postcard_fronts("south-america"), "Postcard fronts"),
+        sheet(16, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 14), "Postcard backs"),
+        sheet(16, 4, total, "cream card",
+              atlas_label("blue", 9, "Chile", "1000 pesos", "How Birds got Bright Feathers, page 28", "1985")
+              + atlas_label("orange", 9, "Colombia", "2000 pesos", "How Birds got Bright Feathers, page 28", "1985")
+              + flask_labels("blue") + flask_labels("orange"),
+              "Atlas labels · flask labels"),
+        sheet(16, 5, total, "cream card",
+              feather_key("blue", ["3 × 3, take away 6", "2 × 2, add 3", "5 × 2, take away 6"], "437")
+              + feather_key("orange", [feathers(0, "#d8322b"), feathers(7, "#f2cf3a"), feathers(8, "#2c7a4b")], "780")
+              + evidence_label("blue", "2 wooden pieces, purpose unknown", "Rowan's map") + evidence_label("orange", "2 wooden pieces, purpose unknown", "Rowan's map")
+              + biscuit_card(4, "Chile", "Alfajor", "9 out of 10", "Two biscuits, stuck together. Better than one."),
+              "Feather keys · evidence labels · biscuit card"),
+    ]
+
+
 def day01():
     total = 5
     img = lambda src, w: f'<img class="cut" src="art/{src}" style="width:{w}">'
@@ -1550,6 +1611,42 @@ PARENTS = {
         ],
         answers=["Blue: toad 8, cactus 1, sun 5 = 815. Orange: toad 2, sun 6, cactus 4 = 264."],
     ),
+    16: dict(
+        title="Wednesday 16 December: South America",
+        codes=[("Blue lock", "437"), ("Orange lock", "780")],
+        figures=[
+            ("South America postcard picture", "Glue onto the back of Fig. 3"),
+            ("South America postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: Chile 1000", "On an airmail envelope with the Chile note"),
+            ("Atlas label, Orange: Colombia 2000", "On an airmail envelope with the Colombia note"),
+            ("Flask labels 1 to 3, Agent Blue", "Cut into three, one on each of Blue's cups"),
+            ("Flask labels 1 to 3, Agent Orange", "Cut into three, one on each of Orange's cups"),
+            ("Feather key, Agent Blue", "Scratch-off sticker over the dashed box, then basket"),
+            ("Feather key, Agent Orange", "Scratch-off sticker over the dashed box, then basket"),
+            ("Evidence labels, 2 wooden pieces (Blue)", "On a bag with two more of Blue's pieces, in the box"),
+            ("Evidence labels, 2 wooden pieces (Orange)", "On a bag with two more of Orange's pieces, in the box"),
+            ("Biscuit Rankings No. 4", "In the box"),
+        ],
+        needs=["Chile 1000 and Colombia 2000 (if that note isn't Colombian, use Costa Rica 1000 and correct Fig. 6 by hand), two airmail envelopes, two evidence bags, two scratch-off stickers, two more pieces from each jigsaw",
+               "Six small cups, lemon juice, milk and a <b>bar of soap</b> (washing-up liquid is often too neutral to change the strip)",
+               "The kit's pH strips: six, one per cup. If you are short, cut them in half lengthways"],
+        tonight=[
+            "<b>Test the colours</b> with slivers cut from one strip: lemon should go red or orange, milk yellow or pale green, soapy water dark green or blue. If the soap looks like the milk, use a spoonful of bicarbonate of soda in water and test that. If they still look alike, plan on the scratch-off.",
+            "<b>The cups.</b> Stick on the labels (Blue Fig. 7, Orange Fig. 8). Swirl the soap in a little warm water until cloudy. Fill them in the morning.",
+            "<b>The box.</b> Two jigsaw pieces each in bags (Fig. 11, Fig. 12) and the biscuit card (Fig. 13). Lock: 437 blue, 780 orange.",
+            "<b>The postcards and Atlas envelopes.</b> Pictures (Fig. 1, Fig. 2) on the back of the messages (Fig. 3, Fig. 4). Labels Fig. 5 (Blue) and Fig. 6 (Orange) on the envelopes.",
+            "<b>The basket:</b> postcards, envelopes, feather keys (Fig. 9, Fig. 10) and the box. Arm the iPad.",
+        ],
+        morning=[
+            "Fill the cups. <b>Blue: 1 soap, 2 lemon, 3 milk. Orange: 1 milk, 2 soap, 3 lemon.</b> Nobody tastes them.",
+            "Press Ring on Day 16 'Bright feathers'. Then one strip per flask: dip, wait a few seconds, match the colour at once.",
+            "Blue solves the sum beside each colour. Orange counts tail feathers (the red bird has none, so 0). If a strip fails, scratch.",
+            "Bedtime story (optional): How Birds got Bright Feathers, page 28. Tomorrow at dinner the parcel opens.",
+        ],
+        answers=["Blue: soap 4, lemon 3, milk 7 = 437. Orange: milk 7, soap 8, lemon 0 = 780."],
+    ),
 }
 
 
@@ -1611,7 +1708,7 @@ def parcel_contents():
                     f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
     print(pdf.relative_to(ROOT))
 
-DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15}
+DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16}
 
 
 def build(day):
