@@ -192,7 +192,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Challenge (two-step):** the red lens shows three Order symbols, not digits; the cipher wheel turns them into the code. Blue: a second red card hides the new KEY (♥), then ■ ◆ ★ = 526. Orange: his postcard gives KEY on ▲, then ★ ◆ ● = 391.
 - **Box:** the rest of both courts (twelve each; Blue cream, Orange red) and **the first jigsaw pieces** ("Rowan's map", two each, unrecognisable). Rowan's red-noise note: "Keep the pieces. They are not where you think."
 - **Story:** *The Ivory Wand* (p77).
-- **Setup (3 min).** Nick has drawn the house plan on the jigsaws by now (after 10 Dec).
+- **Setup (3 min).** Nick has drawn the house plan on the one shared 12-piece jigsaw by now (after 10 Dec).
 
 ### Day 15, Tue 15 Dec: Mexico (padlock)
 - **Call:** "Across the Pacific" in the morning: Mexico, the Singing Toad, grown-ups do the iodine.
@@ -206,7 +206,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Call:** "Bright feathers" in the morning: the mountains of Chile, the birds, one strip per flask.
 - **Basket:** postcard; Atlas envelopes (Chile 1000, Blue; Colombia 2000 or Costa Rica 1000, Orange). Three "expedition flasks" each (lemon juice, milk, soapy water in labelled cups) and a colour key card each.
 - **Challenge (two-step):** one pH strip per flask; match each strip's colour on the feather key, then Blue solves the sum beside it and Orange counts the bird's tail feathers. Flasks: Blue soap, lemon, milk; Orange milk, soap, lemon.
-- **Box:** jigsaw pieces and biscuit card No. 4.
+- **Box:** one jigsaw piece each (10 of 12 now out) and biscuit card No. 4.
 - **Story:** *How Birds got Bright Feathers* (p28).
 - **Setup (5 min).** Use a bar of soap, not washing-up liquid, and test the colours first. Backup if strips run out: the digits are under scratch-off on the key card.
 
@@ -220,7 +220,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ### Day 18, Fri 18 Dec: R.A. speaks (padlock, last school day)
 - **Call:** "R.A. speaks", Rowan's first voice. She reads out the codes: "Blue: nine, six, two. Orange: one, five, three."
 - **Basket:** postcard from Canada; Atlas envelopes (Canada $5, Blue; USA $5, Orange).
-- **Box:** jigsaw pieces and **the final Engine batch** (location note if too big).
+- **Box:** **the final Engine batch** (location note if too big). No jigsaw pieces.
 - **Story:** *The Magic Doll* (p112).
 
 ## Chapter IV: Coming home (19 to 24)
@@ -229,18 +229,18 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Call:** "Not where you think" in the morning: Rome, the chamber floor, he still hasn't dared ring Rowan.
 - **Basket:** postcard from Italy; the shared €10 for the Atlas. The printed **chamber floor** (8x8) and a placement card each.
 - **Challenge:** place your figures on the squares your card shows (Blue by coordinates, Orange by matching pictures). Lift them: the digits are printed under where they stand. "The treasure is never where you think."
-- **Box:** jigsaw pieces. Build both Engine towers to completion.
+- **Box:** biscuit card No. 5 (Italy) and Rowan's red-noise note: "Two pieces left. I am keeping them until you are ready. R.A." No jigsaw pieces. Build both Engine towers to completion.
 - **Story:** *Buried Treasure* (p62).
 
 ### Day 20, Sun 20 Dec: The Engine runs (padlock)
 - **Challenge:** build the bridge together, run the marbles. Each route ends in numbered cups (Blue 5-7-1, Orange 3-8-6). Backup: scratch-off on the blueprint cards.
 - **Call:** "The Engine runs" after the first full run.
-- **Box:** a letter, "The Keepers' test is passed", and the last jigsaw pieces but one each.
+- **Box:** a letter, "The Keepers' test is passed". No jigsaw pieces.
 
 ### Day 21, Mon 21 Dec: Britain (revelation 4)
 - **Call:** "Turn again" in the morning: Highgate Hill, London, Dick Whittington; tonight he'll do something brave. It doesn't name the house.
-- **Basket:** postcard: "Turn again." The shared £5 for the Atlas. The last jigsaw piece each.
-- **Challenge:** finish both jigsaws side by side: it's **Grandma's house**. The route on the Atlas map loops back to Britain.
+- **Basket:** postcard: "Turn again." The shared £5 for the Atlas. The last two jigsaw pieces, one each.
+- **Challenge:** finish the shared jigsaw together: it's **Grandma's house**. The route on the Atlas map loops back to Britain.
 - **Incident Board:** the house map replaces the world map.
 - **Story:** *Dick Whittington* (p106).
 
@@ -251,7 +251,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ### Day 23, Wed 23 Dec: To Grandma's
 - **Call:** "Safe travels" in the car or on arrival.
 - **At Grandma's:** Grandma hands over an envelope, "This came for you two." Inside: Rowan's arrow card (Seeing is not believing; it points the wrong way until seen through a glass of water) and "Tomorrow."
-- **Pack:** basket, journals, Atlas, Guardian, jigsaws, long key, Court Figures, both padlocks, the iPad.
+- **Pack:** basket, journals, Atlas, Guardian, jigsaw, long key, Court Figures, both padlocks, the iPad.
 
 ### Day 24, Thu 24 Dec: The Keepers (finale)
 See `05-objects-and-mechanics.md` and `03-story.md`. Codes 050 (Blue) and 024 (Orange). Calls: "Final briefing" at the start, "The Keepers" after the Stone is lifted.
@@ -265,6 +265,6 @@ See `05-objects-and-mechanics.md` and `03-story.md`. Codes 050 (Blue) and 024 (O
 | Corkboard | Day 5 | Incident Board |
 | Marble-run test build and photos | Day 7 (do 5/6 Dec) | Engine blueprints, batches |
 | Rowan voice ID | Day 18 | Rowan's call |
-| House plan drawn on jigsaws | Day 14 (after 10 Dec) | Jigsaw days |
+| House plan drawn on the jigsaw | Day 14 (after 10 Dec) | Jigsaw days |
 | UV labels and starch cards written | Days 9, 15 | Two codes |
 | Confirm Czech and China notes | Days 7, 14 | Fallback notes are listed |

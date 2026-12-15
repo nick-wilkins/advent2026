@@ -1095,7 +1095,7 @@ def day16():
         sheet(16, 5, total, "cream card",
               feather_key("blue", ["3 × 3, take away 6", "2 × 2, add 3", "5 × 2, take away 6"], "437")
               + feather_key("orange", [feathers(0, "#d8322b"), feathers(7, "#f2cf3a"), feathers(8, "#2c7a4b")], "780")
-              + evidence_label("blue", "2 wooden pieces, purpose unknown", "Rowan's map") + evidence_label("orange", "2 wooden pieces, purpose unknown", "Rowan's map")
+              + evidence_label("blue", "1 wooden piece, purpose unknown", "Rowan's map") + evidence_label("orange", "1 wooden piece, purpose unknown", "Rowan's map")
               + biscuit_card(4, "Chile", "Alfajor", "9 out of 10", "Two biscuits, stuck together. Better than one."),
               "Feather keys · evidence labels · biscuit card"),
     ]
@@ -1625,17 +1625,17 @@ PARENTS = {
             ("Flask labels 1 to 3, Agent Orange", "Cut into three, one on each of Orange's cups"),
             ("Feather key, Agent Blue", "Scratch-off sticker over the dashed box, then basket"),
             ("Feather key, Agent Orange", "Scratch-off sticker over the dashed box, then basket"),
-            ("Evidence labels, 2 wooden pieces (Blue)", "On a bag with two more of Blue's pieces, in the box"),
-            ("Evidence labels, 2 wooden pieces (Orange)", "On a bag with two more of Orange's pieces, in the box"),
+            ("Evidence label, 1 wooden piece (Blue)", "On a bag with one jigsaw piece, in the box"),
+            ("Evidence label, 1 wooden piece (Orange)", "On a bag with one jigsaw piece, in the box"),
             ("Biscuit Rankings No. 4", "In the box"),
         ],
-        needs=["Chile 1000 and Colombia 2000 (if that note isn't Colombian, use Costa Rica 1000 and correct Fig. 6 by hand), two airmail envelopes, two evidence bags, two scratch-off stickers, two more pieces from each jigsaw",
+        needs=["Chile 1000 and Colombia 2000 (if that note isn't Colombian, use Costa Rica 1000 and correct Fig. 6 by hand), two airmail envelopes, two evidence bags, two scratch-off stickers, two pieces of the shared jigsaw (one each). <b>Keep back the two pieces that give the house away</b> for Day 21",
                "Six small cups, lemon juice, milk and a <b>bar of soap</b> (washing-up liquid is often too neutral to change the strip)",
                "The kit's pH strips: six, one per cup. If you are short, cut them in half lengthways"],
         tonight=[
             "<b>Test the colours</b> with slivers cut from one strip: lemon should go red or orange, milk yellow or pale green, soapy water dark green or blue. If the soap looks like the milk, use a spoonful of bicarbonate of soda in water and test that. If they still look alike, plan on the scratch-off.",
             "<b>The cups.</b> Stick on the labels (Blue Fig. 7, Orange Fig. 8). Swirl the soap in a little warm water until cloudy. Fill them in the morning.",
-            "<b>The box.</b> Two jigsaw pieces each in bags (Fig. 11, Fig. 12) and the biscuit card (Fig. 13). Lock: 437 blue, 780 orange.",
+            "<b>The box.</b> One jigsaw piece each in bags (Fig. 11, Fig. 12) and the biscuit card (Fig. 13). Lock: 437 blue, 780 orange.",
             "<b>The postcards and Atlas envelopes.</b> Pictures (Fig. 1, Fig. 2) on the back of the messages (Fig. 3, Fig. 4). Labels Fig. 5 (Blue) and Fig. 6 (Orange) on the envelopes.",
             "<b>The basket:</b> postcards, envelopes, feather keys (Fig. 9, Fig. 10) and the box. Arm the iPad.",
         ],

@@ -81,7 +81,7 @@ Keep the magic ambiguous. Nobody says outright that the Stone is magic. It glows
 
 3. **"Rowan isn't stealing it, she's giving it away" (Day 17, Chapter III).** The sealed parcel that arrived on Day 3, which they've been forbidden to open for two weeks, finally opens: a hollowed book. Inside is Rowan's letter to the children, the long old key and a photograph of an empty, glowing space. She explains (briefly, warmly) that this is the fiftieth year, the Professor forgot, and she chose them. The book was in their house the whole time, which quietly sets up revelation 4: the answer was close to home all along.
 
-4. **"The Stone is here" (Day 21, Chapter IV).** The two wooden jigsaws the children have been assembling since 13 December are not a foreign map. Put together, they show a hand-drawn plan of **Grandma's house**, where the family spends Christmas Eve. The banknote route on the world map loops back to the UK; the last note in the Atlas is a British one. "Every road leads home, and at Christmas, home is wherever your family gathers."
+4. **"The Stone is here" (Day 21, Chapter IV).** The shared wooden jigsaw the children have been collecting since 14 December is not a foreign map. Put together, it shows a hand-drawn plan of **Grandma's house**, where the family spends Christmas Eve. The banknote route on the world map loops back to the UK; the last note in the Atlas is a British one. "Every road leads home, and at Christmas, home is wherever your family gathers."
 
 5. **"You are the Keepers" (24 December).** Inside the final container are the glowing Stone and a second old photograph: two children, aged eight and six, holding the same Stone in 1976 (just like Dylan and Flynn). The back says *"Agent Red and Agent Green, Keepers 1976 to 2026."* Then you take the 2026 photograph of your two holding it. That's the moment they'll remember.
 
@@ -127,7 +127,7 @@ See `05-objects-and-mechanics.md`.
 ### Fairness built into the story
 
 The Rule of Two makes fairness part of the story itself:
-- Every object comes in pairs or halves: two lenses, two mirrors, two photo halves, two towers, two jigsaws, two padlocks, two trails.
+- Every object comes in pairs or halves: two lenses, two mirrors, two photo halves, two towers, two padlocks, two trails.
 - Every revelation needs both children's halves. No child ever holds the full answer alone.
 - Rowan's notes are always addressed to both of them. The Professor alternates who he speaks to first on calls.
 - One-off shared items (the skull egg, the detective hat, the LEGO build) use explicit turn structures: alternate instruction pages, or one holds while the other steers, then swap halfway.

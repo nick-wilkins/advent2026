@@ -18,7 +18,7 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 | A11 Pestle and mortar (granite) | Professor's, in photos from Day 1 | About Day 10 | Mark underneath used in Chapter IV |
 | A09 Chess pieces | The Court Figures: carved guardians from the chamber where the Stone was once kept, brought home from the China stop. Agent Blue keeps the cream court, Agent Orange the red. | Chapter II, a few at a time | Placement puzzle on a printed 8×8 "chamber floor" (III); symbols under bases (IV) |
 | A03 Marble run | Cogwell's Meridian Engine, dismantled | Batches Days 7 to 19 | Day 20: complete, the Keepers' test |
-| B11 Wooden jigsaws | Rowan's map in pieces | From Day 13 | Day 21: it's Grandma's house |
+| B11 Wooden jigsaw (one, 12 pieces, shared) | Rowan's map in pieces | From Day 14 | Day 21: it's Grandma's house |
 | B06 Long key | The Keeper's Key | Day 17 | Christmas Eve: silhouette matches the jigsaw |
 | A04 LEGO dragon | The Guardian | Day 22 or 23 | Guards the Stone from Christmas Eve |
 | A10 Skull egg | Rowan's puzzle egg, won from the Professor in 1981 | Chapter III, at a weekend | Solving it frees the grey rod. Shared turns, with a parent hint card if they get stuck. A tiny label on the rod's tip is revealed only when it's fully out. Test that the label doesn't jam the maze. |
@@ -86,7 +86,7 @@ The boys will open a book they're given, so they don't get a book. They get a **
 
 ## Recurring mechanics
 
-- **Rule of Two:** everything comes in pairs or complementary halves (lenses, mirrors, photo halves, towers, jigsaws, padlocks, trails). No child ever holds a full answer alone.
+- **Rule of Two:** everything comes in pairs or complementary halves (lenses, mirrors, photo halves, towers, padlocks, trails). No child ever holds a full answer alone.
 - **Outbox:** reply slip in the basket overnight; next letter responds.
 - **Red-filter notes:** cyan text under red noise, from Rowan.
 - **Padlock box:** 14 to 16 days, one code per child.

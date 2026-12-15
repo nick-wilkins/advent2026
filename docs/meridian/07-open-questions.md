@@ -113,3 +113,9 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - The key uses three broad colour bands because the kit's strips are untested. The soapy flask uses bar soap (bicarbonate of soda as fallback), since washing-up liquid is often near neutral. The scratch-off backup stays.
 - Biscuit card No. 4: Chile, alfajor, 9/10, "Two biscuits, stuck together. Better than one."
 - Orange's note is the Colombia 2000; both labels are dated 1985.
+
+## Decided 15 Dec: one shared jigsaw
+- Nick made one 12-piece jigsaw for both boys, not one each. Days 14 and 15 gave out 8 pieces (two each a day). Nick's call: Day 16 gives one each, leaving 2.
+- The last two are held until Day 21 (one each), because the Day 21 call says "one last wooden piece" each and that is the house reveal. Days 18 to 20 have no pieces. No calls need re-recording.
+- The two held back should be the pieces that most give the house away, since 10 of 12 can be assembled from Day 16.
+- Day 19's box would have been empty, so it gets biscuit card No. 5 and a red-noise note from Rowan explaining that she is keeping the last two pieces.
