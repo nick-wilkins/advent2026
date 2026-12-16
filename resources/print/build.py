@@ -1101,12 +1101,12 @@ def day16():
     ]
 
 
-def boarding_pass(colour, sums):
+def boarding_pass(colour, sums, size_pt):
     c = BLUE if colour == "blue" else ORANGE
     cells = "".join(
         f'<div style="flex:1;border:0.4mm solid {c};padding:2.5mm;text-align:center">'
         f'<div class="serif" style="font-weight:700;font-size:13pt;letter-spacing:.12em;color:{c}">{name}</div>'
-        f'<div style="font-size:17pt;height:15mm;display:flex;align-items:center;justify-content:center;white-space:nowrap">{question}</div>'
+        f'<div style="font-size:{size_pt}pt;line-height:1.4;height:40mm;margin-top:2mm;text-align:left">{question}</div>'
         f'<div style="width:20mm;height:20mm;border:0.4mm dashed {NAVY};margin:0 auto"></div></div>'
         for name, question in sums)
     return (f'<div class="card cut {colour}" style="width:186mm;padding:3mm;color:{NAVY}"><div class="inner" style="gap:3mm">'
@@ -1136,8 +1136,16 @@ def day17():
     return [
         parent(17, total),
         sheet(17, 2, total, "cream card",
-              boarding_pass("blue", [("Gate", "4 × 3 − 5"), ("Row", "10 ÷ 5"), ("Seat", "20 − 11")])
-              + boarding_pass("orange", [("Gate", "10 − 5"), ("Row", "4 + 4"), ("Seat", "6 − 2")])
+              boarding_pass("blue", [
+                  ("Gate", "My plane has 23 rows, with 4 seats in each row. There are 85 passengers. How many seats are empty?"),
+                  ("Row", "I packed 50 biscuits. I ate 6 a day for 8 days. How many are left?"),
+                  ("Seat", "I'm thinking of a number. I double it, then add 6, and I get 24. What is my number?"),
+              ], 11)
+              + boarding_pass("orange", [
+                  ("Gate", "I had 10 biscuits. I ate 5. How many are left?"),
+                  ("Row", "I saw 4 red birds and 4 blue birds. How many birds?"),
+                  ("Seat", "6 people were on the bus. 2 got off. How many are left?"),
+              ], 14)
               + tonight_note()
               + outbox_slip("blue", "The Professor doesn't know what Rowan's letter says. What should we tell him?", 4)
               + outbox_slip("orange", "Is Rowan a thief?<br>☐ Yes &nbsp;&nbsp; ☐ No<br>Tell the Professor:", 2),
@@ -1753,10 +1761,10 @@ PARENTS = {
             ("Outbox slip, Agent Blue", "Keep back until after dinner"),
             ("Outbox slip, Agent Orange", "Keep back until after dinner"),
         ],
-        needs=["Two pencils", "Scissors, for dinner", "The sealed parcel, still by the Incident Board"],
+        needs=["Two pencils, and scrap paper for Blue's working out", "Scissors, for dinner", "The sealed parcel, still by the Incident Board"],
         tonight=[
             "<b>The box.</b> Put R.A.'s message (Fig. 3) inside, and nothing else. Lock: 729 blue, 584 orange.",
-            "<b>The basket:</b> both boarding passes (Fig. 1, Fig. 2), two pencils and the box. Arm the iPad.",
+            "<b>The basket:</b> both boarding passes (Fig. 1, Fig. 2), two pencils, scrap paper and the box. Arm the iPad.",
         ],
         morning=[
             "Press Ring on Day 17 'The story so far' when they find the basket. The Professor goes over the whole case, then sets the sums.",
@@ -1768,7 +1776,7 @@ PARENTS = {
             "Inside are the 'I knew you'd peek' note and the sealed envelope: a letter from Rowan each, the long key and the photo of the glowing box. Read Orange's letter with him. Keep the key safe: it is needed on Christmas Eve.",
             "Give them the Outbox slips (Fig. 4, Fig. 5). The slips go in the basket, and tomorrow's postcards say the Professor has read them.",
         ],
-        answers=["Blue: 4 × 3 − 5 = 7, 10 ÷ 5 = 2, 20 − 11 = 9, so 729. Orange: 10 − 5 = 5, 4 + 4 = 8, 6 − 2 = 4, so 584."],
+        answers=["Blue: 23 × 4 = 92, 92 − 85 = 7. 6 × 8 = 48, 50 − 48 = 2. 24 − 6 = 18, half is 9. So 729.", "Orange: 10 − 5 = 5, 4 + 4 = 8, 6 − 2 = 4, so 584."],
     ),
     18: dict(
         title="Friday 18 December: R.A. speaks",

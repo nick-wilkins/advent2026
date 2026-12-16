@@ -121,7 +121,7 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - Day 19's box also gets biscuit card No. 5 and a red-noise note from Rowan owning up to borrowing two pieces back, which covers it if the boys notice they are missing.
 
 ## Decided 16 Dec: Days 17 and 18 print packs
-- Nick rejected the Day 17 "evidence vanish" zip bag. Day 17 is now a padlock day with three simple sums each on a boarding pass (Blue 729, Orange 584); "Tonight. Together. R.A." is in the box.
+- Nick rejected the Day 17 "evidence vanish" zip bag. Day 17 is now a padlock day with three sums each on a boarding pass (Blue 729, Orange 584). Nick asked for harder maths for Blue and chose two-step word problems, with much easier one-step ones for Orange; "Tonight. Together. R.A." is in the box.
 - Nick wanted "I'll ring you later tonight", so the morning call promises it and a new short dinner call, "Tonight. Together.", delivers it with the string-cutting instructions.
 - The Day 17 morning call drops the mumbling and crackle for a direct recap. Days 19 to 24 still have the mumbled recap.
 - Nick has already given out the final Engine batch, so the Day 18 box holds the Register of Keepers and a "Keeper in waiting" card each. It follows up Rowan's "I put your names in the records" and gives them something to sign on Christmas Eve. It shows no 1976 ages or agent colours, which are kept for the finale photograph.

@@ -215,7 +215,7 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ### Day 17, Thu 17 Dec: The parcel opens (revelation 3, padlock)
 - **Call (morning):** "The story so far": a plain recap of the case told straight to the boys, then the sums. He promises to ring again tonight.
-- **Basket:** a boarding pass each (Chile to Canada) with three sums: gate, row, seat. Blue 7, 2, 9; Orange 5, 8, 4.
+- **Basket:** a boarding pass each (Chile to Canada) with three sums: gate, row, seat. Blue has two-step word problems (7, 2, 9); Orange has one-step word problems (5, 8, 4).
 - **Box:** R.A.'s message only: "Tonight. Together. Bring the parcel to dinner. Don't touch the strings until the telephone rings."
 - **Call (dinner):** "Tonight. Together." One string each, break the seal together; he doesn't know what's inside.
 - **In the parcel:** Rowan's letter (Blue and Orange each get their own copy), the long key (B06), the photograph of an empty, glowing space.
