@@ -17,7 +17,7 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 | A08 Banknotes | Rowan's half of the Atlas of Notes | From Day 7 | Day 21: last note is British |
 | A11 Pestle and mortar (granite) | Professor's, in photos from Day 1 | About Day 10 | Mark underneath used in Chapter IV |
 | A09 Chess pieces | The Court Figures: carved guardians from the chamber where the Stone was once kept, brought home from the China stop. Agent Blue keeps the cream court, Agent Orange the red. | Chapter II, a few at a time | Placement puzzle on a printed 8×8 "chamber floor" (III); symbols under bases (IV) |
-| A03 Marble run | Cogwell's Meridian Engine, dismantled | Batches Days 7 to 19 | Day 20: complete, the Keepers' test |
+| A03 Marble run | Cogwell's Meridian Engine, dismantled | Batches from Day 7, all given by 16 Dec | Day 20: complete, the Keepers' test |
 | B11 Wooden jigsaw (one, 12 pieces, shared) | Rowan's map in pieces | From Day 14 | Day 21: it's Grandma's house |
 | B06 Long key | The Keeper's Key | Day 17 | Christmas Eve: silhouette matches the jigsaw |
 | A04 LEGO dragon | The Guardian | Day 22 or 23 | Guards the Stone from Christmas Eve |
@@ -75,7 +75,7 @@ The boys will open a book they're given, so they don't get a book. They get a **
 - It sits in plain view next to the Evidence Board for two weeks. The temptation is part of the fun.
 - A broken seal shows at once if anyone peeks, and it can't be quietly re-sealed.
 - **Safety net if they peek:** everything in the cavity sits inside a second sealed envelope. On top of it is a note from Rowan: *"I knew you'd peek. I would have too. Close it up and wait for my signal. R.A."* An early peek becomes a funny moment, not a spoiler.
-- Day 17: Rowan's signal arrives ("Now. Together."). Each boy cuts one string, and they break the seal together.
+- Day 17: Rowan's signal arrives in the padlocked box ("Tonight. Together.") and the Professor rings at dinner. Each boy cuts one string, and they break the seal together.
 
 ## The Evidence Board (corkboard, to buy)
 
@@ -101,4 +101,4 @@ The boys will open a book they're given, so they don't get a book. They get a **
 4. Guardian placed on the jigsaw map; Court Figure symbols confirm; long key silhouette marks the spot.
 5. Container hidden at Grandma's (blanket-wrapped box, Grandma as secret helper), locked with both padlocks. Stone glows on an LED puck; 1976 photo beneath. Both children lift it together.
 6. Final call: Professor and Rowan together; spectacles on his head; children named Keepers 2026 to 2076; motto translated.
-7. Certificates; parent takes the 2026 photograph mirroring 1976.
+7. Both boys sign the Register of Keepers (Day 18); certificates; parent takes the 2026 photograph mirroring 1976.

@@ -119,3 +119,10 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - The last two are held until Day 21 (one each), because the Day 21 call says "one last wooden piece" each and that is the house reveal. Day 19 returns the two he took back (one each). Days 18 and 20 have no pieces. No calls need re-recording.
 - The two held back should be the pieces that most give the house away, since 10 of 12 can be assembled from Day 19.
 - Day 19's box also gets biscuit card No. 5 and a red-noise note from Rowan owning up to borrowing two pieces back, which covers it if the boys notice they are missing.
+
+## Decided 16 Dec: Days 17 and 18 print packs
+- Nick rejected the Day 17 "evidence vanish" zip bag. Day 17 is now a padlock day with three simple sums each on a boarding pass (Blue 729, Orange 584); "Tonight. Together. R.A." is in the box.
+- Nick wanted "I'll ring you later tonight", so the morning call promises it and a new short dinner call, "Tonight. Together.", delivers it with the string-cutting instructions.
+- The Day 17 morning call drops the mumbling and crackle for a direct recap. Days 19 to 24 still have the mumbled recap.
+- Nick has already given out the final Engine batch, so the Day 18 box holds the Register of Keepers and a "Keeper in waiting" card each. It follows up Rowan's "I put your names in the records" and gives them something to sign on Christmas Eve. It shows no 1976 ages or agent colours, which are kept for the finale photograph.
+- Rowan's Day 18 recording is unchanged: it only mentions the two codes.

@@ -1101,6 +1101,101 @@ def day16():
     ]
 
 
+def boarding_pass(colour, sums):
+    c = BLUE if colour == "blue" else ORANGE
+    cells = "".join(
+        f'<div style="flex:1;border:0.4mm solid {c};padding:2.5mm;text-align:center">'
+        f'<div class="serif" style="font-weight:700;font-size:13pt;letter-spacing:.12em;color:{c}">{name}</div>'
+        f'<div style="font-size:17pt;height:15mm;display:flex;align-items:center;justify-content:center;white-space:nowrap">{question}</div>'
+        f'<div style="width:20mm;height:20mm;border:0.4mm dashed {NAVY};margin:0 auto"></div></div>'
+        for name, question in sums)
+    return (f'<div class="card cut {colour}" style="width:186mm;padding:3mm;color:{NAVY}"><div class="inner" style="gap:3mm">'
+            f'<div class="banner {colour}" style="font-size:14pt">Boarding pass ✈ Agent {colour.title()}</div>'
+            f'<div style="display:flex;justify-content:space-between;font-size:10pt"><span>From: <b>Chile</b></span><span>To: <b>Canada</b></span><span>Passenger: <b>Prof. Thistlewick</b></span></div>'
+            f'<div style="display:flex;gap:4mm">{cells}</div>'
+            f'<div style="font-size:10pt;text-align:center">Do the sums. Your three answers, in order, open the <b>{colour.upper()}</b> lock.</div></div></div>')
+
+
+def tonight_note():
+    return (f'<div class="cut" style="width:96mm;padding:8mm;background:#fbf7ee;border:0.3mm solid #d8cfbd;text-align:center">'
+            f'<div class="hand" style="color:{RED_INK};font-size:38pt;font-weight:700;line-height:1.05">Tonight.<br>Together.</div>'
+            f'<div class="hand" style="color:#2b2b2b;font-size:17pt;line-height:1.2;margin-top:5mm">Bring the parcel to dinner.<br>Don\'t touch the strings<br>until the telephone rings.</div>'
+            f'<div class="hand" style="color:#2b2b2b;font-size:24pt;margin-top:3mm">R.A.</div></div>')
+
+
+def outbox_slip(colour, prompt, lines):
+    rules = f'<div style="height:9mm;border-bottom:0.3mm dotted {NAVY}"></div>' * lines
+    return (f'<div class="card cut {colour}" style="width:90mm;padding:3mm;color:{NAVY}"><div class="inner" style="gap:1mm">'
+            f'<div class="banner {colour}" style="font-size:10pt">The Outbox · Agent {colour.title()}</div>'
+            f'<div style="font-size:10.5pt;line-height:1.5;margin-top:1mm">{prompt}</div>{rules}'
+            f'<div style="font-size:7pt;margin-top:1.5mm">Leave this in the basket tonight.</div></div></div>')
+
+
+def day17():
+    total = 2
+    return [
+        parent(17, total),
+        sheet(17, 2, total, "cream card",
+              boarding_pass("blue", [("Gate", "4 × 3 − 5"), ("Row", "10 ÷ 5"), ("Seat", "20 − 11")])
+              + boarding_pass("orange", [("Gate", "10 − 5"), ("Row", "4 + 4"), ("Seat", "6 − 2")])
+              + tonight_note()
+              + outbox_slip("blue", "The Professor doesn't know what Rowan's letter says. What should we tell him?", 4)
+              + outbox_slip("orange", "Is Rowan a thief?<br>☐ Yes &nbsp;&nbsp; ☐ No<br>Tell the Professor:", 2),
+              "Boarding passes · R.A.'s message · Outbox slips"),
+    ]
+
+
+def number_slip(colour):
+    c = BLUE if colour == "blue" else ORANGE
+    boxes = f'<div style="width:18mm;height:20mm;border:0.4mm solid {c}"></div>' * 3
+    return (f'<div class="card cut {colour}" style="width:85mm;padding:3mm;color:{NAVY}"><div class="inner" style="gap:2.5mm;align-items:center">'
+            f'<div class="banner {colour}" style="font-size:10pt;width:100%">Agent {colour.title()} · listen</div>'
+            f'<div style="font-size:9.5pt;text-align:center">Write down your three numbers.</div>'
+            f'<div style="display:flex;gap:4mm">{boxes}</div></div></div>')
+
+
+def register_page():
+    signature = lambda name: f'<div class="hand" style="flex:1;font-size:23pt;line-height:1;text-align:center;color:#2b2b2b">{name}</div>'
+    blank = lambda name, c: (f'<div style="flex:1;text-align:center"><div style="height:13mm;border-bottom:0.4mm solid {c}"></div>'
+                             f'<div style="font-size:9pt;margin-top:1mm;color:{c}">{name}</div></div>')
+    row = lambda year, cells: (f'<div style="display:flex;align-items:center;gap:5mm;min-height:27mm;border-top:0.3mm solid {NAVY};padding:2mm 0">'
+                               f'<div class="serif" style="font-size:22pt;font-weight:700;width:20mm">{year}</div>{cells}</div>')
+    faded = '<div class="hand" style="flex:1;font-size:17pt;text-align:center;color:#b9ad97">(too faded to read)</div>'
+    return (f'<div class="card cut" style="width:150mm;color:{NAVY}"><div class="inner" style="gap:1mm">{emblem(22)}'
+            f'<div class="serif" style="font-size:22pt;font-weight:700;letter-spacing:.08em;text-align:center">THE REGISTER OF KEEPERS</div>'
+            f'<div style="font-size:9pt;text-align:center;margin-bottom:3mm">Two Keepers. Fifty years. Then two more.</div>'
+            f'{row("1926", faded)}{row("1976", signature("Rowan Ashwood") + signature("Thistlewick"))}'
+            f'{row("2026", blank("Agent Blue", BLUE) + blank("Agent Orange", ORANGE))}'
+            f'<div style="border-top:0.3mm solid {NAVY};padding-top:3mm" class="hand"><div style="font-size:17pt;line-height:1.2;color:{RED_INK}">'
+            f'I told you I put you in the records. This is your page.<br>Don\'t sign it yet. You will know when. R.A.</div></div></div></div>')
+
+
+def waiting_card(colour):
+    return (f'<div class="card cut {colour}" style="width:85mm;height:55mm;padding:2.5mm;color:{NAVY}"><div class="inner" style="padding:2.5mm;gap:1.5mm;align-items:center;text-align:center">'
+            f'{emblem(13)}<div class="banner {colour}" style="font-size:11pt;width:100%">Keeper in waiting</div>'
+            f'<div style="font-size:12pt">Agent {colour.title()}</div><div style="font-size:8pt">Chosen by R. Ashwood, Keeper since 1976</div></div></div>')
+
+
+def day18():
+    total = 5
+    blue_msg = ("Agents,<br>Canada! The snow is up to my knees and my moustache has frozen solid.<br>"
+                "I have read what you told me about Rowan's letter. Twice. Then I had to sit down on a log.<br>"
+                "Keep a pencil ready. I think the telephone is about to ring, and I don't think it will be me.")
+    orange_msg = ("Agent Orange,<br>I am in Canada!<br>Snow up to my knees!<br>I read your note.<br>I had to sit down.<br>"
+                  "Get a pencil.<br>The phone will ring.<br>It will not be me!")
+    return [
+        parent(18, total),
+        sheet(18, 2, total, "photo paper or cream card", postcard_fronts("canada"), "Postcard fronts"),
+        sheet(18, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 13), "Postcard backs"),
+        sheet(18, 4, total, "cream card",
+              atlas_label("blue", 10, "Canada", "5 dollars", "The Magic Doll, page 112", "1986")
+              + atlas_label("orange", 10, "USA", "5 dollars", "The Magic Doll, page 112", "1986")
+              + number_slip("blue") + number_slip("orange"),
+              "Atlas labels · number slips"),
+        sheet(18, 5, total, "cream card", register_page() + waiting_card("blue") + waiting_card("orange"), "The Register · Keeper cards"),
+    ]
+
+
 def day01():
     total = 5
     img = lambda src, w: f'<img class="cut" src="art/{src}" style="width:{w}">'
@@ -1647,6 +1742,66 @@ PARENTS = {
         ],
         answers=["Blue: soap 4, lemon 3, milk 7 = 437. Orange: milk 7, soap 8, lemon 0 = 780."],
     ),
+    17: dict(
+        title="Thursday 17 December: The parcel opens",
+        codes=[("Blue lock", "729"), ("Orange lock", "584")],
+        outbox="yes, after dinner",
+        figures=[
+            ("Boarding pass, Agent Blue", "Basket"),
+            ("Boarding pass, Agent Orange", "Basket"),
+            ("R.A.'s message: Tonight. Together.", "Inside the locked box"),
+            ("Outbox slip, Agent Blue", "Keep back until after dinner"),
+            ("Outbox slip, Agent Orange", "Keep back until after dinner"),
+        ],
+        needs=["Two pencils", "Scissors, for dinner", "The sealed parcel, still by the Incident Board"],
+        tonight=[
+            "<b>The box.</b> Put R.A.'s message (Fig. 3) inside, and nothing else. Lock: 729 blue, 584 orange.",
+            "<b>The basket:</b> both boarding passes (Fig. 1, Fig. 2), two pencils and the box. Arm the iPad.",
+        ],
+        morning=[
+            "Press Ring on Day 17 'The story so far' when they find the basket. The Professor goes over the whole case, then sets the sums.",
+            "Each does his own three sums and opens his own lock. The message inside tells them to wait for tonight.",
+        ],
+        after=[
+            "<b>At dinner.</b> Arm the iPad again and put the parcel on the table. Press Ring on the second Day 17 call, 'Tonight. Together.'",
+            "When he hangs up, they cut one string each, then break the seal together. Help with the scissors.",
+            "Inside are the 'I knew you'd peek' note and the sealed envelope: a letter from Rowan each, the long key and the photo of the glowing box. Read Orange's letter with him. Keep the key safe: it is needed on Christmas Eve.",
+            "Give them the Outbox slips (Fig. 4, Fig. 5). The slips go in the basket, and tomorrow's postcards say the Professor has read them.",
+        ],
+        answers=["Blue: 4 × 3 − 5 = 7, 10 ÷ 5 = 2, 20 − 11 = 9, so 729. Orange: 10 − 5 = 5, 4 + 4 = 8, 6 − 2 = 4, so 584."],
+    ),
+    18: dict(
+        title="Friday 18 December: R.A. speaks",
+        codes=[("Blue lock", "962"), ("Orange lock", "153")],
+        ps="yes, on the postcards (Fig. 3 and Fig. 4): one line answering what each boy wrote on his Outbox slip. If they skipped the slips, tell them you passed the news on",
+        figures=[
+            ("Canada postcard picture", "Glue onto the back of Fig. 3"),
+            ("Canada postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("Atlas label, Blue: Canada $5", "On an airmail envelope with the Canadian $5"),
+            ("Atlas label, Orange: USA $5", "On an airmail envelope with the US $5"),
+            ("Number slip, Agent Blue", "Basket"),
+            ("Number slip, Agent Orange", "Basket"),
+            ("The Register of Keepers (shared)", "Inside the locked box, folded if needed"),
+            ("Keeper in waiting card, Agent Blue", "Inside the locked box"),
+            ("Keeper in waiting card, Agent Orange", "Inside the locked box"),
+        ],
+        needs=["Canadian $5 and US $5, two airmail envelopes", "Two pencils"],
+        tonight=[
+            "<b>Take the Outbox slips</b> out of the basket and write the P.S. lines.",
+            "<b>The box.</b> The Register (Fig. 9) and both Keeper cards (Fig. 10, Fig. 11). No Engine parts and no jigsaw pieces. Lock: 962 blue, 153 orange.",
+            "<b>The postcards and Atlas envelopes.</b> Canada pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). Blue's Atlas label (Fig. 5) with the Canadian $5; Orange's (Fig. 6) with the US $5.",
+            "<b>The basket:</b> postcards, Atlas envelopes, number slips (Fig. 7, Fig. 8), pencils and the box. Arm the iPad.",
+        ],
+        morning=[
+            "Let them read the postcards and get their pencils ready. Then press Ring on Day 18 'R.A. speaks'. It is Rowan's first call.",
+            "She reads each code out twice. They write the numbers on their slips and open their own locks. Ring again if they miss one.",
+            "Pin the Register on the Incident Board, <b>unsigned</b>. They sign it on Christmas Eve, so pack it for Grandma's. Each keeps his own Keeper card.",
+            "Bedtime story (optional): The Magic Doll, page 112.",
+        ],
+        answers=["Blue 962, Orange 153, read out in the call."],
+    ),
 }
 
 
@@ -1708,7 +1863,7 @@ def parcel_contents():
                     f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
     print(pdf.relative_to(ROOT))
 
-DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16}
+DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18}
 
 
 def build(day):

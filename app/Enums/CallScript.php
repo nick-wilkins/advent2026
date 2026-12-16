@@ -21,6 +21,7 @@ enum CallScript: string
     case Day15Mexico = 'day-15-mexico';
     case Day16SouthAmerica = 'day-16-south-america';
     case Day17Parcel = 'day-17-parcel';
+    case Day17Tonight = 'day-17-tonight';
     case Day18Rowan = 'day-18-rowan';
     case Day19Italy = 'day-19-italy';
     case Day20Engine = 'day-20-engine';
@@ -54,7 +55,8 @@ enum CallScript: string
             self::Day14China => 'The Court Figures',
             self::Day15Mexico => 'Across the Pacific',
             self::Day16SouthAmerica => 'Bright feathers',
-            self::Day17Parcel => 'Tonight. Together.',
+            self::Day17Parcel => 'The story so far',
+            self::Day17Tonight => 'Tonight. Together.',
             self::Day18Rowan => 'R.A. speaks',
             self::Day19Italy => 'Not where you think',
             self::Day20Engine => 'The Engine runs',
@@ -94,6 +96,7 @@ enum CallScript: string
             self::Day15Mexico => 'Mexico',
             self::Day16SouthAmerica => 'The mountains of Chile',
             self::Day17Parcel => 'An aeroplane, flying north',
+            self::Day17Tonight => 'An aeroplane, nearly in Canada',
             self::Day19Italy => 'Rome, Italy',
             self::Day21Britain => 'Highgate Hill, London',
             self::Day18Rowan => 'Location unknown',

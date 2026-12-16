@@ -43,6 +43,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 14 | 526 | 391 | Red lens reveals Order symbols, then cipher wheel (Blue's KEY is hidden in red too) |
 | 15 | 815 | 264 | Iodine invisible writing, then put the digits in order |
 | 16 | 437 | 780 | pH strips, then a feather key (sums for Blue, counting for Orange) |
+| 17 | 729 | 584 | Three sums on a boarding pass |
 | 18 | 962 | 153 | Rowan's broadcast |
 | 19 | 248 | 619 | Chamber floor |
 | 20 | 571 | 386 | The Engine (scratch-off backup on blueprints) |
@@ -63,6 +64,8 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 9 | Lamp-ink | Professor | Morning, when they find the basket |
 | 10 | My mortar! | Professor | After they find the mortar |
 | 12 | Jaipur, 1984 | Professor | After the photo is complete |
+| 17 | The story so far | Professor | Morning, when they find the basket |
+| 17 | Tonight. Together. | Professor | At dinner, before they open the parcel |
 | 18 | R.A. speaks | Rowan | Morning (contains the codes) |
 | 20 | The Engine runs | Professor | After the first full run |
 | 22 | We talked for three hours | Professor | Before the build |
@@ -70,7 +73,7 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 24 | Final briefing | Professor | Start of the finale |
 | 24 | The Keepers | Both | After the Stone is lifted |
 
-From Day 10 every Professor call opens with a mumbled recap of the case (see `04-characters.md`); when a day's story changes, update the recap in the next two days' calls too.
+From Day 10 the Professor's calls open with a mumbled recap of the case, except Day 17, which tells it straight (see `04-characters.md`); when a day's story changes, update the recap in the next two days' calls too.
 
 Scripts: `docs/meridian/calls/<call-key>.txt`. Render: `docs/meridian/calls/render.sh <call-key>`.
 
@@ -210,17 +213,20 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 - **Story:** *How Birds got Bright Feathers* (p28).
 - **Setup (5 min).** Use a bar of soap, not washing-up liquid, and test the colours first. Backup if strips run out: the digits are under scratch-off on the key card.
 
-### Day 17, Thu 17 Dec: The parcel opens (revelation 3)
-- **Call:** "Tonight. Together." after they read the zip bag: on a plane north to Canada; one string each, break the seal together; he doesn't know what's inside.
-- **Morning:** a zip bag in a glass of water in the basket. From above it looks empty; from the side it reads "TONIGHT. TOGETHER. R.A." (kit's "evidence vanish").
-- **Dinner time:** each child cuts one string; they break the seal together. Inside: Rowan's letter (Blue and Orange each get their own copy inside), the long key (B06), the photograph of an empty, glowing space.
-- **Rowan's letter:** the fiftieth year, the Professor forgot, she chose them, she put their names in the records. "The book was in your house all along. So is everything else that matters."
-- **Outbox:** "What should we tell the Professor?"
+### Day 17, Thu 17 Dec: The parcel opens (revelation 3, padlock)
+- **Call (morning):** "The story so far": a plain recap of the case told straight to the boys, then the sums. He promises to ring again tonight.
+- **Basket:** a boarding pass each (Chile to Canada) with three sums: gate, row, seat. Blue 7, 2, 9; Orange 5, 8, 4.
+- **Box:** R.A.'s message only: "Tonight. Together. Bring the parcel to dinner. Don't touch the strings until the telephone rings."
+- **Call (dinner):** "Tonight. Together." One string each, break the seal together; he doesn't know what's inside.
+- **In the parcel:** Rowan's letter (Blue and Orange each get their own copy), the long key (B06), the photograph of an empty, glowing space.
+- **Rowan's letter:** the fiftieth year, the Professor forgot, she chose them, she put their names in the records. "The book has been in your house all along. The Stone is closer than you think."
+- **Outbox (after dinner):** "What should we tell the Professor?"
 
 ### Day 18, Fri 18 Dec: R.A. speaks (padlock, last school day)
 - **Call:** "R.A. speaks", Rowan's first voice. She reads out the codes: "Blue: nine, six, two. Orange: one, five, three."
-- **Basket:** postcard from Canada; Atlas envelopes (Canada $5, Blue; USA $5, Orange).
-- **Box:** **the final Engine batch** (location note if too big). No jigsaw pieces.
+- **Basket:** postcard from Canada (the Professor has read their Outbox slips; Nick adds a P.S.); Atlas envelopes (Canada $5, Blue; USA $5, Orange); a number slip each.
+- **Box:** the **Register of Keepers** page (1926 faded, 1976 Rowan and Thistlewick, 2026 blank for both agents, "Don't sign it yet") and a "Keeper in waiting" card each. No Engine parts (Nick has already given the final batch) and no jigsaw pieces.
+- **Register:** pinned on the Incident Board unsigned; both boys sign it on Christmas Eve.
 - **Story:** *The Magic Doll* (p112).
 
 ## Chapter IV: Coming home (19 to 24)
@@ -251,10 +257,10 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 ### Day 23, Wed 23 Dec: To Grandma's
 - **Call:** "Safe travels" in the car or on arrival.
 - **At Grandma's:** Grandma hands over an envelope, "This came for you two." Inside: Rowan's arrow card (Seeing is not believing; it points the wrong way until seen through a glass of water) and "Tomorrow."
-- **Pack:** basket, journals, Atlas, Guardian, jigsaw, long key, Court Figures, both padlocks, the iPad.
+- **Pack:** basket, journals, Atlas, Guardian, jigsaw, long key, the unsigned Register of Keepers, Court Figures, both padlocks, the iPad.
 
 ### Day 24, Thu 24 Dec: The Keepers (finale)
-See `05-objects-and-mechanics.md` and `03-story.md`. Codes 050 (Blue) and 024 (Orange). Calls: "Final briefing" at the start, "The Keepers" after the Stone is lifted.
+See `05-objects-and-mechanics.md` and `03-story.md`. Codes 050 (Blue) and 024 (Orange). After the Stone is lifted, both boys sign the 2026 line of the Register of Keepers (Day 18). Calls: "Final briefing" at the start, "The Keepers" after the Stone is lifted.
 
 ---
 
