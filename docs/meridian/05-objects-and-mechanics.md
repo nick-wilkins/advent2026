@@ -30,7 +30,7 @@ Mapping from the adopted story. Arrival days are approximate until Stage 3.
 - Story: built 1898 to test new Keepers; works only when two build it together. Rowan dismantled it.
 - Two towers (Blue and Orange), each built from its own blueprint card as batches arrive. On Day 20 they build a shared bridge together.
 - Both marble routes meet at one final cup ("Two must travel"). The first full run triggers a Professor call.
-- Each tower route ends in numbered cups giving that child a final digit. **Backup:** the same digits sit under scratch-off on each blueprint card, unlocked if "the Engine is stubborn". Never make a vital clue depend only on marble routing.
+- Each tower's marble lands in a catch cup holding a face-down disc: that child's code in Order symbols and the other child's KEY (see Day 20 in `08-daily-plan.md`). **Backup:** the same digits sit under scratch-off on each blueprint card, unlocked if "the Engine is stubborn". Never make a vital clue depend only on marble routing.
 - Build and test the full run before December.
 
 ## The story route (A01 + A08)

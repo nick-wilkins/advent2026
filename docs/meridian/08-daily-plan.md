@@ -45,8 +45,8 @@ The 24-day schedule. Each day's print pack (`docs/meridian/print/day-NN.pdf`) st
 | 16 | 437 | 780 | pH strips, then a feather key (sums for Blue, counting for Orange) |
 | 17 | 729 | 584 | Three sums on a boarding pass |
 | 18 | 962 | 153 | Rowan's broadcast |
-| 19 | 248 | 619 | Chamber floor |
-| 20 | 571 | 386 | The Engine (scratch-off backup on blueprints) |
+| 19 | 248 | 619 | Chamber floor: compass walks (Blue), pictures (Orange) |
+| 20 | 571 | 386 | The Engine: cup discs in Order symbols, each with the other agent's KEY (scratch-off backup on blueprints) |
 | 24 | 050 | 024 | Finale trails ("fifty years", "the 24th") |
 
 ## Calls (iPad terminal)
@@ -233,15 +233,17 @@ Fully specified in `print/day-01.pdf`. Call, two wool trails to the field journa
 
 ### Day 19, Sat 19 Dec: Italy, buried treasure (padlock, weekend)
 - **Call:** "Not where you think" in the morning: Rome, the chamber floor, he still hasn't dared ring Rowan.
-- **Basket:** postcard from Italy; the shared €10 for the Atlas. The printed **chamber floor** (8x8) and a placement card each.
-- **Challenge:** place your figures on the squares your card shows (Blue by coordinates, Orange by matching pictures). Lift them: the digits are printed under where they stand. "The treasure is never where you think."
+- **Basket:** postcard from Italy; the shared €10 for the Atlas (one label, kept in the Atlas). The printed **chamber floor** (8x8, one shared board, a digit in every square) and a placement card each.
+- **Challenge:** Blue's card is a treasure map: three start squares, each with a walk by the compass (B2 to D5, G7 to D3, A4 to F7); the guardian stands where the walk ends, always a pale square. Orange stands a guardian on three pictures (turtle, toad, snake). Lift them: the digit is underneath. "The treasure is never where you think."
 - **Box:** one jigsaw piece each (the two Nick took back; 10 of 12 now out), biscuit card No. 5 (Italy) and Rowan's red-noise note: "I borrowed two pieces back. Here they are. Two more to come. R.A." Build both Engine towers to completion.
 - **Story:** *Buried Treasure* (p62).
 
 ### Day 20, Sun 20 Dec: The Engine runs (padlock)
-- **Challenge:** build the bridge together, run the marbles. Each route ends in numbered cups (Blue 5-7-1, Orange 3-8-6). Backup: scratch-off on the blueprint cards.
+- **Basket:** a letter each from the Professor and a shared "Keepers' test" rules card. No morning call.
+- **Challenge:** build the bridge together, then drop one marble each at the same moment into a labelled catch cup per tower. A disc lies face down in each cup: that agent's code in Order symbols plus the **other** agent's KEY (Blue ▲ ■ ☀, KEY ☾; Orange ● ☀ ✚, KEY ⚓), so they have to tell each other before the cipher wheels work. Backup: scratch-off on the blueprint cards.
 - **Call:** "The Engine runs" after the first full run.
-- **Box:** a letter, "The Keepers' test is passed". No jigsaw pieces.
+- **Box:** a shared certificate, "The Keepers' test is passed", with a line from Rowan ("The last two pieces come tomorrow"), and a "Passed" seal each for their Keeper in waiting cards. No jigsaw pieces.
+- **Setup (10 min):** Nick test-runs the Engine with the bridge the night before, then takes the bridge off again.
 
 ### Day 21, Mon 21 Dec: Britain (revelation 4)
 - **Call:** "Turn again" in the morning: Highgate Hill, London, Dick Whittington; tonight he'll do something brave. It doesn't name the house.

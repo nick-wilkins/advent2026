@@ -1204,6 +1204,182 @@ def day18():
     ]
 
 
+EMOJI_FONT = "Apple Color Emoji, Segoe UI Emoji, sans-serif"
+FLOOR_WALKS = [("B2", "3 squares north, then 2 squares east", "D5", "2"),
+               ("G7", "4 squares south, then 3 squares west", "D3", "4"),
+               ("A4", "2 squares east, 3 squares north, then 3 squares east", "F7", "8")]
+FLOOR_STARTS = {"B2": "7", "G7": "5", "A4": "3"}
+FLOOR_PICTURES = {"F2": ("🐢", "6"), "B6": ("🐸", "1"), "G5": ("🐍", "9"),
+                  "C1": ("🪔", "4"), "E8": ("☀️", "2"), "H3": ("🌵", "8"), "A8": ("🐘", "3"), "D7": ("🦜", "5")}
+
+
+def chamber_floor():
+    rnd = random.Random(19)
+    s, m, top = 20.5, 10, 10
+    size = 8 * s + 2 * m
+    fixed = {**FLOOR_STARTS, **{end: digit for _, _, end, digit in FLOOR_WALKS}}
+    cells = []
+    for row in range(8, 0, -1):
+        for col in range(8):
+            name = f"{'ABCDEFGH'[col]}{row}"
+            x, y = m + col * s, top + (8 - row) * s
+            dark = (col + 1 + row) % 2 == 0
+            cells.append(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="{"#d9cba9" if dark else "none"}" stroke="{NAVY}" stroke-width="0.25"/>')
+            if name in FLOOR_PICTURES:
+                picture, digit = FLOOR_PICTURES[name]
+                cells.append(f'<text x="{x + s / 2}" y="{y + 9.5}" font-size="8" text-anchor="middle" font-family="{EMOJI_FONT}">{picture}</text>')
+                base, height = y + 18.2, 7.5
+            else:
+                digit = fixed.get(name) or str(rnd.randint(0, 9))
+                base, height = y + 14, 10.5
+            cells.append(f'<text x="{x + s / 2}" y="{base}" font-size="{height}" text-anchor="middle" fill="{NAVY}" font-family="Cormorant Garamond" font-weight="700" style="font-variant-numeric:lining-nums">{digit}</text>')
+            if digit in "69":
+                cells.append(f'<line x1="{x + s / 2 - 2}" y1="{base + 1.2}" x2="{x + s / 2 + 2}" y2="{base + 1.2}" stroke="{NAVY}" stroke-width="0.4"/>')
+    edge = f'font-size="4.5" text-anchor="middle" fill="{NAVY}" font-family="Cormorant Garamond" font-weight="700"'
+    for i in range(8):
+        cx, cy = m + i * s + s / 2, top + (7 - i) * s + s / 2 + 1.6
+        cells.append(f'<text x="{cx}" y="{top - 1.8}" {edge}>{"ABCDEFGH"[i]}</text><text x="{cx}" y="{top + 8 * s + 5}" {edge}>{"ABCDEFGH"[i]}</text>')
+        cells.append(f'<text x="{m - 3.5}" y="{cy}" {edge} style="font-variant-numeric:lining-nums">{i + 1}</text><text x="{m + 8 * s + 3.5}" y="{cy}" {edge} style="font-variant-numeric:lining-nums">{i + 1}</text>')
+    word = f'font-size="3" text-anchor="middle" fill="{RED_INK}" font-family="Special Elite" letter-spacing="1"'
+    mid = top + 4 * s
+    cells.append(f'<text x="{size / 2}" y="{top - 6.2}" {word}>↑ NORTH ↑</text><text x="{size / 2}" y="{top + 8 * s + 9}" {word}>SOUTH</text>')
+    cells.append(f'<text x="2.6" y="{mid}" {word} transform="rotate(-90 2.6 {mid})">WEST</text><text x="{size - 1.6}" y="{mid}" {word} transform="rotate(90 {size - 1.6} {mid})">EAST</text>')
+    board = (f'<svg viewBox="0 0 {size} {top + 8 * s + 11}" width="{size}mm" height="{top + 8 * s + 11}mm" xmlns="http://www.w3.org/2000/svg">'
+             f'{"".join(cells)}<rect x="{m}" y="{top}" width="{8 * s}" height="{8 * s}" fill="none" stroke="{NAVY}" stroke-width="0.8"/></svg>')
+    return (f'<div class="cut" style="width:{size + 4}mm;padding:2mm;color:{NAVY}">'
+            f'<div style="display:flex;align-items:center;justify-content:center;gap:4mm;margin-bottom:1mm"><div>{emblem(13)}</div>'
+            f'<div><div class="serif" style="font-size:19pt;font-weight:700;letter-spacing:.1em;line-height:1.15">THE CHAMBER FLOOR</div>'
+            f'<div style="font-size:8pt">Copied from the Chamber of Two Courts. The numbers lie where the guardians stand.</div></div></div>{board}</div>')
+
+
+def placement_card(colour, rows, intro, outro, size_pt):
+    c = BLUE if colour == "blue" else ORANGE
+    court = "cream" if colour == "blue" else "red"
+    lines = "".join(
+        f'<div style="display:flex;align-items:center;gap:3mm;border-bottom:0.3mm dotted {NAVY};padding:1.5mm 0">'
+        f'<b class="serif" style="font-size:20pt;width:7mm;font-variant-numeric:lining-nums">{i}</b><div style="flex:1;font-size:{size_pt}pt;line-height:1.35">{text}</div>'
+        f'<div style="width:15mm;height:15mm;border:0.4mm dashed {c}"></div></div>'
+        for i, text in enumerate(rows, 1))
+    return (f'<div class="card cut {colour}" style="width:120mm;padding:3mm;color:{NAVY}"><div class="inner" style="gap:1.5mm">'
+            f'<div class="banner {colour}" style="font-size:10pt">Agent {colour.title()} · the {court} court</div>'
+            f'<div style="font-size:{size_pt * 0.85:.1f}pt;line-height:1.35">{intro}</div>{lines}'
+            f'<div style="font-size:{size_pt * 0.85:.1f}pt;line-height:1.35">{outro}</div></div></div>')
+
+
+def shared_atlas_label(stop, region, note, story, year):
+    return (f'<div class="label cut" style="width:95mm;border-width:0.6mm">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center"><div class="t">The Atlas of Notes</div><div style="font-size:8pt">Stop {stop}</div></div>'
+            f'<div class="rule"></div><div><b>{esc(region)}</b> · {esc(note)}</div><div>Story: {esc(story)}</div>'
+            f'<div>Collected {year} · <span class="hand" style="font-size:13pt">R.A.</span></div>'
+            f'<div>Delivered to <b>both agents</b>. One note, shared: keep it in the Atlas.</div></div>')
+
+
+def day19():
+    total = 5
+    blue_msg = ("Agents,<br>Rome! A pigeon has been staring at my sandwich for an hour.<br>"
+                "Enclosed: the chamber floor, copied square for square. Agent Blue, your card is written like an old treasure map: "
+                "a square to start on, then paces by the compass. <b>Stand your guardian where the walk ends</b>, not where it begins. "
+                "The treasure is never where you think.")
+    orange_msg = ("Agent Orange,<br>I am in Rome!<br>A pigeon wants my sandwich!<br>Look at the big floor.<br>"
+                  "Find the pictures on your card.<br>Stand a guardian on each one.<br>Lift it up. Find the number!")
+    big = f"font-family:{EMOJI_FONT};font-size:24pt;vertical-align:middle"
+    blue_card = placement_card("blue", [f"Start on <b>{start}</b>. Walk {walk}." for start, walk, _, _ in FLOOR_WALKS],
+                               "Three guardians, three walks. Find each start square, then pace it out by the compass.",
+                               "Stand a guardian where each walk <b>ends</b>. A true walk always ends on a pale square. "
+                               "Lift the guardian and write down the number underneath. 1, 2, 3 open the <b>BLUE</b> lock.", 11)
+    orange_card = placement_card("orange", [f"Stand a guardian on the <span style='{big}'>{p}</span>" for p in ("🐢", "🐸", "🐍")],
+                                 "Three guardians. Three pictures.",
+                                 "Lift each guardian. Write the number in the box. 1, 2, 3 open the <b>ORANGE</b> lock.", 14)
+    rowan_note = (f'<div class="card cut" style="width:124mm;border-color:{RED_INK};color:{NAVY}"><div class="inner" style="align-items:center">'
+                  f'{red_noise_text(["I borrowed two pieces back.", "Here they are.", "Two more to come.", "R.A."], 110, 46, 190, 7.5)}'
+                  f'<div style="font-size:7.5pt">Found with the wooden pieces</div></div></div>')
+    return [
+        parent(19, total),
+        sheet(19, 2, total, "photo paper or cream card", postcard_fronts("italy"), "Postcard fronts"),
+        sheet(19, 3, total, "cream card", postcard_back("blue", blue_msg, 10) + postcard_back("orange", orange_msg, 13), "Postcard backs"),
+        sheet(19, 4, total, "cream card", chamber_floor(), "The chamber floor"),
+        sheet(19, 5, total, "cream card",
+              shared_atlas_label(11, "Italy", "10 euros", "Buried Treasure, page 62", "1987")
+              + blue_card + orange_card
+              + evidence_label("blue", "1 wooden piece, borrowed and returned", "Rowan's map") + evidence_label("orange", "1 wooden piece, borrowed and returned", "Rowan's map")
+              + biscuit_card(5, "Italy", "Cantuccini", "7 out of 10", "Hard as a Roman road. Dunk it first.")
+              + rowan_note,
+              "Atlas label · placement cards · evidence labels · biscuit card · Rowan's note"),
+    ]
+
+
+def cup_label(colour):
+    c = BLUE if colour == "blue" else ORANGE
+    return (f'<div class="cut" style="width:92mm;height:30mm;border:0.6mm solid {c};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;color:{NAVY}">'
+            f'<div class="serif" style="font-size:14pt;font-weight:700;letter-spacing:.1em">CATCH CUP · TOWER {colour.upper()}</div>'
+            f'<div style="font-size:8.5pt">Hands off until the Engine has run.</div></div>')
+
+
+def cup_disc(colour, code, key, partner, partner_key):
+    c = BLUE if colour == "blue" else ORANGE
+    symbols = " ".join(sym(s, 24) for s in encode(code, key))
+    return (f'<div class="cut" style="width:54mm;height:54mm;border-radius:50%;border:0.6mm solid {c};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;text-align:center;color:{NAVY}">'
+            f'<div class="serif" style="font-size:9pt;font-weight:700;letter-spacing:.08em">AGENT {colour.upper()}</div>'
+            f'<div style="font-size:8pt;line-height:1.25">Your numbers,<br>the Order\'s way:</div><div style="letter-spacing:.15em">{symbols}</div>'
+            f'<div style="width:38mm;border-top:0.3mm solid {c}"></div>'
+            f'<div style="font-size:9pt;line-height:1.3;width:40mm">Tell Agent {partner}:<br>his KEY is {sym(SYMBOLS[partner_key], 17)}</div></div>')
+
+
+def passed_seal(colour):
+    return (f'<div class="cut" style="width:40mm;height:40mm;border-radius:50%;border:0.8mm double {RED_INK};display:flex;flex-direction:column;align-items:center;justify-content:center;color:{RED_INK};text-align:center;transform:rotate(-8deg)">'
+            f'<div class="serif" style="font-size:7.5pt;font-weight:700;letter-spacing:.1em">THE KEEPERS\' TEST</div>'
+            f'<div class="serif" style="font-size:17pt;font-weight:700;letter-spacing:.08em;line-height:1.1">PASSED</div>'
+            f'<div style="font-size:7pt">Agent {colour.title()} · 20 Dec 2026</div></div>')
+
+
+def day20():
+    total = 4
+    blue_key, orange_key = 6, 9
+    blue_letter = letter([
+        "Agent Blue,",
+        "Today is the day. Both towers are standing. Only the bridge is missing.",
+        "Cogwell built the Meridian Engine in 1898 for one purpose: to test new Keepers. One person cannot run it. It takes two.",
+        "Build the bridge <b>together</b>. Then send one marble each from the top of your own tower, at the very same moment.",
+        "When both marbles land in the catch cups, the Engine has run. Hands off the cups until then. The old machine room will send me word, and I shall ring at once.",
+        "I am too nervous to eat my breakfast.",
+    ], ps=False)
+    orange_letter = letter([
+        "Agent Orange,",
+        "Today we test the Engine!",
+        "Build the bridge with Agent Blue.",
+        "Count 3, 2, 1. Drop your marbles together.",
+        "Do they both land in the cups?",
+        "Then wait for the telephone!",
+    ], big=True, ps=False)
+    rule = lambda n, text: f'<div style="display:flex;gap:3mm;align-items:baseline"><b style="font-size:16pt">{n}</b><span>{text}</span></div>'
+    test_card = simple_card("plain", "The Keepers' test", (
+        '<div style="font-size:8.5pt;text-align:center">Cogwell\'s Meridian Engine · built 1898 · to be run by two</div>'
+        '<div style="font-size:11.5pt;line-height:1.3;display:flex;flex-direction:column;gap:1.5mm">'
+        + rule(1, "Finish <b>both</b> towers.")
+        + rule(2, "Build the bridge <b>together</b>. One holds, one fixes. Then swap.")
+        + rule(3, "One marble each. Count down together: 3, 2, 1. Let go at the same moment.")
+        + rule(4, "Both marbles must reach the catch cups. If one sticks, mend the Engine together and go again.")
+        + rule(5, "Hands off the cups until the Engine has run. No peeking. Cogwell is watching.")
+        + '</div><div style="font-size:8pt;text-align:center">Nobody has ever passed this test alone.</div>'), width=130)
+    certificate = (f'<div class="card cut" style="width:150mm;color:{NAVY}"><div class="inner" style="gap:2mm;align-items:center;text-align:center">'
+                   f'<div class="stamp" style="top:9mm;right:7mm;font-size:13pt">PASSED</div>{emblem(20)}'
+                   f'<div class="serif" style="font-size:22pt;font-weight:700;letter-spacing:.08em">THE KEEPERS\' TEST IS PASSED</div>'
+                   f'<div style="font-size:10.5pt;line-height:1.5">On 20 December 2026 Cogwell\'s Meridian Engine ran again.<br>'
+                   f'It was built and run by <b style="color:{BLUE}">Agent Blue</b> and <b style="color:{ORANGE}">Agent Orange</b>, together.<br>'
+                   f'It had not run since 1976.</div><div class="rule" style="width:100%"></div>'
+                   f'<div class="hand" style="font-size:18pt;line-height:1.15;color:{RED_INK}">I knew it would run for you.<br>The last two pieces come tomorrow. R.A.</div></div></div>')
+    return [
+        parent(20, total),
+        sheet(20, 2, total, "cream card", blue_letter, "Agent Blue's letter"),
+        sheet(20, 3, total, "cream card", orange_letter, "Agent Orange's letter"),
+        sheet(20, 4, total, "cream card",
+              test_card + cup_label("blue") + cup_label("orange")
+              + cup_disc("blue", "571", blue_key, "Orange", orange_key) + cup_disc("orange", "386", orange_key, "Blue", blue_key)
+              + certificate + passed_seal("blue") + passed_seal("orange"),
+              "Test card · cup labels · cup discs · certificate · seals"),
+    ]
+
+
 def day01():
     total = 5
     img = lambda src, w: f'<img class="cut" src="art/{src}" style="width:{w}">'
@@ -1810,6 +1986,74 @@ PARENTS = {
         ],
         answers=["Blue 962, Orange 153, read out in the call."],
     ),
+    19: dict(
+        title="Saturday 19 December: Italy, buried treasure",
+        codes=[("Blue lock", "248"), ("Orange lock", "619")],
+        figures=[
+            ("Italy postcard picture", "Glue onto the back of Fig. 3"),
+            ("Italy postcard picture", "Glue onto the back of Fig. 4"),
+            ("Postcard message, Agent Blue", "Basket"),
+            ("Postcard message, Agent Orange", "Basket"),
+            ("The chamber floor (shared)", "Basket, flat. Cut round the outside only"),
+            ("Atlas label, shared: Italy €10", "On one airmail envelope with the €10"),
+            ("Placement card, Agent Blue (three compass walks)", "Basket"),
+            ("Placement card, Agent Orange (three pictures)", "Basket"),
+            ("Evidence label, 1 wooden piece (Blue)", "On a bag with one of the jigsaw pieces you took back, in the box"),
+            ("Evidence label, 1 wooden piece (Orange)", "On a bag with the other one, in the box"),
+            ("Biscuit Rankings No. 5", "In the box"),
+            ("Rowan's red-noise note", "In the box"),
+        ],
+        needs=["The €10 note and one airmail envelope",
+               "The two jigsaw pieces you took back, two evidence bags. <b>Still keep the two that give the house away</b> for Day 21",
+               "Two pencils. The boys bring their Court Figures and red lenses"],
+        tonight=[
+            "<b>The box.</b> One returned jigsaw piece each in bags (Fig. 9, Fig. 10), the biscuit card (Fig. 11) and Rowan's note (Fig. 12). Lock: 248 blue, 619 orange.",
+            "<b>The postcards and Atlas envelope.</b> Italy pictures (Fig. 1, Fig. 2) on the back of the messages (Blue Fig. 3, Orange Fig. 4). The shared label (Fig. 6) on one envelope with the €10: it lives in the Atlas, not in either journal.",
+            "<b>The basket:</b> postcards, the Atlas envelope, the chamber floor (Fig. 5), both placement cards (Fig. 7, Fig. 8), pencils and the box. Arm the iPad.",
+        ],
+        morning=[
+            "Press Ring on Day 19 'Not where you think' when they find the basket.",
+            "Lay the floor flat with row 1 nearest them, so north points away. Each picks any three guardians from his own court. If the big figures overhang the squares, use the small ones in hats.",
+            "Blue finds each start square and paces out the walk (north is up the numbers, east is along the letters). Orange stands a guardian on each of his three pictures.",
+            "They lift each guardian, write the number on the card and open their own locks. Blue's check: every walk ends on a pale square.",
+            "In the box: the two borrowed pieces (10 of 12 now out, so they can start fitting them) and Rowan's note, for the red lens.",
+            "Then they finish <b>both Engine towers</b>; the bridge waits for tomorrow. Story (optional): Buried Treasure, page 62.",
+        ],
+        answers=["Blue: B2 to D5 = 2, G7 to D3 = 4, A4 to F7 = 8, so 248. Orange: turtle (F2) 6, toad (B6) 1, snake (G5) 9, so 619."],
+    ),
+    20: dict(
+        title="Sunday 20 December: The Engine runs",
+        codes=[("Blue lock", "571"), ("Orange lock", "386")],
+        figures=[
+            ("Letter from the Professor to Agent Blue", "Basket"),
+            ("Letter to Agent Orange (big print)", "Basket"),
+            ("The Keepers' test card (shared)", "Basket"),
+            ("Catch cup label, Tower Blue", "Tape round a small cup"),
+            ("Catch cup label, Tower Orange", "Tape round a second small cup"),
+            ("Cup disc, Agent Blue", "<b>Face down</b> in the bottom of Blue's cup (trim or fold to fit)"),
+            ("Cup disc, Agent Orange", "<b>Face down</b> in the bottom of Orange's cup"),
+            ("Certificate: the Keepers' test is passed (shared)", "Inside the locked box"),
+            ("Passed seal, Agent Blue", "Inside the locked box"),
+            ("Passed seal, Agent Orange", "Inside the locked box"),
+        ],
+        needs=["Two small cups (the Day 16 flasks will do), sticky tape",
+               "Every Engine piece and the marbles; both blueprint cards with their scratch-offs still on",
+               "Both cipher wheels (in the journals since Day 14) and a glue stick for the seals"],
+        tonight=[
+            "<b>Test run, after bedtime.</b> Fit the bridge between the towers and send a marble down each. See where each one comes out, and fix anything that sticks. Then take the bridge off again and leave the towers as the boys built them.",
+            "<b>The cups.</b> Labels on (Fig. 4, Fig. 5), discs face down in the bottom (Fig. 6, Fig. 7). Stand each cup where its tower's marble comes out. If both marbles come out in one place, use one cup with both discs in it.",
+            "<b>The box.</b> The certificate (Fig. 8) and both seals (Fig. 9, Fig. 10). No jigsaw pieces. Lock: 571 blue, 386 orange.",
+            "<b>The basket:</b> both letters (Fig. 1, Fig. 2), the test card (Fig. 3) and the box. Arm the iPad, but there is no call first thing.",
+        ],
+        morning=[
+            "They read the letters and the test card, then build the bridge together. Help only with stiff joins.",
+            "Each drops a marble from the top of his own tower at the same moment. When both have landed in the cups, press Ring on Day 20 'The Engine runs'.",
+            "After the call they tip out the cups and turn the discs over. Each disc has that agent's code in Order symbols, and the <b>other</b> agent's KEY: they have to tell each other. Then it's the cipher wheel, as on Day 7.",
+            "<b>If the Engine is stubborn</b> after a fair try, ring anyway, and let them scratch the blueprint cards for the digits.",
+            "In the box: the certificate goes on the Incident Board, and each glues his seal onto his Keeper in waiting card from Day 18.",
+        ],
+        answers=["Blue: ▲ ■ ☀ with KEY on ☾ = 571. Orange: ● ☀ ✚ with KEY on ⚓ = 386.", "Blueprint scratch-offs (backup): Blue 571, Orange 386."],
+    ),
 }
 
 
@@ -1871,7 +2115,7 @@ def parcel_contents():
                     f"--print-to-pdf={pdf}", html_path.as_uri()], capture_output=True)
     print(pdf.relative_to(ROOT))
 
-DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18}
+DAYS = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08, 9: day09, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20}
 
 
 def build(day):

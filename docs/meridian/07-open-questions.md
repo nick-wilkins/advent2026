@@ -126,3 +126,10 @@ Nick has delegated story judgement: agents decide and record here rather than as
 - The Day 17 morning call drops the mumbling and crackle for a direct recap. Days 19 to 24 still have the mumbled recap.
 - Nick has already given out the final Engine batch, so the Day 18 box holds the Register of Keepers and a "Keeper in waiting" card each. It follows up Rowan's "I put your names in the records" and gives them something to sign on Christmas Eve. It shows no 1976 ages or agent colours, which are kept for the finale photograph.
 - Rowan's Day 18 recording is unchanged: it only mentions the two codes.
+
+## Decided 18 Dec: Days 19 and 20 print packs
+- Day 19: one shared chamber floor with a digit in every square, so the answer squares don't give themselves away; 6 and 9 are underlined so they read the same from either side. Blue gets three compass walks from a start square (a treasure map, for *Buried Treasure*), each ending on a pale square as a self-check. Orange matches three story pictures. Any three guardians will do: nothing depends on which chess piece is which. Codes unchanged (248, 619); the recorded call still fits.
+- The Italy €10 gets one shared Atlas label (stop 11, dated 1987). Biscuit card No. 5: Italy, cantuccini, 7/10, "Hard as a Roman road. Dunk it first."
+- Day 20: the Engine's geometry is still unverified here, so nothing depends on it. Nick stands a labelled catch cup where each tower's marble comes out (one cup if they share an exit). The codes sit face down in the cups as Order symbols, and each disc carries the other agent's KEY (Blue ☾, Orange ⚓), so the last padlock needs both of them. The blueprint scratch-offs stay as the backup; codes unchanged (571, 386).
+- No morning call on Day 20, so a letter each and a shared rules card set the task. The Professor's letter doesn't mention his own failed attempts: that joke belongs to the call.
+- The box holds a shared certificate with Rowan's line "The last two pieces come tomorrow" (sets up Day 21) and a "Passed" seal each to glue onto the Day 18 Keeper in waiting cards.
